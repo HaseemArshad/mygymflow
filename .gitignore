@@ -1,17 +1,37 @@
-node_modules/
-.next/
-out/
-coverage/
-playwright-report/
-test-results/
-.vercel/
+# Secrets
 .env*
 !.env.example
 *.pem
 *.key
-*.dump
-*.sql.gz
-export.xml
-health-export*/
+secrets/
+# Build and IDE
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+.vercel/
+.idea/
+*.iml
+# Private data
+private-data/
+data/private/
+data/raw/
+data/downloads/
 backups/
+exports/
+export.xml
+export_cda.xml
+health-export*/
+apple_health_export*/
+*.dump
+*.backup
+*.sql.gz
+*.sqlite
+*.sqlite3
+# OS and logs
 .DS_Store
+Thumbs.db
+*.log
