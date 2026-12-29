@@ -1,5 +1,5 @@
 # MyGymFlow — Master design and execution plan
-Status: proposed specification, 2026-12-27. Owner: single personal user. No runtime implemented.
+Status: proposed specification, 2026-12-27. Owner: single personal user. See [the handoff](../PROGRESS.md) for current implementation and validation.
 
 ## 1. Product charter
 A private, mobile-first, installable fitness journal combining strength, cardio, core, nutrition, hydration, supplements and imported Apple Health metrics. No social feed, advertising, subscriptions or mandatory AI. Target $0 recurring cost within free quotas. Success means logging a set in seconds, seeing a month of training at a glance, and recovering all records after device loss.

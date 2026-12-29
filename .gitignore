@@ -35,3 +35,8 @@ apple_health_export*/
 .DS_Store
 Thumbs.db
 *.log
+# Next.js and TypeScript
+/build/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
