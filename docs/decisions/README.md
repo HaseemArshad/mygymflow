@@ -1,0 +1,16 @@
+# Architecture decision records
+
+Use an ADR for a consequential choice that future contributors would struggle to reconstruct, such as an offline conflict policy or a change to the authentication boundary. Routine refactors and formatting choices belong in the PR.
+
+The [master plan](../MASTER_PLAN.md) §§7–11 describes the proposed architecture and §16 lists open questions. The [safety policy](../PUBLIC_REPOSITORY_SAFETY.md) applies throughout. Existing proposals do not establish an approval date.
+
+## Recording a decision
+
+1. Copy the [template](0000-template.md) to the next unused four-digit number and short lowercase slug, for example `0001-offline-conflicts.md`. Reserve 0000 for the template.
+2. Start as **Proposed**. Use the actual date, link supporting requirements, and describe the options genuinely considered, trade-offs, privacy effects and costs.
+3. Add a relative link and status to the index. Only record **Accepted** or **Rejected** after the developer decides. Link the review and record the decision date.
+4. To change an accepted decision, add a new ADR. Once accepted, mark the prior one **Superseded**, cross-link both and update the index and affected guides. Preserve the original reasoning.
+
+## Decision index
+
+No project ADRs recorded yet.
