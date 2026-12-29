@@ -6,7 +6,7 @@
 
 ## Status
 
-Proposed
+Proposed during Phase 2. The developer decided the application architecture in [ADR-0002](0002-nextjs-modular-monolith.md).
 
 ## Context
 

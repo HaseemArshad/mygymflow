@@ -2,7 +2,7 @@
 
 GitHub holds the shared project record. **Local credentials, uncommitted changes, installed dependencies and local Codex session history do not automatically synchronize through GitHub.** Neither do stashes, unpushed commits, IDE settings or ChatGPT browser conversations. Each PC needs its own checkout and configuration.
 
-The developer owns decisions, approvals and final review. Use ChatGPT browser for planning, architecture, research and learning. Bring approved specifications into the repository. Use Codex CLI for scoped implementation, debugging, tests and documentation, and IntelliJ IDEA Community Edition for manual edits and review. Vercel deployments and Supabase database and authentication are future services.
+The developer owns decisions, approvals and final review. Use ChatGPT browser for planning, architecture, research and learning. Bring approved specifications into the repository. Use Codex CLI for scoped implementation, debugging, tests and documentation, and IntelliJ IDEA Community Edition for manual edits and review. See the [handoff](../../PROGRESS.md) for developer-confirmed cloud setup.
 
 ## First setup on each PC
 
@@ -64,11 +64,35 @@ if (-not (Test-Path -LiteralPath .env.local)) {
 
 Populate development values privately on each PC through a password manager. Keep [.env.example](../../.env.example) empty of values. Only the Supabase URL and publishable key are client-facing here. Keep service role and USDA keys server-only, never prefixed with `NEXT_PUBLIC_`. Provision Shortcut tokens separately. Never paste secrets into commands, AI sessions or logs.
 
-When deployment is approved, configure Vercel environment variables separately for development, preview and production. Use isolated synthetic data for development and previews. Keep production credentials away from untrusted builds. Keep exports and encrypted backups outside the checkout, including ignored folders.
+On the second PC, receive the published branch, run `npm.cmd ci` with the pinned tools and configure the two values independently. Use the hosted HTTPS project origin for `NEXT_PUBLIC_SUPABASE_URL` and its publishable key for `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Custom domains and local emulators are outside this phase. Leave server-only placeholders empty. Verify the target privately against mygymflow-dev. Shell variables take precedence over the file, so use a clean PowerShell session.
+
+Run `npm.cmd run check:supabase` from the repository root. Node loads the ignored file for this local command. A ten-second timeout covers two read-only GETs to `/auth/v1/settings`. The gateway must reject the keyless request before the script sends the publishable key. Success requires a valid settings response. No settings or credentials are printed. The check cannot verify the project name, login, database operations or RLS. On failure check the development configuration, project availability and network privately. Never substitute a privileged key.
+
+Keep Vercel Development and Preview on synthetic development data and leave both Production settings absent. Browser variables are embedded at build time, so rebuild for each environment. Never promote a development build containing those values to Production. Keep exports and encrypted backups outside the checkout.
+
+The CLI shows the method, path and HTTP status for each call. A 401 without a key followed by 200 with the publishable key is expected. This endpoint belongs to Supabase Auth. It does not run on localhost or require a Vercel deployment.
+
+## IntelliJ terminal on Windows
+
+If PowerShell cannot find npm.cmd, restart IntelliJ and any launcher after installing Node. Check `Get-Command node,npm.cmd`. For a verified default Windows installation, restore the directory for this terminal session only with the following commands.
+
+```powershell
+$env:Path = "C:\Program Files\nodejs;$env:Path"
+node --version
+npm.cmd --version
+```
+
+Run `npm.cmd run dev -- --hostname 127.0.0.1 --port 3000` in one terminal and keep it open while using localhost. Use a second terminal for `npm.cmd test` (Vitest), `npm.cmd run check:supabase` (live Auth check) and `npm.cmd run build` followed by `npm.cmd run test:e2e` (Playwright). The browser tests manage their own temporary server on port 3100. Neither test server nor local development requires redeploying Vercel.
+
+## Using the clients
+
+Import `createClient` from `@/lib/supabase/client` in browser code. On the server await `createClient()` from `@/lib/supabase/server` per request. Server Components only read cookies. For writes a Route Handler must pass and return the same `NextResponse` so cookies and SDK cache headers travel together. Never share a server client between requests.
+
+Before protected use in Phase 3D, configure allowed redirects, disable public signup, provision the approved account, implement session refresh via Next.js Proxy, verify identity on the server and test protected routes and private caching. Do not trust raw session cookies. Phase 3E must test database ownership including denied anonymous and second-user writes.
 
 ## Run the application foundation
 
-Receive the scaffold through Git after publication. Never scaffold again on the second PC. Match [the Node pin](../../.nvmrc) and [package requirements](../../package.json) on each computer with Node 26.15.1 LTS and npm 11.21.3. Use installed Microsoft Edge for Playwright. The foundation needs no environment file. Use the Windows launchers below if PowerShell blocks script wrappers. Leave the execution policy unchanged.
+Never scaffold again on the second PC. Match [the Node pin](../../.nvmrc) and [package requirements](../../package.json) on each computer with Node 26.15.1 LTS and npm 11.21.3. Use installed Microsoft Edge for Playwright. The foundation needs no environment file. Use the Windows launchers below if PowerShell blocks script wrappers. Leave the execution policy unchanged.
 
 ```powershell
 node --version
