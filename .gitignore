@@ -40,3 +40,11 @@ Thumbs.db
 *.tsbuildinfo
 next-env.d.ts
 npm-debug.log*
+
+# Local browser authentication evidence
+playwright/.auth/
+.auth/
+storageState*.json
+auth-state*.json
+*.har
+trace*.zip

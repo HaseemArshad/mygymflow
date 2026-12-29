@@ -25,12 +25,23 @@ for (const [width, height] of [
     await expect(
       page.getByRole("heading", { name: "MyGymFlow", level: 1 }),
     ).toBeVisible();
-    await expect(page.getByText("Application foundation ready")).toBeInViewport(
-      { ratio: 1 },
-    );
+    const mascot = page.getByRole("img", {
+      name: "Seated cat beneath a pink barbell",
+    });
+    await expect(mascot).toBeInViewport({ ratio: 1 });
+    await mascot.evaluate((img) => (img as HTMLImageElement).decode());
+    const link = page.getByRole("link", { name: "Sign in" });
+    if (process.env.AUTH_TEST_MODE === "mock") {
+      await expect(link).toHaveAttribute("href", "/login");
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press("Tab");
+      await expect(link).toBeFocused();
+    } else if (process.env.AUTH_TEST_MODE === "empty")
+      await expect(link).toHaveCount(0);
+    await expect(page.locator("main p")).toHaveCount(0);
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      "rgb(12, 13, 16)",
+      "rgb(12, 12, 15)",
     );
     await page.evaluate(async () => {
       await document.fonts.ready;

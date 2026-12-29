@@ -30,3 +30,12 @@ export function getSupabaseConfig() {
     ),
   };
 }
+
+export function isConfigured() {
+  try {
+    getSupabaseConfig();
+    return true;
+  } catch {
+    return false;
+  }
+}

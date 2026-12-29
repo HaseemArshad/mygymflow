@@ -4,9 +4,9 @@ import { cookies } from "next/headers";
 import type { NextResponse } from "next/server";
 import { getSupabaseConfig } from "./env";
 
-// Server Components can only read cookies. For writes, pass the response
+// Server Components can only read cookies. For writes, specify action or pass the response
 // that the Route Handler will return, including the SDK's cache headers.
-export async function createClient(response?: NextResponse) {
+export async function createClient(response?: NextResponse | "action") {
   const { url, key } = getSupabaseConfig();
   const requestCookies = await cookies();
   return createServerClient(url, key, {
@@ -14,6 +14,11 @@ export async function createClient(response?: NextResponse) {
       getAll: () => requestCookies.getAll(),
       setAll(updates, headers) {
         if (!response) return;
+        if (response === "action") {
+          for (const { name, value, options } of updates)
+            requestCookies.set(name, value, options);
+          return;
+        }
         for (const [name, value] of Object.entries(headers)) {
           response.headers.set(name, value);
         }

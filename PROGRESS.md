@@ -1,8 +1,8 @@
 # MyGymFlow handoff
 
-## Phase 3C — ready for local review, 2026-12-29
+## Phase 3D — local review, 2026-12-29
 
-Branch `feat/supabase-integration` started clean at `51be853`, matching local main and cached origin/main. No upstream configured. Local history confirms Phase 1 merged through [PR #1](https://github.com/HaseemArshad/mygymflow/pull/1) at `8bc8013` and Phase 2 through [PR #2](https://github.com/HaseemArshad/mygymflow/pull/2) at `51be853`. Phase 3C is unstaged, uncommitted and unpublished. No PR or merge for this phase.
+Local history confirms [PR #1](https://github.com/HaseemArshad/mygymflow/pull/1), [PR #2](https://github.com/HaseemArshad/mygymflow/pull/2) and Phase 3C [PR #3](https://github.com/HaseemArshad/mygymflow/pull/3) merged. GitHub and local feat/authentication both point to published 3cfa3a5. Vercel reported its Preview Ready. The following refinements are local and uncommitted. Preview behavior and the revised UI still need verification after approved publication.
 
 ## Developer-confirmed infrastructure
 
@@ -10,20 +10,24 @@ Branch `feat/supabase-integration` started clean at `51be853`, matching local ma
 - Phase 3B complete on the first PC. Supabase mygymflow-dev uses Free in US East (Northern Virginia). The developer configured local, Vercel Development and Preview settings. Production Supabase settings remain intentionally absent.
 - Cloud settings, deployment and devices were not independently inspected in Phase 3C. Second workstation setup remains outstanding, leaving the [two-PC gate](docs/MASTER_PLAN.md#13-execution-milestones-and-gates) open.
 
-## Local implementation and validation
+## Developer review
 
-The developer approved Approach C on 2026-12-29. [ADR-0002](docs/decisions/0002-nextjs-modular-monolith.md) records one Next.js application with separate frontend and backend responsibilities. Added lazy Zod validation, browser and per-request SSR factories and a local diagnostic. The foundation page remains static. No cloud changes, authentication flows, migrations or data access.
+On 2026-12-29 the developer confirmed manual account creation, successful local password login and authenticated dashboard rendering. Public signup and anonymous sign-in were disabled in development. Read-only Auth settings corroborated both switches, email enabled and confirmation required. No signup attempts or additional accounts. No live logout, persistence or refresh claims.
 
-- Node 26.15.1, npm 11.21.3, Next.js 16.5.3, React 19.3.1 and strict TypeScript 6.0.3. Exact pins in [package.json](package.json). Strict-peer npm ci and npm ls passed. Audit reported zero vulnerabilities.
-- Lint, typecheck, format check and 27 Vitest cases passed. Tests use synthetic inputs and mocked network calls.
-- Production build and all four Edge tests passed with both Supabase settings overridden to empty values. Next.js environment loading was checked before building. Static / rendered at 320, 390, 768 and 1440 px without external requests. Turbopack required loopback access and a fresh cache after sandbox denial.
-- Live `npm run check:supabase` passed with network access. The configured Auth gateway denied the keyless control and accepted the publishable key for read-only settings. Target identity relies on the developer's local setup. No sign-in, database read/write or RLS result is implied.
-- Git whitespace, relative Markdown links, environment ignore and placeholder checks and basic sensitive-pattern review passed. Gitleaks unavailable. Repeat staged review and available scanning before publication. CI, Preview, physical devices and VoiceOver were not tested in this phase.
+## Local implementation
 
-The local diagnostic now prints sanitized HTTP statuses. A repeat check returned 401 without a key and 200 with one. Verified localhost:3000 returned 200 while the dev server was running. Rechecked lint, types, formatting, Vitest, normal production build and Edge tests in PowerShell. The developer's IntelliJ terminal session itself remains unverified. See the [terminal troubleshooting guide](docs/setup/DEVELOPMENT_WORKFLOW.md#intellij-terminal-on-windows).
+Approved private manual accounts, password login, persistent SSR sessions and independent protected checks under [ADR-0002](docs/decisions/0002-nextjs-modular-monolith.md). Added POST login and local logout, Proxy refresh, confirmed non-anonymous identity checks, private verification page and unavailable fallback. Developer approved black and pink and a forward-facing seated cat beneath a pink barbell. [ADR index](docs/decisions/README.md) retains proposed implementation decisions. No new packages, cloud changes or database operations.
+
+The home card now shows the shared brand and a configured-only sign-in link without the foundation placeholder. Removed the two front paws from the seated mascot after developer review. Updated the accessible description and icon spacing. No authentication runtime changes in this refinement.
+
+## Validation
+
+Windows locked native modules during npm ci. Restored workspace dependencies without saving changes and ran clean npm ci in an isolated temporary copy. Dependency listing, audit (zero reported), lint, typecheck, format:check and 43 Vitest tests passed. Both production builds passed. Edge Playwright passed 9 with synthetic Auth and 5 with empty settings (4 configured-only skips). Mock coverage includes expiry denial and refresh cookie propagation. Browser checks include console errors, narrow layouts, keyboard focus and local image decoding. A separate visible-control check confirmed 44px minimum login targets. SVG XML parsed. These checks do not establish full accessibility or physical Safari behavior.
+
+Development check:supabase passed after network retry (401 without key, 200 with publishable key). No credentials used for automated login. No Production configuration changes. Git whitespace, 91 local Markdown links and anchors, environment exclusions and a targeted tracked-file secret pattern search passed. No dedicated secret scanner available. External link availability was not exhaustively checked.
 
 ## Next actions
 
-Review all tracked and untracked changes in IntelliJ. Obtain explicit approval for staging, commit, push and PR creation under the [Git workflow](docs/development/GIT_WORKFLOW.md). Verify each approved operation and leave merge to the developer. Follow the [workstation guide](docs/setup/DEVELOPMENT_WORKFLOW.md) on the second PC after publication.
+Before merge complete [manual checks](docs/setup/SUPABASE_AUTH.md#manual-checks), review provider and environment separation, obtain IntelliJ review and publication approval, verify the reviewed Preview and physical Safari, and complete the [PR checklist](.github/pull_request_template.md). Active signup probes require separate approval. Developer controls merge.
 
-Next deliverable is Phase 3D authentication, session refresh and protected routes. Phase 3E covers migrations, database verification and ownership policies. Keep all data synthetic and Production disconnected under the [safety policy](docs/PUBLIC_REPOSITORY_SAFETY.md).
+Phase 3E is next after review. Version migrations, test isolated recovery and ownership RLS including owner success and denied anonymous and cross-user reads and writes. Phase 3F scope remains undefined. Before production review recovery and revocation, backups, MFA, CAPTCHA, shared IP limits, firewall and separate infrastructure. No personal records before security gates.

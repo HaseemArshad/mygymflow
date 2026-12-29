@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+<title>Seated cat beneath a pink barbell</title>
+<g stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(0 -3)">
+<path d="M17 30H183" stroke="#fbcfe8" stroke-width="10"/>
+<g fill="#f472b6">
+<rect x="23" y="6" width="21" height="48" rx="7"/>
+<rect x="156" y="6" width="21" height="48" rx="7"/>
+<rect x="8" y="14" width="12" height="32" rx="5"/>
+<rect x="180" y="14" width="12" height="32" rx="5"/>
+</g>
+</g>
+<g stroke="#fbcfe8" stroke-width="4" fill="#22222a">
+<path d="M125 148Q172 160 177 128C180 111 161 112 162 126Q157 142 127 130Z"/>
+<path d="M72 109Q53 130 58 151Q58 160 68 160H132Q142 160 142 151Q147 130 128 109Z"/>
+<path d="M48 85L51 47Q52 39 60 44L83 61Q100 57 117 61L140 44Q148 39 149 47L152 85C172 153 28 153 48 85Z"/>
+</g>
+<path fill="#f472b6" d="M59 56L74 67L58 76ZM141 56L126 67L142 76Z"/>
+<path stroke="#f472b6" stroke-width="6" d="M65 107h7m56 0h7"/>
+<path stroke="#fff" stroke-width="9" d="M79 91v6m42-6v6"/>
+<path stroke="#fbcfe8" fill="none" stroke-width="3" d="M89 109q5 6 11-2q6 8 11 2"/>
+<path fill="#f472b6" d="M94 100Q100 98 106 100L100 107Z"/>
+</g></svg>

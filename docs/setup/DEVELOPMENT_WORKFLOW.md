@@ -88,7 +88,7 @@ Run `npm.cmd run dev -- --hostname 127.0.0.1 --port 3000` in one terminal and ke
 
 Import `createClient` from `@/lib/supabase/client` in browser code. On the server await `createClient()` from `@/lib/supabase/server` per request. Server Components only read cookies. For writes a Route Handler must pass and return the same `NextResponse` so cookies and SDK cache headers travel together. Never share a server client between requests.
 
-Before protected use in Phase 3D, configure allowed redirects, disable public signup, provision the approved account, implement session refresh via Next.js Proxy, verify identity on the server and test protected routes and private caching. Do not trust raw session cookies. Phase 3E must test database ownership including denied anonymous and second-user writes.
+Server Actions use `createClient("action")` for cookie writes. Proxy refreshes sessions and protected pages independently verify identity. On each workstation follow [Auth setup](SUPABASE_AUTH.md) and [test both configurations](../development/AUTHENTICATION.md). Phase 3E must verify ownership and denied anonymous and second-user writes.
 
 ## Run the application foundation
 
