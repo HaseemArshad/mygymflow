@@ -12,7 +12,7 @@ The developer owns decisions, approvals and final review. Use ChatGPT browser fo
 
 ```powershell
 git --version
-codex --version
+codex.cmd --version
 git clone https://github.com/HaseemArshad/mygymflow.git
 Set-Location mygymflow
 git remote get-url origin
@@ -66,14 +66,34 @@ Populate development values privately on each PC through a password manager. Kee
 
 When deployment is approved, configure Vercel environment variables separately for development, preview and production. Use isolated synthetic data for development and previews. Keep production credentials away from untrusted builds. Keep exports and encrypted backups outside the checkout, including ignored folders.
 
-## After application initialization only
+## Run the application foundation
 
-Scaffold once on an approved branch. Other checkouts receive the scaffold through Git. Install the same supported Node.js and npm versions on both PCs once selected. Check `node --version` and `npm --version` against project pins.
+Receive the scaffold through Git after publication. Never scaffold again on the second PC. Match [the Node pin](../../.nvmrc) and [package requirements](../../package.json) on each computer with Node 26.15.1 LTS and npm 11.21.3. Use installed Microsoft Edge for Playwright. The foundation needs no environment file. Use the Windows launchers below if PowerShell blocks script wrappers. Leave the execution policy unchanged.
 
-- With a reviewed `package.json` and matching committed `package-lock.json`, run `npm ci` on each PC after initial checkout or dependency changes. It replaces local installed dependencies.
-- Run `npm run` to list actual scripts. The following names are planned in the master plan. Use each only after it exists and confirm what it runs.
-- Start with `npm run dev`, open the URL printed by the server, inspect responsive layout and console errors in browser developer tools, and stop with Ctrl+C.
-- Planned checks are `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Use configured integration and end-to-end scripts when available. Record missing checks. Verify mobile behavior on iPhone Safari and the installed PWA when available.
+```powershell
+node --version
+npm.cmd --version
+$env:NEXT_TELEMETRY_DISABLED = "1"
+npm.cmd ci
+npm.cmd run dev -- --hostname 127.0.0.1
+```
+
+Run `npm.cmd ci` after checkout or lockfile changes. It replaces installed dependencies. Open [the local page](http://127.0.0.1:3000) or the printed address. Check the heading, readiness message, dark theme, narrow layout and browser console. Stop with Ctrl+C.
+
+## Validate from the repository root
+
+```powershell
+$env:NEXT_TELEMETRY_DISABLED = "1"
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run format:check
+npm.cmd test
+npm.cmd run build
+npm.cmd run test:e2e
+npm.cmd audit
+```
+
+Stop and investigate failures. Playwright starts and stops the production server on loopback port 3100. Keep that port free and rebuild after source changes. To inspect production separately, run `npm.cmd start -- --hostname 127.0.0.1` after building. See [all scripts](../../README.md). Edge viewport checks do not cover actual iPhone Safari, VoiceOver or installed PWA behavior. Record those separately when available.
 
 ## Review and hand off
 

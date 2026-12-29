@@ -13,4 +13,4 @@ The [master plan](../MASTER_PLAN.md) §§7–11 describes the proposed architect
 
 ## Decision index
 
-No project ADRs recorded yet.
+- [ADR-0001 — Unified Next.js TypeScript application](0001-unified-nextjs-application.md) — Proposed
