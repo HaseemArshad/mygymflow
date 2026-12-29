@@ -4,7 +4,7 @@ MyGymFlow is a private, single-user fitness journal for iPhone and desktop brows
 
 ## Current implementation
 
-Phase 2 provides a local verification page at `/`. It displays **MyGymFlow** and **Application foundation ready**. There is no account system, personal data storage, offline support or deployment. Supabase and Vercel are planned for later work.
+The static foundation at `/` displays **MyGymFlow** and **Application foundation ready**. The developer confirmed deployment on Vercel. Phase 3C adds Supabase client utilities and a local connectivity check. The page stays independent of Supabase. Sign-in, personal data storage and offline support are still planned.
 
 - Next.js 16.5.3 App Router and Turbopack, React 19.3.1 and strict TypeScript 6.0.3
 - Tailwind CSS 4.3.5, locally served Geist and shadcn/ui configuration
@@ -24,11 +24,18 @@ npm.cmd run dev -- --hostname 127.0.0.1
 
 Open [the local application](http://127.0.0.1:3000) or the address printed by Next.js. Stop with Ctrl+C. The `.cmd` launcher works when PowerShell blocks npm scripts ending in `.ps1`.
 
+## Supabase integration
+
+[ADR-0002](docs/decisions/0002-nextjs-modular-monolith.md) keeps the React UI and Next.js backend in one application. In [src/lib/supabase](src/lib/supabase), `client.ts` creates a browser client and `server.ts` creates a separate cookie-aware client for each request. Both use `env.ts` to validate public settings with Zod only when called. Neither client grants administrative access.
+
+For the live development check, configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` privately on each PC. Follow the [workstation instructions](docs/setup/DEVELOPMENT_WORKFLOW.md#local-configuration-when-needed). Development and Preview use synthetic development data. Production intentionally has neither setting. There is no fallback. Rebuild after changing public settings.
+
 ## Engineering commands
 
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start the development server |
+| `npm run check:supabase` | Check development Auth reachability and key acceptance only. No sign-in or database queries. |
 | `npm run lint` | Check ESLint rules with zero warnings allowed |
 | `npm run typecheck` | Generate route types and check TypeScript |
 | `npm run format:check` | Check formatting of application, tests and configuration |

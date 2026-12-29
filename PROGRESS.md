@@ -1,29 +1,29 @@
 # MyGymFlow handoff
 
-## Current phase
+## Phase 3C — ready for local review, 2026-12-29
 
-Phase 1 merged through [PR #1](https://github.com/HaseemArshad/mygymflow/pull/1) on 2026-12-29. Local history shows merge commit `8bc8013` with parents `7d7811d` and `3e58475`. Phase 2 started clean on `chore/phase-2-nextjs-foundation` at that merge, matching local main and cached origin/main. No upstream configured.
+Branch `feat/supabase-integration` started clean at `51be853`, matching local main and cached origin/main. No upstream configured. Local history confirms Phase 1 merged through [PR #1](https://github.com/HaseemArshad/mygymflow/pull/1) at `8bc8013` and Phase 2 through [PR #2](https://github.com/HaseemArshad/mygymflow/pull/2) at `51be853`. Phase 3C is unstaged, uncommitted and unpublished. No PR or merge for this phase.
 
-Phase 2 is ready for local developer review. All changes remain unstaged and uncommitted. No push, PR or merge for Phase 2. This covers only the scaffold and theme portion of [master plan §13 milestone 1](docs/MASTER_PLAN.md). No deployment, CI, database, authentication, PWA or health features.
+## Developer-confirmed infrastructure
 
-## Verified first workstation and implementation
+- Phase 3A complete. Vercel mygymflow on Hobby deploys main automatically via GitHub. The developer opened the [foundation](https://mygymflow-plum.vercel.app) on desktop and iPhone.
+- Phase 3B complete on the first PC. Supabase mygymflow-dev uses Free in US East (Northern Virginia). The developer configured local, Vercel Development and Preview settings. Production Supabase settings remain intentionally absent.
+- Cloud settings, deployment and devices were not independently inspected in Phase 3C. Second workstation setup remains outstanding, leaving the [two-PC gate](docs/MASTER_PLAN.md#13-execution-milestones-and-gates) open.
 
-- Node 26.15.1 LTS, npm 11.21.3, Git 2.56.1.windows.2, Windows PowerShell 5.1.26100.10248, Codex CLI 0.180.0 and IntelliJ IDEA 2026.3.2. Use npm.cmd and codex.cmd if script wrappers are blocked.
-- Isolated create-next-app 16.5.3 scaffold with Git disabled. Next.js 16.5.3 App Router, Turbopack, React and React DOM 19.3.1, strict TypeScript 6.0.3, Tailwind CSS 4.3.5 and Geist 1.10.0. See [exact pins](package.json) and [lockfile](package-lock.json).
-- Static responsive verification page and local icon. shadcn 4.24.1 info confirmed configuration and aliases. Add UI components and their helpers only when needed.
-- ESLint 10.17.0 uses the Next.js plugin directly because the full preset pulled an incompatible import plugin. Prettier 3.10.3, Vitest 5.1.2 and Playwright 1.66.1. [ADR-0001](docs/decisions/0001-unified-nextjs-application.md) remains Proposed.
+## Local implementation and validation
 
-## Validation on 2026-12-29
+The developer approved Approach C on 2026-12-29. [ADR-0002](docs/decisions/0002-nextjs-modular-monolith.md) records one Next.js application with separate frontend and backend responsibilities. Added lazy Zod validation, browser and per-request SSR factories and a local diagnostic. The foundation page remains static. No cloud changes, authentication flows, migrations or data access.
 
-- Strict peer install and clean npm ci passed. npm ls --depth=0 passed. npm audit reported zero vulnerabilities.
-- Lint, typecheck, format:check, one Vitest test and production build passed. Turbopack needed local worker connections and a clean cache after an initial sandbox denial.
-- npm run dev served HTTP 200 on 127.0.0.1:3000. Inspected Edge screenshots at 320 and 1440 px. Text contrast on the card measured 16.1 and 7.47 to 1. Static page has no controls or animations.
-- Playwright started npm start on loopback port 3100. All four Edge tests passed at 320×568, 390×844, 768×1024 and 1440×900 with reduced motion. Fixed initial unit-test discovery and missing icon errors. Terminal color environment warnings were nonblocking.
-- Disabled Next.js automatic agent instructions and upgrade notes after dev startup appended both. Verified [AGENTS.md](AGENTS.md) unchanged against Git.
-- Git whitespace, local Markdown targets, basic sensitive-pattern review and environment ignore checks passed. Environment example contains empty placeholders only. Gitleaks unavailable. Recheck staged content and available secret scanning before publication.
+- Node 26.15.1, npm 11.21.3, Next.js 16.5.3, React 19.3.1 and strict TypeScript 6.0.3. Exact pins in [package.json](package.json). Strict-peer npm ci and npm ls passed. Audit reported zero vulnerabilities.
+- Lint, typecheck, format check and 27 Vitest cases passed. Tests use synthetic inputs and mocked network calls.
+- Production build and all four Edge tests passed with both Supabase settings overridden to empty values. Next.js environment loading was checked before building. Static / rendered at 320, 390, 768 and 1440 px without external requests. Turbopack required loopback access and a fresh cache after sandbox denial.
+- Live `npm run check:supabase` passed with network access. The configured Auth gateway denied the keyless control and accepted the publishable key for read-only settings. Target identity relies on the developer's local setup. No sign-in, database read/write or RLS result is implied.
+- Git whitespace, relative Markdown links, environment ignore and placeholder checks and basic sensitive-pattern review passed. Gitleaks unavailable. Repeat staged review and available scanning before publication. CI, Preview, physical devices and VoiceOver were not tested in this phase.
 
-## Remaining work and approvals
+The local diagnostic now prints sanitized HTTP statuses. A repeat check returned 401 without a key and 200 with one. Verified localhost:3000 returned 200 while the dev server was running. Rechecked lint, types, formatting, Vitest, normal production build and Edge tests in PowerShell. The developer's IntelliJ terminal session itself remains unverified. See the [terminal troubleshooting guide](docs/setup/DEVELOPMENT_WORKFLOW.md#intellij-terminal-on-windows).
 
-Second PC clone and toolchain remain unverified, so milestone 0's two-PC gate remains open. Real iPhone Safari, VoiceOver, CI and previews were not tested. Follow the [workstation guide](docs/setup/DEVELOPMENT_WORKFLOW.md) after publication. Use synthetic data only under the [safety policy](docs/PUBLIC_REPOSITORY_SAFETY.md).
+## Next actions
 
-Review all changed and untracked files in IntelliJ. Developer approval is pending for the ADR and each Git action under the [Git workflow](docs/development/GIT_WORKFLOW.md). After an approved commit verify its contents, report handoff drift and obtain approval for any follow-up commit. Verify publication after an approved push. Developer controls PR review and merge. Reconcile this handoff with Git at the next deliverable.
+Review all tracked and untracked changes in IntelliJ. Obtain explicit approval for staging, commit, push and PR creation under the [Git workflow](docs/development/GIT_WORKFLOW.md). Verify each approved operation and leave merge to the developer. Follow the [workstation guide](docs/setup/DEVELOPMENT_WORKFLOW.md) on the second PC after publication.
+
+Next deliverable is Phase 3D authentication, session refresh and protected routes. Phase 3E covers migrations, database verification and ownership policies. Keep all data synthetic and Production disconnected under the [safety policy](docs/PUBLIC_REPOSITORY_SAFETY.md).

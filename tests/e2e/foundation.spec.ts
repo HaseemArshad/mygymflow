@@ -8,6 +8,11 @@ for (const [width, height] of [
 ]) {
   test(`foundation renders at ${width}x${height}`, async ({ page }) => {
     const errors: string[] = [];
+    const externalRequests: string[] = [];
+    await page.route(/^https?:\/\/(?!127\.0\.0\.1:3100\/)/, (route) => {
+      externalRequests.push(route.request().resourceType());
+      return route.abort();
+    });
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => {
       if (message.type() === "error") errors.push(message.text());
@@ -34,5 +39,6 @@ for (const [width, height] of [
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
     expect(errors).toEqual([]);
+    expect(externalRequests).toEqual([]);
   });
 }
