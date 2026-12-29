@@ -1,0 +1,7 @@
+# MyGymFlow visual identity
+
+Use [semantic Tailwind tokens](../../src/app/globals.css) with Geist. Near-black canvas, charcoal surfaces, elevated inputs and dark text on pink actions. Decorative borders are quieter than interactive borders. Use soft focus rings, visible labels and textual status. Check text at 4.5:1 and control boundaries at 3:1. Keep 44px targets, 16px form text, safe areas, no required animation and no horizontal scroll at 320px.
+
+The developer approved the [original overhead press cat](../../public/branding/gym-cat.svg) for current use. Use [Brand](../../src/components/branding/brand.tsx) with its accessible description and wordmark. For purely decorative repetitions use empty alt. Use the [simplified icon](../../src/app/icon.svg) at small sizes. Reserve future variations for quiet moments away from logging.
+
+Public product references informed principles only. [Nike Run Club](https://www.nike.com/nrc-app) informed concise athletic headings, [WHOOP](https://www.whoop.com/us/en/) focused summaries and [Duolingo](https://blog.duolingo.com/hub/design/) approachable character design. For future screens use [Strava](https://www.strava.com/features) activity summaries, [Apple Health](https://www.apple.com/health/) trend hierarchy, low-interaction logging inspired by [Hevy](https://www.hevyapp.com/), [Strong](https://www.strong.app/) and [Gainzy](https://www.usegainzy.com/), and readable breakdowns inspired by [MacroFactor](https://macrofactor.com/) and [Cronometer](https://cronometer.com/). No native app inspection or copied assets.

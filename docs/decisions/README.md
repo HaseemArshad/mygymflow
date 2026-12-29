@@ -15,3 +15,5 @@ The [master plan](../MASTER_PLAN.md) §§7–11 describes the proposed architect
 
 - [ADR-0001 — Unified Next.js TypeScript application](0001-unified-nextjs-application.md) — Proposed during Phase 2, architecture resolved by ADR-0002
 - [ADR-0002 — Unified Next.js modular monolith](0002-nextjs-modular-monolith.md) — Accepted 2026-12-29
+- [ADR-0003 - Supabase authentication](0003-supabase-authentication.md) - Proposed
+- [ADR-0004 - Visual identity](0004-visual-identity.md) - Proposed

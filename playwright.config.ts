@@ -6,7 +6,10 @@ export default defineConfig({
   testDir: "./tests/e2e",
   use: { baseURL, channel: "msedge" },
   webServer: {
-    command: "npm run start -- --hostname 127.0.0.1 --port 3100",
+    command:
+      process.env.AUTH_TEST_MODE === "mock"
+        ? "node --import ./tests/mock-provider.mjs node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100"
+        : "npm run start -- --hostname 127.0.0.1 --port 3100",
     url: baseURL,
     env: { NEXT_TELEMETRY_DISABLED: "1" },
   },

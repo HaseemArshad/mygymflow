@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+<title>Cat lifting a pink dumbbell</title>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M17 30H183" stroke="#fbcfe8" stroke-width="10"/>
+<g fill="#f472b6">
+<rect x="23" y="5" width="21" height="50" rx="7"/>
+<rect x="156" y="5" width="21" height="50" rx="7"/>
+<rect x="8" y="14" width="12" height="32" rx="5"/>
+<rect x="180" y="14" width="12" height="32" rx="5"/>
+</g>
+<g stroke="#fbcfe8" stroke-width="4" fill="#22222a">
+<path d="M125 148Q172 160 177 128C180 111 161 112 162 126Q157 142 127 130Z"/>
+<path d="M63 106L52 35C50 15 77 14 77 34L88 88H112L123 34C123 14 150 15 148 35L137 106Q157 170 126 162L119 155H81L74 162Q43 170 63 106Z"/>
+<path d="M48 85L51 47Q52 39 60 44L83 61Q100 57 117 61L140 44Q148 39 149 47L152 85C172 153 28 153 48 85Z"/>
+</g>
+<path fill="#f472b6" d="M59 56L74 67L58 76ZM141 56L126 67L142 76Z"/>
+<path stroke="#f472b6" stroke-width="6" d="M65 107h7m56 0h7"/>
+<path stroke="#fff" stroke-width="9" d="M79 91v6m42-6v6"/>
+<path stroke="#fbcfe8" fill="none" stroke-width="3" d="M89 109q5 6 11-2q6 8 11 2M60 30v4m9-4v4m62-4v4m9-4v4"/>
+<path fill="#f472b6" d="M94 100Q100 98 106 100L100 107Z"/>
+</g></svg>

@@ -4,7 +4,7 @@ MyGymFlow is a private, single-user fitness journal for iPhone and desktop brows
 
 ## Current implementation
 
-The static foundation at `/` displays **MyGymFlow** and **Application foundation ready**. The developer confirmed deployment on Vercel. Phase 3C adds Supabase client utilities and a local connectivity check. The page stays independent of Supabase. Sign-in, personal data storage and offline support are still planned.
+The public foundation at `/` works without Supabase. Phase 3D adds `/login`, a private `/dashboard` verification page and current-session logout. Production authentication remains disabled. No personal data storage or offline functionality yet. See [authentication and testing](docs/development/AUTHENTICATION.md), [manual setup](docs/setup/SUPABASE_AUTH.md), [visual identity](docs/development/VISUAL_IDENTITY.md) and [future API conventions](docs/development/API_CONVENTIONS.md).
 
 - Next.js 16.5.3 App Router and Turbopack, React 19.3.1 and strict TypeScript 6.0.3
 - Tailwind CSS 4.3.5, locally served Geist and shadcn/ui configuration

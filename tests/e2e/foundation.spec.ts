@@ -30,7 +30,7 @@ for (const [width, height] of [
     );
     await expect(page.locator("body")).toHaveCSS(
       "background-color",
-      "rgb(12, 13, 16)",
+      "rgb(12, 12, 15)",
     );
     await page.evaluate(async () => {
       await document.fonts.ready;
