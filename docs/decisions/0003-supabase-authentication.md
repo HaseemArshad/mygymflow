@@ -6,7 +6,7 @@
 
 ## Status
 
-Proposed
+Proposed for implementation details. The [developer review](../../PROGRESS.md) confirms manual accounts, password login, persistent sessions and independent protected checks. The specific POST and Proxy design awaits final review.
 
 ## Context
 

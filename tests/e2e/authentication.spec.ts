@@ -52,6 +52,11 @@ test("password failure, successful POST, reload and local logout", async ({
   page,
 }) => {
   test.skip(mode !== "mock");
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.name));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.type());
+  });
   await page.goto("/login?next=https://example.invalid");
   for (const name of ["unknown", "member"]) {
     await page.locator("#email").fill(name + "@example.invalid");
@@ -66,8 +71,25 @@ test("password failure, successful POST, reload and local logout", async ({
   const response = await page.reload();
   expect(response?.headers()["cache-control"]).toContain("no-store");
   await expect(page.getByText("You’re signed in.")).toBeVisible();
+  await page
+    .getByRole("img")
+    .evaluate((img) => (img as HTMLImageElement).decode());
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeInViewport(
+      { ratio: 1 },
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    if (width !== 320)
+      await page.screenshot({
+        path: "test-results/dashboard-" + width + ".png",
+      });
+  }
   await page.getByText("Sign out").click();
   await expect(page).toHaveURL(/\/login$/);
   await page.goto("/dashboard");
   await expect(page).toHaveURL(/\/login$/);
+  expect(errors).toEqual([]);
 });

@@ -2,7 +2,7 @@
 
 ## Phase 3D — local review, 2026-12-29
 
-Local history confirms [PR #1](https://github.com/HaseemArshad/mygymflow/pull/1), [PR #2](https://github.com/HaseemArshad/mygymflow/pull/2) and Phase 3C [PR #3](https://github.com/HaseemArshad/mygymflow/pull/3) merged. Clean start on feat/authentication at 7e6e27b matching main and cached origin/main. Phase 3D is local, unstaged, uncommitted and unpublished.
+Local history confirms [PR #1](https://github.com/HaseemArshad/mygymflow/pull/1), [PR #2](https://github.com/HaseemArshad/mygymflow/pull/2) and Phase 3C [PR #3](https://github.com/HaseemArshad/mygymflow/pull/3) merged. GitHub and local feat/authentication both point to published 3cfa3a5. Vercel reported its Preview Ready. The following refinements are local and uncommitted. Preview behavior and the revised UI still need verification after approved publication.
 
 ## Developer-confirmed infrastructure
 
@@ -10,14 +10,24 @@ Local history confirms [PR #1](https://github.com/HaseemArshad/mygymflow/pull/1)
 - Phase 3B complete on the first PC. Supabase mygymflow-dev uses Free in US East (Northern Virginia). The developer configured local, Vercel Development and Preview settings. Production Supabase settings remain intentionally absent.
 - Cloud settings, deployment and devices were not independently inspected in Phase 3C. Second workstation setup remains outstanding, leaving the [two-PC gate](docs/MASTER_PLAN.md#13-execution-milestones-and-gates) open.
 
+## Developer review
+
+On 2026-12-29 the developer confirmed manual account creation, successful local password login and authenticated dashboard rendering. Public signup and anonymous sign-in were disabled in development. Read-only Auth settings corroborated both switches, email enabled and confirmation required. No signup attempts or additional accounts. No live logout, persistence or refresh claims.
+
 ## Local implementation
 
-Approved private manual accounts, password login, persistent SSR sessions and independent protected checks under [ADR-0002](docs/decisions/0002-nextjs-modular-monolith.md). Added POST login and local logout, Proxy refresh, confirmed non-anonymous identity checks, private verification page and unavailable fallback. Developer approved black and pink and the current cat concept. [ADR index](docs/decisions/README.md) retains proposed implementation decisions. No new packages, cloud changes or database operations.
+Approved private manual accounts, password login, persistent SSR sessions and independent protected checks under [ADR-0002](docs/decisions/0002-nextjs-modular-monolith.md). Added POST login and local logout, Proxy refresh, confirmed non-anonymous identity checks, private verification page and unavailable fallback. Developer approved black and pink and a forward-facing seated cat beneath a pink barbell. [ADR index](docs/decisions/README.md) retains proposed implementation decisions. No new packages, cloud changes or database operations.
+
+The home card now shows the shared brand and a configured-only sign-in link without the foundation placeholder. Removed the two front paws from the seated mascot after developer review. Updated the accessible description and icon spacing. No authentication runtime changes in this refinement.
 
 ## Validation
 
-npm ci, npm ls --depth=0, audit (zero reported after network retry), lint, typecheck, format:check and 41 Vitest tests passed. Baseline 27. Edge production tests passed with synthetic Auth (9) and empty settings (5 passed, 4 configured-only skipped). Both builds passed with loopback access after a sandbox failure and fresh cache. Dev server returned 200 on / and /login and redirected a guest from /dashboard to /login. Read-only check:supabase returned 401 without key and 200 with publishable key. No live credentials used. Refresh propagation and throttling mocked. Static contrast checks and Edge viewports do not establish full accessibility.
+Windows locked native modules during npm ci. Restored workspace dependencies without saving changes and ran clean npm ci in an isolated temporary copy. Dependency listing, audit (zero reported), lint, typecheck, format:check and 43 Vitest tests passed. Both production builds passed. Edge Playwright passed 9 with synthetic Auth and 5 with empty settings (4 configured-only skips). Mock coverage includes expiry denial and refresh cookie propagation. Browser checks include console errors, narrow layouts, keyboard focus and local image decoding. A separate visible-control check confirmed 44px minimum login targets. SVG XML parsed. These checks do not establish full accessibility or physical Safari behavior.
+
+Development check:supabase passed after network retry (401 without key, 200 with publishable key). No credentials used for automated login. No Production configuration changes. Git whitespace, 91 local Markdown links and anchors, environment exclusions and a targeted tracked-file secret pattern search passed. No dedicated secret scanner available. External link availability was not exhaustively checked.
 
 ## Next actions
 
-Complete [manual setup](docs/setup/SUPABASE_AUTH.md), confirm signup and anonymous denials, provision synthetic user privately and verify real login, expiry, refresh and logout. Review recovery, MFA, CAPTCHA, shared IP limits and firewall before production. Keep Production disconnected. Developer IntelliJ review, authorized Git publication, trusted Preview, real iPhone Safari and developer merge pending. Reconcile merge status from history next time. Phase 3E covers migrations and ownership RLS including denied anonymous and cross-user writes. Phase 3F scope remains undefined. No personal records before security gates.
+Before merge complete [manual checks](docs/setup/SUPABASE_AUTH.md#manual-checks), review provider and environment separation, obtain IntelliJ review and publication approval, verify the reviewed Preview and physical Safari, and complete the [PR checklist](.github/pull_request_template.md). Active signup probes require separate approval. Developer controls merge.
+
+Phase 3E is next after review. Version migrations, test isolated recovery and ownership RLS including owner success and denied anonymous and cross-user reads and writes. Phase 3F scope remains undefined. Before production review recovery and revocation, backups, MFA, CAPTCHA, shared IP limits, firewall and separate infrastructure. No personal records before security gates.

@@ -5,11 +5,8 @@ export default function Home() {
     <main>
       <section className="panel text-center" aria-label="MyGymFlow">
         <Brand />
-        <p className="my-4 text-muted-foreground">
-          Application foundation ready
-        </p>
         {isConfigured() && (
-          <a className="action" href="/login">
+          <a className="action mt-4" href="/login">
             Sign in
           </a>
         )}

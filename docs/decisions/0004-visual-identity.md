@@ -6,11 +6,11 @@
 
 ## Status
 
-Proposed
+Proposed for implementation details. The [developer review](../../PROGRESS.md) confirms the palette and mascot direction. Final artwork and typography await review.
 
 ## Context
 
-The developer approved black and pink and the lifting cat for now.
+The developer approved black and pink and a forward-facing seated cat beneath a pink barbell.
 
 ## Decision
 

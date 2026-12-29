@@ -38,4 +38,6 @@ For the empty environment use a child process to preserve empty values on Window
 node -e "process.env.NEXT_PUBLIC_SUPABASE_URL='';process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY='';process.env.AUTH_TEST_MODE='empty';require('@next/env').loadEnvConfig(process.cwd());if(process.env.NEXT_PUBLIC_SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)throw Error('Unexpected configuration');require('node:child_process').execSync('npm.cmd run build && npm.cmd run test:e2e',{stdio:'inherit'})"
 ```
 
+The synthetic provider simulates password rejection, login, reload and logout. Vitest simulates an expired session with stale identity data and verifies denial. The Proxy test simulates SDK cookie rotation and checks request and response propagation and cache headers. These tests do not exercise live token expiry or revocation. See the [manual checks](../setup/SUPABASE_AUTH.md#manual-checks).
+
 Run npm.cmd test for validation, failure mapping, identity, refresh propagation and contrast. Browser tests use synthetic content only. Keep live checks separate, never save authentication traces and do not run load tests.

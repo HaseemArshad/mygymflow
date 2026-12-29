@@ -87,6 +87,13 @@ test.each([
   expect(await logout()).toMatch(/Could not/);
   expect(auth.signOut).not.toHaveBeenCalled();
 });
+test("an expired session cannot authorize access even with stale user data", async () => {
+  auth.getUser.mockResolvedValue({
+    data: { user },
+    error: { code: "session_expired" },
+  });
+  await expect(requireUser()).rejects.toThrow("redirect /login");
+});
 test("verified logout revokes only this session", async () => {
   expect(await requireUser()).toBe(user.id);
   auth.signOut.mockResolvedValue({ error: null });
