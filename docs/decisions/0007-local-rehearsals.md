@@ -26,6 +26,6 @@ Containers allow independent replay and recovery without copying personal record
 
 ## Consequences
 
-Clarified by the developer on 2026-12-30. Docker runs on demand for PC 1 rehearsals only. The future [weekly two-PC procedure](../development/DATABASE_RECOVERY.md#weekly-policy) uses compatible client utilities without a local server. Neither PC has to run continuously. Shared storage selection and scheduling remain future decisions and implementation.
+Clarified by the developer on 2026-12-30. Docker runs on demand for PC 1 rehearsals only. The future [weekly two-PC procedure](../development/DATABASE_RECOVERY.md#weekly-policy) uses Windows Task Scheduler and compatible client utilities without a local server. Neither PC has to run continuously. Recovery keys must work independently of the original Windows profile. F2 will implement these procedures and F3 will test them. Storage selection remains open.
 
 The operator maintains optional virtualization, disk capacity and a compatible licensed runtime. Check local and hosted versions separately. Follow [setup](../setup/DATABASE_SETUP.md) and [recovery](../development/DATABASE_RECOVERY.md). Successful local restoration would cover only the tested scope.

@@ -6,7 +6,7 @@
 
 ## Status
 
-Proposed. Initial SQL and provisioning approach approved for local preparation 2026-12-30.
+Accepted 2026-12-30. The developer approved ownership, row-level security and least-privilege access.
 
 ## Context
 

@@ -132,6 +132,21 @@ Deployment: import repo in Vercel after scaffold; configure environment, preview
 Costs: target Vercel Hobby $0 + Supabase Free $0 + GitHub $0 + USDA $0. Free quotas and inactivity rules can change. Optional domain, paid backups or native Apple membership later. No paid service authorized.
 
 ## 13. Execution milestones and gates
+
+The developer revised Phase 3F on 2026-12-30. Keep one branch and one consolidated PR. Follow the [release workflow](development/RELEASE_WORKFLOW.md) in order.
+
+- E validates the current branch, reconciles decisions and prepares the initial PR draft.
+- F1 provisions a separate Supabase project while application access stays disabled.
+- F2 builds reusable weekly backup and isolated recovery tools.
+- F3 proves PC 1 scheduling, independent restoration and Production security; cross-PC backup recovery is optional.
+- F4 repeats validation, publishes the reviewed revision, accepts Preview and completes developer review and merge.
+- F5 separately enables application access after merge and verifies Production.
+- Phase 4 begins fitness functionality after acceptance. Review the first feature scope separately.
+
+### Earlier planning sequence
+
+The numbers below order product ideas only. Use the release gates above for current phase numbering and approvals.
+
 0. Repo docs, public repository safety, accounts, Windows tooling. Gate: both PCs clone.
 1. Scaffold, CI, design tokens, mock screens, auth/RLS, dev DB. Gate: anonymous access denied and preview on iPhone.
 2. Health feasibility spike before promising workout import. Gate: sample POST and actual workout availability documented; fallback selected.

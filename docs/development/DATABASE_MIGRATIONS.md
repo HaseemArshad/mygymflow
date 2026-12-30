@@ -26,6 +26,10 @@ Use only the [unlinked rehearsal roots](../setup/DATABASE_SETUP.md#optional-reco
 
 Compare [C1 definitions](DATABASE_SECURITY.md#phase-3f-c1-catalog-review), including private function privileges and both UPDATE predicates. Capture `& $cli gen types --lang typescript --schema public --workdir $root` privately as UTF-8 and compare with tracked public types after normalizing line endings. Investigate differences in generated metadata separately from application columns. Do not rewrite tracked types from an isolated target. Repeat from scratch on the restore root.
 
+### Replay evidence, 2026-12-30
+
+Both independently initialized PostgreSQL 17.12 instances started without application relations, migration entries or Auth users. Local migration up applied only 20261230120344 on each. History and inspected catalogs matched. Local TypeScript output differed in formatting and omitted the hosted PostgREST version metadata. A strict TypeScript equality assertion on the complete public schema type passed on each. Local PostgREST v16.8 differs from hosted type metadata 17.2. Keep the hosted file authoritative.
+
 ## Failure decisions
 
 - Stop on failed validation, unknown versions or a wrong target. Check whether any statement committed. Correct unpublished SQL only if never applied anywhere shared.

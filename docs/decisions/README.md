@@ -15,9 +15,8 @@ The [master plan](../MASTER_PLAN.md) §§7–11 describes the proposed architect
 
 - [ADR-0001 — Unified Next.js TypeScript application](0001-unified-nextjs-application.md) — Proposed during Phase 2, architecture resolved by ADR-0002
 - [ADR-0002 — Unified Next.js modular monolith](0002-nextjs-modular-monolith.md) — Accepted 2026-12-29
-- [ADR-0003 - Supabase authentication](0003-supabase-authentication.md) - Proposed implementation, private account model approved
-- [ADR-0004 - Visual identity](0004-visual-identity.md) - Proposed implementation, palette and mascot direction approved
-
-- [ADR-0005 - Remote-first database development](0005-remote-first-database-development.md) - Proposed
-- [ADR-0006 - Profile ownership and access](0006-database-ownership-and-access.md) - Proposed
+- [ADR-0003 - Supabase authentication](0003-supabase-authentication.md) - Accepted 2026-12-30
+- [ADR-0004 - Visual identity](0004-visual-identity.md) - Accepted 2026-12-30
+- [ADR-0005 - Remote-first database development](0005-remote-first-database-development.md) - Accepted 2026-12-30
+- [ADR-0006 - Profile ownership and access](0006-database-ownership-and-access.md) - Accepted 2026-12-30
 - [ADR-0007 - Optional local Supabase rehearsals](0007-local-rehearsals.md) - Accepted 2026-12-30

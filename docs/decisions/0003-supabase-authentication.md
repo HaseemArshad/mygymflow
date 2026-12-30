@@ -6,7 +6,7 @@
 
 ## Status
 
-Proposed for implementation details. The [developer review](../../PROGRESS.md) confirms manual accounts, password login, persistent sessions and independent protected checks. The specific POST and Proxy design awaits final review.
+Accepted 2026-12-30. The developer approved manual accounts, password login, persistent sessions, independent protected checks, Server Actions and Proxy.
 
 ## Context
 
