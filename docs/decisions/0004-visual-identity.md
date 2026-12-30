@@ -6,7 +6,7 @@
 
 ## Status
 
-Proposed for implementation details. The [developer review](../../PROGRESS.md) confirms the palette and mascot direction. Final artwork and typography await review.
+Accepted 2026-12-30. The developer approved the black and pink identity, forward-facing cat beneath the pink barbell, Geist typography and editable SVG assets.
 
 ## Context
 

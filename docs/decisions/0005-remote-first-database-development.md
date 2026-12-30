@@ -6,7 +6,7 @@
 
 ## Status
 
-Proposed. Local Stage A implementation approved 2026-12-30.
+Accepted 2026-12-30. The developer approved remote-first development with optional isolated local rehearsals.
 
 ## Context
 

@@ -8,4 +8,4 @@ Adapted from InstaVest. Public source code does not imply public application acc
 - Require Supabase authentication, disable public signup, enforce RLS and ownership checks on every personal table and API. Test anonymous and second-user denial before real data. Do not rely on hidden URLs or frontend checks.
 - Apple Shortcut uses a scoped revocable ingestion token, never a Supabase service key. Do not publish a configured shortcut. No sensitive request bodies in logs.
 - Separate preview/dev from production data; never expose production secrets to untrusted PR builds. Keep real health data out of CI, issue reports and AI prompts. No public database access beyond authenticated RLS policies.
-- Review deployment settings and backup/restore before production. No runtime security controls have been implemented yet.
+- Review deployment settings and verify restoration before production. Server identity checks and profile RLS are implemented. Follow the [security validation guide](development/SECURITY_VALIDATION.md) before publication.

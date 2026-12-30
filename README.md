@@ -4,6 +4,8 @@ MyGymFlow is a private, single-user fitness journal for iPhone and desktop brows
 
 ## Current implementation
 
+Phase 3E established the ownership-protected profiles schema. Phase 3F validates the foundation. Follow the [release gates](docs/development/RELEASE_WORKFLOW.md) and [recovery policy](docs/development/DATABASE_RECOVERY.md#weekly-policy) before enabling Production access.
+
 The public foundation at `/` works without Supabase. Phase 3D adds `/login`, a private `/dashboard` verification page and current-session logout. Production authentication remains disabled. No personal data storage or offline functionality yet. See [authentication and testing](docs/development/AUTHENTICATION.md), [manual setup](docs/setup/SUPABASE_AUTH.md), [visual identity](docs/development/VISUAL_IDENTITY.md) and [future API conventions](docs/development/API_CONVENTIONS.md).
 
 - Next.js 16.5.3 App Router and Turbopack, React 19.3.1 and strict TypeScript 6.0.3
@@ -56,6 +58,8 @@ Use `npm.cmd` in place of `npm` on Windows when needed. See [workstation setup](
 ## Public repository safety
 
 Use synthetic data only. Never commit credentials, real health records, exports or personal screenshots. Keep [the environment example](.env.example) empty of values. Future secrets belong in ignored local configuration and separate Vercel environments. Keep privileged keys server-only. Authentication and tested database ownership policies are required before storing personal records. Read [the safety policy](docs/PUBLIC_REPOSITORY_SAFETY.md).
+
+Local backup commands and their authorization gates are documented in the [recovery guide](docs/development/DATABASE_RECOVERY.md#pc-1-commands-and-prerequisites).
 
 ## Database foundation
 
