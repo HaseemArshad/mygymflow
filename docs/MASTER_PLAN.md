@@ -70,7 +70,7 @@ Flow: iPhone Watch -> Apple Health -> Shortcuts -> authenticated HTTPS POST -> V
 See [ADR-0002](decisions/0002-nextjs-modular-monolith.md) for the accepted unified Next.js architecture, module locations and trust boundaries. Create directories as features need them.
 
 ## 8. Data model
-All personal tables have user_id UUID referencing auth.users; UUID primary keys, created_at/updated_at timestamptz, indexes on user_id/date and foreign keys. Composite owner foreign keys prevent cross-user references. Store UTC timestamps plus local activity date/timezone; kg, meters, seconds, grams, mL canonical; convert at display. Numeric nonnegative checks; null for missing values.
+Personal tables use user_id UUID referencing auth.users except profiles, whose id is both primary key and owner; UUID primary keys, created_at/updated_at timestamptz, indexes on user_id/date and foreign keys. Composite owner foreign keys prevent cross-user references. Store UTC timestamps plus local activity date/timezone; kg, meters, seconds, grams, mL canonical; convert at display. Numeric nonnegative checks; null for missing values.
 - profiles: timezone, units, week_start.
 - goals: type, value, unit, effective_from; historical goals retained.
 - exercises: name, equipment, muscle tags, measurement type, custom flag.

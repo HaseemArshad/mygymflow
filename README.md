@@ -56,3 +56,7 @@ Use `npm.cmd` in place of `npm` on Windows when needed. See [workstation setup](
 ## Public repository safety
 
 Use synthetic data only. Never commit credentials, real health records, exports or personal screenshots. Keep [the environment example](.env.example) empty of values. Future secrets belong in ignored local configuration and separate Vercel environments. Keep privileged keys server-only. Authentication and tested database ownership policies are required before storing personal records. Read [the safety policy](docs/PUBLIC_REPOSITORY_SAFETY.md).
+
+## Database foundation
+
+Phase 3E has applied the profiles migration to development. Both clients use [generated public types](src/types/database.types.ts). The [server repository](src/server/repositories/profiles.ts) is exercised through local tests. No application route requires it. See [Windows setup](docs/setup/DATABASE_SETUP.md), [migrations](docs/development/DATABASE_MIGRATIONS.md), [security and tests](docs/development/DATABASE_SECURITY.md) and [recovery](docs/development/DATABASE_RECOVERY.md).

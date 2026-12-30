@@ -13,7 +13,14 @@
     "check:supabase": "node --env-file-if-exists=.env.local scripts/check-supabase.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "db:version": "supabase --version",
+    "db:migration:new": "supabase migration new",
+    "db:migrations": "supabase migration list --remote",
+    "db:dry-run": "supabase db push --remote --skip-vault --dry-run",
+    "test:db": "vitest run --config vitest.database.config.ts",
+    "db:types": "node --env-file=.env.local scripts/database-types.ts",
+    "db:types:check": "node --env-file=.env.local scripts/database-types.ts --check"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
@@ -36,6 +43,7 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
+    "supabase": "3.8.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.79.0",

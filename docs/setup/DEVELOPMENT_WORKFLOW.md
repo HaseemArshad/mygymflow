@@ -136,3 +136,7 @@ Stop and investigate failures. Playwright starts and stops the production server
 | Fast-forward refused or push rejected | Fetch and inspect `git log --oneline --left-right 'HEAD...@{upstream}'` for a tracked branch. Preserve both histories and agree on conflict resolution with the developer. Never force push. |
 | Authentication fails | Verify the remote URL and account, then reauthenticate through Git Credential Manager. Keep tokens out of URLs. |
 | Different behavior across PCs | Compare branch, commit, Node/npm versions, lockfile and required variable names without exposing values. Reinstall from the matching lockfile when appropriate. |
+
+## Shared development database
+
+Follow [database setup](DATABASE_SETUP.md) on each PC. Only one operator applies reviewed migrations after separate approval. Installing dependencies and starting Next.js never applies SQL.
