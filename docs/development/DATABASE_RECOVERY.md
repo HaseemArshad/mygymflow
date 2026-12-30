@@ -1,14 +1,49 @@
-# Development backup and recovery
+# Database backup and recovery
 
 Git reconstructs application DDL, never rows. Treat Free as requiring independent exports. Do not depend on downloadable managed backups or paid point-in-time recovery. Recheck [plan coverage](https://supabase.com/docs/guides/database/backups) before rollout. PITR adds cost and requires separate approval.
 
 Before risky changes verify the exact project and stop competing writes. Obtain export authorization. Use a private encrypted volume outside the clone and cloud sync. Record the UTC time, server version, migration version, export scope and checksums separately. Keep a second encrypted copy and recovery keys separately. Never attach dumps to issues.
 
-For a reviewed logical export use compatible PostgreSQL 17 pg_dump tooling on an approved workstation or inspect the pinned CLI's db dump help and dry-run first. The CLI may require Docker. Prefer a TLS direct connection or session pooler for IPv4, with private credential prompts. Avoid transaction pooling for these operations. No tooling installation is assumed.
+For future weekly exports use the [Windows client setup](../setup/DATABASE_SETUP.md#weekly-backup-clients) without Docker. Container clients are appropriate for the current isolated drill. No hosted export is authorized.
 
 - Capture schema-only definitions for public and app_private for comparison, including grants and triggers. Review ownership and managed dependencies before restoring.
 - Capture application data separately in a data-only archive. A public-only dump excludes Auth identities. Arrange separate supported Auth recovery before relying on UUID foreign keys. Do not insert into managed Auth tables. Recreated accounts may need a reviewed ownership mapping and password recovery. Reauthenticate sessions.
 - Preserve Storage object bytes separately from metadata, and document provider settings, redirect URLs and private secret recovery separately.
+
+## Weekly policy
+
+Revised and approved 2026-12-30. Plan one encrypted logical backup per week, retain eight distinct weekly recovery points and take an additional fresh backup before significant or risky migrations. Require at least one independent off-device copy and secure recovery keys separately from archives. Target zero additional recurring cost. Rehearse before meaningful Production use, quarterly and after material database changes.
+
+The recovery point objective is seven days conditional on successful execution. Measure age from the verified snapshot time in UTC, not when a file synced. Both PCs being offline, failed exports or delayed verification may cause more than seven days of data loss. Same-day recovery is a target with no measured guarantee. No weekly script, scheduler, storage integration, production credentials or monitoring is operational.
+
+### Future two-PC procedure
+
+1. Run the same reviewed version on either Windows PC. Eventually configure Task Scheduler for regular due checks, startup or sign-in catch-up and [missed timed starts](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasksettings-startwhenavailable). Prevent overlapping local runs. No continuously powered PC or Docker daemon is required.
+2. Read authoritative shared state from the selected private store. Require a verified completion record, expected environment and scope, plausible snapshot time and matching available encrypted object, length and digest. Reject stale sync metadata, future times, partial files and orphan markers. Skip a routine export only if the newest valid recovery point is younger than seven days. A migration backup always requires a fresh snapshot.
+3. Prefer a provider-supported conditional lease with expiry and recheck after acquiring it. A synced lock file cannot serialize two offline clients. If atomic coordination is unavailable, use globally unique immutable run names, tolerate duplicate uploads and reconcile by verified snapshot week. Never overwrite another run. On uncertain state defer deletion and retry verification.
+4. Stage privately outside Git and sync folders. Check tool success, archive inventory, expected scope and checksum. Encrypt locally, authenticate and decrypt a test copy and verify the original digest before upload. Keep database credentials and recovery keys outside shared storage. Upload only ciphertext and minimal integrity metadata. Verify the off-device object independently before publishing its authenticated completion record last. Readers must revalidate both even if synchronization delivers the record first.
+5. Retire older points only after successful publication and a fresh shared inventory confirms eight distinct verified weekly points remain. Concurrent duplicates and additional migration copies must not displace a week. Serialize retention or defer it to manual review. Never delete the last good copy or a migration backup still needed for rollback.
+6. Record sanitized failure and overdue states separately. Alert when no valid backup exists or the last success exceeds seven days. An offline pair cannot report until a PC returns. Retry transient failures with bounds, release leases, close sessions, dispose of private temporary material and exit. Never mark a failed run successful or leave a worker running.
+
+Later compare existing private OneDrive, Google Drive or equivalent capacity, independent recovery access, version history, deletion propagation, offline placeholders, conditional writes and remote checksum support. Verify that sync deletion cannot destroy every recovery copy. No provider or paid plan has been selected.
+
+## Proposed C2 synthetic drill
+
+1. After separate approval prepare [isolated infrastructure](../setup/DATABASE_SETUP.md#optional-recovery-workstation). Confirm a fresh PostgreSQL 17 Supabase baseline, no application tables and no shared credentials. Replay Git migrations once. Compare history, public types, constraints, triggers, grants and policies with the [catalog baseline](DATABASE_SECURITY.md#phase-3f-c1-catalog-review). Use target-specific local type generation. The repository check script deliberately targets shared development.
+2. Provision only approved isolated synthetic identities through supported Auth mechanisms. Establish known owner rows through ordinary clients. Run separate owner-level SQL constraints and ordinary authorization tests. Record expected synthetic counts, timestamps and ownership privately.
+3. Prefer matching PostgreSQL 17 [pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html) custom format for application data only. Restrict the first drill to public.profiles. Verify successful exit, nonzero size, checksum after transfer, independent decryption and archive inventory. Inspect expected objects before restoring. A readable inventory alone does not verify row recovery.
+4. On a second clean isolated target replay the same migrations. Confirm compatible Auth identities or rehearse an explicitly reviewed one-to-one UUID mapping before import. Stop on missing or ambiguous owners. Never disable constraints to force recovery. Use [pg_restore](https://www.postgresql.org/docs/17/app-pgrestore.html) for a matching custom archive with error stopping and a single transaction where compatible. Plain SQL requires a reviewed SQL client script with error stopping. Avoid clean/drop options.
+5. Verify restored values, counts, timestamps and correct ownership before any further updates. Repeat constraints, grants, trigger behavior and ordinary owner, guest and cross-owner checks. Test sign-in with recovered identities. Record API versus application coverage separately. Measure recovery point and elapsed time. On failure quarantine the isolated target, retain the last good artifact and investigate before retrying. Obtain separate cleanup approval.
+
+This drill cannot restore passwords, MFA factors, sessions, configuration or Storage bytes from a profiles archive. Identity recovery and private configuration reconstruction remain separate gates. No shared development export is needed.
+
+## Archive handling for the approved local drill
+
+Start a recovery timer when beginning reconstruction of the second clean target. Stop only after integrity, owner and denial checks pass. Record backup age separately. For the first synthetic drill only, use the verified source container's PostgreSQL 17 tools with a local socket. Use pg_dump options `-Fc --data-only --table=public.profiles --no-owner --no-privileges`. Keep binary output away from PowerShell text pipelines. Require successful exit, nonzero length and a private pg_restore --list review limited to expected profile data. Never print rows. Keep plaintext on encrypted private storage or in memory.
+
+Use authenticated encryption with a fresh random key and nonce per archive using [Node crypto](https://nodejs.org/api/crypto.html). Preserve the format version, nonce and authentication tag with ciphertext. Protect the key separately and verify retrieval independently. Compare protected SHA-256 digests before and after transfer, authenticate the entire archive before handing plaintext to the restore tool, then compare the original and decrypted digests. Reject tampered bytes. The C2 in-memory AES-256-GCM check used 4096 random bytes only. No database archive, key custody or off-device recovery was tested.
+
+If both isolated Auth UUIDs match, require empty profiles and restore with pg_restore --data-only --single-transaction --exit-on-error under the verified local owner. If UUIDs differ, stop direct import. Verify one-to-one correspondence by the two controlled fixture names and independently confirmed Auth identities. Use a separate isolated staging database with the same column layout to inspect the archive privately and map only id during transactional import into the constrained target. Abort on duplicates, ambiguity, missing users or mismatched counts. Preserve all other values including timestamps. Do not rewrite managed Auth tables, disable triggers or waive constraints. Repeat the [local assertions](DATABASE_SECURITY.md#local-rehearsal-sequence) appropriate to populated profiles before the final cascade check.
 
 ## Restore rehearsal
 

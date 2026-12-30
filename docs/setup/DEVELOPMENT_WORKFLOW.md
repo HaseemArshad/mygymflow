@@ -139,4 +139,8 @@ Stop and investigate failures. Playwright starts and stops the production server
 
 ## Shared development database
 
+Neither workstation needs Docker for ordinary development or the planned [weekly backups](../development/DATABASE_RECOVERY.md#weekly-policy). Only PC 1 is designated for optional recovery rehearsals. PC 2 will eventually need compatible [PostgreSQL client utilities](DATABASE_SETUP.md#weekly-backup-clients) and independent private credentials. No backup task is configured on either PC.
+
+PC 2 acceptance checklist after approved publication. Verify Git, Node 26.x, npm 11.21.3, Codex authentication and IntelliJ terminal resolution. Clone or fast-forward the reviewed branch and match its SHA. Run npm.cmd ci, configure ignored .env.local independently and authenticate and link the repository CLI to mygymflow-dev. Run npm.cmd run db:version, db:migrations, db:types:check and check:supabase through npm.cmd run. Run the automated checks in the validation section, then npm.cmd run dev and [verify login and logout](SUPABASE_AUTH.md#manual-checks). Do not reapply existing migrations. Record PC 2 separately. [Optional isolation](DATABASE_SETUP.md#optional-recovery-workstation) is unnecessary for ordinary development.
+
 Follow [database setup](DATABASE_SETUP.md) on each PC. Only one operator applies reviewed migrations after separate approval. Installing dependencies and starting Next.js never applies SQL.

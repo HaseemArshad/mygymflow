@@ -6,6 +6,31 @@ Authentication identifies a caller. SQL grants permit operations. RLS checks eac
 
 For future children use a unique parent key (user_id, id), matching child foreign key (user_id, parent_id), independent ownership RLS and indexes justified by queries. Preserve [canonical units and time semantics](../MASTER_PLAN.md).
 
+## Phase 3F C1 catalog review
+
+On 2026-12-30 the only relations in public and app_private were profiles and its valid, ready unique btree primary index. Verified required UUID id default auth.uid(), nullable text display_name and both required timestamptz columns defaulting to now(). All three constraints were validated, including the Auth cascade and length, trim, whitespace and control character checks. All four foreign key triggers were enabled.
+
+The enabled row trigger runs before UPDATE. The sole routine in those schemas is the PL/pgSQL invoker function with empty search path assigning pg_catalog.statement_timestamp(). RLS is enabled without FORCE. All three permissive policies target authenticated and require matching id and an explicit false is_anonymous claim. Verified SELECT USING, INSERT WITH CHECK and both UPDATE expressions. A missing claim cannot satisfy the predicate.
+
+| Role | Effective profile access | Bypasses RLS |
+| --- | --- | --- |
+| anon | None | No |
+| authenticated | SELECT all columns, INSERT id and display_name, UPDATE display_name | No |
+| service_role | No profile table or column grants observed | Yes |
+
+None had app_private usage or create rights or direct trigger function execution. RLS bypass alone does not grant table permissions. The sole security advisor finding remained disabled leaked-password protection. See [security validation](SECURITY_VALIDATION.md) for earlier API checks and outstanding dashboard verification.
+
+The [live suite](../../tests/integration/profiles.test.ts) uses nonpersistent ordinary sessions and verifies owner reads after denials. The [guard](../../tests/integration/profile-settings.ts) requires matching development link, independent fixtures and process-only approval. Never persist approval. Existing fixtures skip creation but updates still write. Do not repoint this suite or weaken its safeguards.
+
+In separately approved isolation test guest denial, missing and anonymous claims, owner creation and updates, cross-owner isolation, protected columns and deletion. Read back both records after denials. Column permissions can reject owner reassignment before UPDATE WITH CHECK runs.
+
+### Local rehearsal sequence
+
+1. Verify the [disposable target](../setup/DATABASE_SETUP.md#optional-recovery-workstation) before every write. Use the local Auth admin interface only to provision confirmed owner-a@example.invalid and owner-b@example.invalid with independent generated passwords. Require exactly two identities and an empty profiles table. Keep all material in memory outside Git. Never use administrative keys as evidence for ordinary authorization.
+2. Feed [profiles.sql](../../supabase/tests/profiles.sql) through stdin inside the verified database container with `docker exec -i -e PGOPTIONS="-c mygymflow.isolated=rehearsal" $db psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres`. Require a Unix socket and no inherited host override. The session marker is an extra guard only. Verify exit 0, final rollback and empty profiles. Owner assertions expect 23503, 23502, 23514 and 23505, valid 1 and 80 character names and trigger timestamps. The authenticated role section simulates claims inside PostgreSQL. This is separate from token-bearing API tests.
+3. Use three nonpersistent SDK clients pinned to the verified loopback API and local publishable key. Sign in each owner separately and keep one client unauthenticated. Before owner creation reject foreign inserts. Then exercise the [live development results](#live-development-results) matrix locally, including protected column writes, guest writes and private schema exclusion. Recheck owner values after each denial. Never invoke the hosted integration suite for this.
+4. Repeat owner and denial checks after [restore](DATABASE_RECOVERY.md). Only after reviewing restored values, use local Auth administration to delete one designated disposable identity and verify only its profile disappears. Never delete an existing hosted account. Execution remains pending.
+
 ## Application boundary
 
 The [server-only repository](../../src/server/repositories/profiles.ts) calls verifiedId with the same request client used for queries. It returns only the name and timestamps. getOwnProfile reads without creating. ensureOwnProfile inserts the verified id only if absent and re-reads after a duplicate key race. updateOwnDisplayName accepts only an object with display_name (string or null). A successful read or update with profile null means no visible row, so never report a saved change in that case. Handle unauthorized, invalid and unavailable failures without exposing provider details. No shared cache, public endpoint or login side effects. Run `npm.cmd test -- tests/unit/profiles.test.ts` for [SDK request tests](../../tests/unit/profiles.test.ts) using mocked fetch. Generated types describe storage, domain models describe application meaning and Zod checks runtime input. The [input schema](../../src/features/profiles/schema.ts) rejects extra keys and surrounding whitespace. PostgreSQL independently enforces 1-80 characters, ordinary edge spaces, blank and control checks for non-null names. Unicode whitespace classification can differ by database locale.

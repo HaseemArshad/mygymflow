@@ -14,16 +14,23 @@ Use the existing authorized development account for repeat checks. See [verifica
 
 ## Manual checks
 
+Use the approved Preview only after [deployment verification](../development/SECURITY_VALIDATION.md#private-dashboard-checks). On the physical iPhone include Show/Hide, Face ID-assisted autofill where available, keyboard dismissal, no horizontal overflow, refresh, close and reopen Safari, logout, Back and direct dashboard denial. If Add to Home Screen is offered, open the shortcut separately, record its launch mode and repeat sign-in and sign-out checks. Do not assume session sharing or offline support. Browser emulation cannot close this gate.
+
 The developer provisioned the account and confirmed local [password login](https://supabase.com/docs/guides/auth/passwords) and dashboard rendering on 2026-12-29. Both signup switches were confirmed off. A read-only development settings check also confirmed disabled signup and anonymous access, enabled email and required confirmation. No account creation probes ran.
 
 1. In a fresh private window request /dashboard. Expect /login without protected content. Try one incorrect password. Expect a generic incorrect email or password message without account status or provider details. Close the private window.
 2. In a regular browser profile with persistent storage, sign in with the existing account. Check the dashboard confirmation and Sign out. Reload, then close and reopen the browser and revisit /dashboard. Expect continued access where supported. Record any storage restrictions.
 3. For optional live refresh evidence, revisit after normal access-token expiry while the refresh session is valid. Expect continued access. Review refresh events privately. With an already invalid or expired session that cannot refresh, expect /login. Do not alter timeouts, copy tokens or revoke sessions for this check. Mock coverage is described in [authentication tests](../development/AUTHENTICATION.md).
 4. Sign out of the test session. Check Back, reload and direct /dashboard navigation. No protected content should be available.
-5. In Vercel open mygymflow > Deployments. Filter by Preview and feat/authentication. Match the exact reviewed commit and Ready status before opening its deployment URL. Confirm Preview uses development settings and Production has no Supabase variables. Pass Vercel protection separately, then repeat the app checks. Inspect the mascot, entry link, login and dashboard and check for unexpected console errors. A previous commit cannot verify new artwork.
+5. After approved publication, filter Vercel Deployments by Preview and chore/cloud-security-validation. Match the reviewed commit and Ready status. Confirm Preview uses development settings. Pass Vercel protection separately, then repeat the app checks. Inspect the mascot, entry link, login and dashboard and check for unexpected console errors. Leave Production untouched.
 6. On physical iPhone Safari open the same trusted URL. Check portrait and landscape, no horizontal overflow, black and pink contrast, clear ear gap, keyboard, 44px targets, VoiceOver, zoom, paste and password manager autofill. Sign in, check the dashboard, reload, sign out and revisit /dashboard to verify denial. Installed apps may use separate storage.
 
+7. While signed in, open /login and expect /dashboard. Use another regular browser profile or Safari with independent storage. Sign in separately and sign out locally in the first browser. Verify the second session still works on reload, then sign out there. A second tab may share cookies. Check previously open tabs on reload. Stop on any unexpected protected content.
+8. For Phase 3F record each result privately by environment, browser, date and pass, fail or inconclusive. Distinguish a successful reload from confirmed refresh after natural expiry. If the provider event cannot be confirmed, leave refresh unverified. Never share tokens, screenshots, logs or account identifiers.
+
 ## Recovery and production gate
+
+Follow the [account and device incident checklist](../development/INCIDENT_RESPONSE.md). Recovery actions require separate approval.
 
 Protect GitHub, Vercel, Supabase and administrative email with MFA and unique passwords. Keep recovery codes offline, restrict admin access and review authentication and deployment activity privately.
 

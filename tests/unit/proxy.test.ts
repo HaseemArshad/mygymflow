@@ -20,6 +20,10 @@ vi.mock("@supabase/ssr", () => ({
           ],
           { Pragma: "no-cache" },
         );
+        await cookies.setAll?.(
+          [{ name: "old", value: "", options: { maxAge: 0 } }],
+          { Expires: "0" },
+        );
       },
     },
   }),
@@ -41,5 +45,7 @@ test("refresh forwards cookies to server and browser and preserves SDK cache con
     secure: true,
   });
   expect(result.headers.get("pragma")).toBe("no-cache");
+  expect(result.headers.get("expires")).toBe("0");
+  expect(result.cookies.get("old")?.maxAge).toBe(0);
   expect(result.headers.get("cache-control")).toContain("no-store");
 });

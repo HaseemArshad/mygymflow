@@ -58,6 +58,9 @@ test("rejects malformed and missing fields before auth", async () => {
 });
 test.each([
   [400, /incorrect/],
+  [401, /incorrect/],
+  [403, /incorrect/],
+  [422, /incorrect/],
   [429, /Too many/],
   [500, /unavailable/],
 ] as const)("sanitizes status %i", async (status, message) => {
@@ -72,6 +75,23 @@ test("network failure is generic", async () => {
   auth.signInWithPassword.mockRejectedValue(Error("internal"));
   expect((await login({}, form())).error).toMatch(/unavailable/);
 });
+test("a provider response without a session never redirects", async () => {
+  auth.signInWithPassword.mockResolvedValue({ data: { session: null } });
+  expect((await login({}, form())).error).toMatch(/unavailable/);
+});
+test("identity outage denies access and cannot confirm logout", async () => {
+  auth.getUser.mockRejectedValue(Error("private detail"));
+  await expect(requireUser()).rejects.toThrow("redirect /login");
+  expect(await logout()).toBe(
+    "Could not confirm sign-out. Check your connection and retry.",
+  );
+  expect(auth.signOut).not.toHaveBeenCalled();
+});
+test("invalid configuration never attempts an identity request", async () => {
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.invalid");
+  await expect(requireUser()).rejects.toThrow("redirect /login");
+  expect(auth.getUser).not.toHaveBeenCalled();
+});
 test("missing configuration denies protected requests", async () => {
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
   await expect(requireUser()).rejects.toThrow("redirect /login");
@@ -81,6 +101,7 @@ test.each([
   null,
   { ...user, is_anonymous: true },
   { ...user, email_confirmed_at: null },
+  { ...user, email: null, user_metadata: { email: user.email } },
 ])("denies invalid identity %#", async (invalid) => {
   auth.getUser.mockResolvedValue({ data: { user: invalid } });
   await expect(requireUser()).rejects.toThrow("redirect /login");

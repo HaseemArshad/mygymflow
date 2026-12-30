@@ -21,12 +21,40 @@ const token = [
   encode(randomUUID()),
 ].join(".");
 const { fetch, URL, Response, Headers } = globalThis;
+const renewable = new Set();
 globalThis.fetch = async (input, init) => {
   const url = new URL(input.url ?? input);
   if (!url.hostname.endsWith(".supabase.co")) return fetch(input, init);
   if (url.origin !== origin) throw Error("Unexpected provider");
   if (url.pathname === "/auth/v1/token") {
-    if (JSON.parse(init.body).email !== user.email)
+    const { email, refresh_token } = JSON.parse(init.body);
+    if (url.searchParams.get("grant_type") === "refresh_token") {
+      // Concurrent SSR requests may present the same synthetic refresh token.
+      if (!renewable.has(refresh_token))
+        return Response.json(
+          { message: "Expired", code: "refresh_token_not_found" },
+          { status: 400 },
+        );
+    } else if (
+      ["renew@example.invalid", "expired@example.invalid"].includes(email)
+    ) {
+      // No user endpoint accepts this initial token. Access requires SDK renewal.
+      const refresh = randomUUID();
+      if (email === "renew@example.invalid") renewable.add(refresh);
+      return Response.json({
+        user,
+        access_token: randomUUID(),
+        refresh_token: refresh,
+        expires_in: 1,
+        expires_at: Math.floor(Date.now() / 1000) - 1,
+        token_type: "bearer",
+      });
+    } else if (email === "outage@example.invalid")
+      return Response.json(
+        { message: "internal test detail" },
+        { status: 500 },
+      );
+    else if (email !== user.email)
       return Response.json(
         { message: "internal test detail", code: "invalid_credentials" },
         { status: 400 },

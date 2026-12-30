@@ -20,3 +20,4 @@ The [master plan](../MASTER_PLAN.md) §§7–11 describes the proposed architect
 
 - [ADR-0005 - Remote-first database development](0005-remote-first-database-development.md) - Proposed
 - [ADR-0006 - Profile ownership and access](0006-database-ownership-and-access.md) - Proposed
+- [ADR-0007 - Optional local Supabase rehearsals](0007-local-rehearsals.md) - Accepted 2026-12-30
