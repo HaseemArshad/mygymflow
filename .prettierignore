@@ -5,6 +5,7 @@ test-results/
 node_modules/
 next-env.d.ts
 package-lock.json
+src/types/database.types.ts
 *.md
 .github/
 .idea/

@@ -32,3 +32,13 @@ For password changes or lost access, independently verify the account owner. Use
 For suspected compromise, ban the account through Auth administration, revoke sessions, rotate the password, investigate access and verify denial before reinstatement. With a valid controlled user session, Supabase global sign-out revokes all refresh sessions. Do not assume JWTs expire immediately. Before deletion review data retention, ownership and recovery separately. Provision future accounts manually and test user isolation first.
 
 Before any real records require a separate approved production project, tested recovery and backups, abuse controls and a decision on [TOTP MFA](https://supabase.com/docs/guides/auth/auth-mfa). Basic MFA is [included on Free](https://supabase.com/pricing). Enforce assurance levels in server checks and RLS if enabled. Password theft remains a risk until then.
+
+## Dedicated database test accounts
+
+Use two synthetic aliases you control. Both confirmed accounts can enter the development application and trusted Preview. Protect them like the existing account.
+
+1. Verify mygymflow-dev and its reference. In Authentication > Users choose Add user > Create new user. Avoid invitations. Create A and B separately with distinct password-manager generated passwords. Confirm only controlled addresses. Keep signup and anonymous login off. Leave the original account and profiles untouched.
+2. Verify both show as confirmed. Keep UUIDs, credentials and screenshots private.
+3. Run git check-ignore .env.database-test.local and verify it returns the filename. Use that ignored root file on the testing PC. Copy only the two NEXT_PUBLIC_SUPABASE_ and five MYGYMFLOW_TEST_ variable names from [the example](../../.env.example) if the file is absent on PC 2. Populate the URL and publishable key from development .env.local, the reference from the dashboard and the two credential pairs privately. Single-quote passwords containing # or spaces. Use UTF-8. Never include a privileged key or write authorization.
+
+Stop before login or [live tests](../development/DATABASE_SECURITY.md). Never use these identities for ordinary development data.
