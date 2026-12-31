@@ -785,3 +785,1501 @@ Use CSS and selective Motion transitions without compromising responsiveness.
 The exact exercise dataset, illustration-production workflow, complete tracking-type model, personal-record eligibility rules and advanced chart calculations remain open for later design and implementation review.
 
 Batch 2 visual exploration is complete for now. Subsequent design discoveries may revise these requirements.
+
+## Batch 3 — Routine Management and Workout Scheduling
+
+**Status:** Visual direction approved. Functional and technical requirements remain subject to refinement during subsequent design batches and implementation planning.
+
+### Reference images
+
+The four approved Obsidian & Rose mockups establish the visual direction for:
+
+1. My Routines.
+2. Routine Details.
+3. Routine Builder.
+4. Schedule Workout.
+
+Preserve the visual fidelity of these references as closely as technically practical, including typography, iconography, component proportions, information hierarchy, card surfaces, borders, spacing and primary action styling.
+
+The owner retains the original reference images for implementation comparison.
+
+Apply the shared Cream & Matcha theme using the same layouts, components, interactions and assets.
+
+No additional image generation or light-mode mockups are required for this batch.
+
+The latest approved Batch 1, Batch 2 and Batch 3 requirements supersede conflicting earlier brainstorming requirements in this document.
+
+### Core routine-management concepts
+
+Maintain a clear distinction between:
+
+- Saved routines: reusable workout templates.
+- Scheduled workouts: planned occurrences assigned to dates and optionally times.
+- Actual workout sessions: workouts that have been started, paused or completed.
+
+Creating or editing a routine does not start a workout.
+
+Scheduling a routine does not start a workout.
+
+Starting a routine immediately creates or resumes an actual workout session as appropriate.
+
+An actual workout session does not require an existing scheduled occurrence.
+
+Planned targets must never be presented as completed exercise performance.
+
+Editing a routine must not modify historical workout records.
+
+Use shared routine, scheduling and workout-session functionality across Today, Train, Calendar and Progress.
+
+Do not create separate implementations or independent copies of workout information for each tab.
+
+### Shared visual and asset requirements
+
+Retain the established MyGymFlow visual identity:
+
+- Near-black canvas with subtle warm plum undertones.
+- Layered dark charcoal surfaces.
+- Thin muted plum-grey borders.
+- Warm off-white primary text.
+- Muted warm-grey secondary text.
+- Dusty rose accent colors.
+- Consistent rounded controls.
+- Restrained gradients and visual depth.
+
+Use the same semantic theme tokens and equivalent Cream & Matcha styling established in the general design document.
+
+Reuse the moderately detailed monochromatic exercise illustrations approved in Batch 2.
+
+The same exercise must use the same illustration throughout the Exercise Library, Train landing page, routine management, active workout logger and relevant history and Progress screens.
+
+Do not generate separate simplified and detailed versions of every exercise.
+
+Use transparent backgrounds, recognizable exercise silhouettes and consistent shades of grey.
+
+Generic equipment-based or category-based fallback illustrations are acceptable where dedicated illustrations are unavailable.
+
+Custom exercises use the established default illustration.
+
+Do not introduce realistic exercise photography, anatomical muscle illustrations, instructional demonstrations or custom image uploads.
+
+Standardize routine pinning on a pushpin icon. Do not alternate between bookmark and pushpin icons for the same operation.
+
+Exercise favorites continue using the established heart icon.
+
+The mascot is not required on routine-management screens. Preserve functional space rather than introducing decorative artwork unnecessarily.
+
+### My Routines — approved layout
+
+My Routines is accessible through:
+
+- Train → Routines.
+- Train → Your Routines → Show All.
+
+Both entry points open the same complete routine library.
+
+Preserve the first mockup's layout:
+
+1. Dedicated navigation header with back arrow and Train label.
+2. Centered My Routines title.
+3. Outlined add button.
+4. Wide rounded routine search field.
+5. Separate advanced filter button.
+6. Expandable routine folders.
+7. Routine preview cards.
+8. Shared fixed bottom navigation with Train highlighted.
+
+The routine library must remain naturally scrollable.
+
+Do not introduce a separate full application branding header on this secondary screen.
+
+The add button opens the routine builder in creation mode.
+
+The library must support both small collections of routines and substantially larger collections organized into folders.
+
+### Routine search, filtering and sorting
+
+Support case-insensitive searching by routine name.
+
+Normalize ordinary whitespace differences.
+
+Search should include routines inside collapsed folders.
+
+When searching, matching routines must remain discoverable without requiring the user to manually expand every folder.
+
+Preserve the user's folder expansion state when clearing a search or returning from Routine Details.
+
+Reuse the established search-field and advanced-filter components from the Exercise Library where practical.
+
+The routine filter sheet may support:
+
+- Routine folder.
+- Strength or cardio classification.
+- Pinned routines.
+- Recently used routines.
+- Archived routines where appropriate.
+
+Potential sorting options include:
+
+- Recently used.
+- Recently created.
+- Alphabetical.
+- User-defined ordering if subsequently required.
+
+Do not permanently expose all filter and sorting controls on the main library screen.
+
+Display applied filters clearly and provide a straightforward reset action.
+
+Provide appropriate loading, empty library, no matching results and error states.
+
+Do not display fabricated routines or placeholder routine cards as if they were saved user data.
+
+### Routine folders and organization
+
+Use the expandable folder presentation established in the first mockup.
+
+Example folders include:
+
+- Push Pull Legs.
+- Upper Lower.
+- Full Body.
+- Cardio.
+- Custom user-defined folders.
+
+Each folder header should display:
+
+- Folder icon.
+- Folder name.
+- Actual routine count.
+- Expand or collapse affordance.
+
+All routines belonging to a folder must be visually associated with that folder.
+
+Correct the minor grouping inconsistency in the mockup where the first routine appears inside the folder container while subsequent routines appear as independent cards.
+
+Individual routine cards may retain their own borders, provided folder membership remains visually clear.
+
+Users should be able to:
+
+- Create folders.
+- Rename folders.
+- Expand and collapse folders.
+- Move routines between folders.
+- Remove folders.
+- Maintain routines without assigning them to a folder.
+
+Folder removal should not delete the routines it contains. Move affected routines to the ungrouped collection after appropriate confirmation.
+
+Use a simple single-level folder hierarchy initially.
+
+Nested folders are not required.
+
+Folders are organizational containers, not automated training programs.
+
+A Push Pull Legs folder does not imply any particular workout order, recurrence pattern or scheduled training frequency.
+
+Folder counts must derive from actual contained routines.
+
+Define filtered-count presentation consistently when search or filters are active.
+
+### Routine preview cards
+
+Preserve the visual structure of the approved routine preview cards.
+
+Strength routine cards contain:
+
+- Routine name.
+- Pin indicator when applicable.
+- Exercise count.
+- Estimated duration.
+- Planned set count.
+- Up to four reusable exercise illustrations.
+- Detail navigation affordance.
+- Contextual overflow menu.
+
+The exercise illustrations represent the first four exercise entries in the routine's actual saved order.
+
+If a routine contains fewer than four exercises, display only the applicable illustrations.
+
+Do not invent exercises to fill unused preview space.
+
+Cardio routine cards display relevant activity illustrations and planned metrics such as:
+
+- Activity type.
+- Target duration.
+- Target distance.
+- Target incline where applicable.
+
+Do not display meaningless strength-training set counts for cardio-only routines.
+
+Planned targets must remain distinguishable from actual recorded measurements.
+
+Tapping the main routine card opens Routine Details.
+
+The overflow menu is an independent interaction and must not unintentionally trigger card navigation.
+
+### Routine management actions
+
+Provide discoverable access to:
+
+- Create routine.
+- Open routine.
+- Edit routine.
+- Duplicate routine.
+- Pin or unpin routine.
+- Move routine to another folder.
+- Schedule routine.
+- Start routine immediately.
+- Archive routine.
+
+Use contextual menus for secondary management actions rather than permanently displaying every operation on each card.
+
+Duplicating a routine creates an independent editable template with its own identifier and copied exercise configuration.
+
+Duplication must not duplicate workout history, completed performance, scheduled occurrences or recurrence definitions.
+
+An archived routine should no longer appear in ordinary routine selection or Train landing shortcuts.
+
+Preserve historical workout references.
+
+Define how existing future schedules are handled when a routine is archived. Do not silently delete planned workouts or leave unusable recurring schedules without notifying the user.
+
+Prefer archiving over destructive deletion when historical or scheduled references exist.
+
+### Routine pinning and Train landing page integration
+
+The Train landing page continues displaying a maximum of four routine shortcuts.
+
+My Routines is the complete library.
+
+The proposed initial shortcut-selection policy is:
+
+1. Pinned routines receive priority.
+2. Remaining available positions are filled by recently used routines.
+3. Recently created routines may fill remaining positions when no workout history exists.
+
+Allow up to four pinned routines initially.
+
+If all four positions are occupied, provide a clear way to unpin or replace an existing pinned routine.
+
+Pinned state is user-specific and persistent.
+
+Pinning does not schedule a workout or change the routine's folder.
+
+Do not create a separate complex dashboard-customization interface for this functionality.
+
+The exact ordering of multiple pinned routines may be finalized during implementation planning.
+
+Routine changes must be reflected in the Train landing preview without maintaining a separate copy of routine metadata.
+
+### Routine Details — approved layout
+
+Preserve the second mockup as the primary visual reference.
+
+The screen contains:
+
+1. Back navigation to Routines or the originating context.
+2. Pin control and overflow menu.
+3. Prominent routine name.
+4. Folder and muscle-focus metadata.
+5. Three-part summary widget.
+6. Optional routine-notes card.
+7. Ordered exercise preview list.
+8. Fixed contextual action bar.
+
+The summary widget displays:
+
+- Total exercise count.
+- Total planned working-set count where applicable.
+- Estimated workout duration.
+
+Use the established dumbbell, list and clock iconography.
+
+Preserve the compact three-column summary presentation and thin vertical separators.
+
+Estimated duration must be clearly labeled as an estimate.
+
+For cardio-only routines, adapt the summary to applicable activity targets rather than forcing strength-specific metrics.
+
+The routine-notes card contains user-authored routine information.
+
+Hide the card when no routine notes exist, unless an appropriate editing affordance is required.
+
+Do not insert fabricated coaching advice or built-in exercise instructions.
+
+### Ordered exercise preview
+
+Display exercises in their saved routine order.
+
+Each exercise row should include:
+
+- Exercise position number.
+- Reusable monochromatic exercise illustration.
+- Exercise name.
+- Muscle-group and equipment metadata.
+- Planned set count.
+- Target repetitions or repetition range.
+- Planned rest duration.
+- Optional target weight where configured.
+- Optional exercise-specific routine notes.
+- Relevant previous-performance reference where available.
+
+Use the rounded list container and subtle row separators established in the mockup.
+
+Maintain a compact, readable layout.
+
+Do not introduce completed-set checkboxes, active workout timers or editable logging controls into Routine Details.
+
+Routine Details is a preview, not the active workout logger.
+
+The exercise row may open Exercise Details when appropriate, with navigation preserving the originating routine context.
+
+For exercises with individually configured set targets, provide an accurate compact summary and a discoverable way to inspect the detailed targets.
+
+Do not misrepresent varied per-set targets as one identical target applied to every set.
+
+### Previous-performance references
+
+Retain the compact previous-performance label shown beneath Barbell Bench Press.
+
+Example:
+
+Last: 185 lb × 8
+
+The value must derive from the most recent completed workout containing the exercise and follow the shared exercise-performance eligibility rules.
+
+Use the best eligible working set from that session for conventional strength exercises, consistent with Batch 2.
+
+Apply the reference consistently to other exercises when applicable performance exists.
+
+Adapt the displayed information to the exercise tracking type.
+
+Examples:
+
+- Weight and repetitions: 185 lb × 8.
+- Repetitions only: 15 reps.
+- Duration: 60 sec.
+- Distance and duration: 3.2 mi · 28 min.
+
+Do not display weight-based performance for exercises that do not use weight tracking.
+
+Do not substitute historical performance for planned targets.
+
+Do not automatically record previous performance as current completed performance.
+
+Omit the reference or provide an appropriate neutral empty state when no eligible history exists.
+
+Detailed exercise analytics remain available through Exercise Details and Progress.
+
+### Routine Details actions
+
+Preserve the fixed bottom action bar shown in the approved mockup.
+
+Include:
+
+- Secondary outlined Schedule button.
+- Primary filled Start Workout button with play icon.
+
+The primary action remains visually more prominent.
+
+Do not stack the standard five-tab bottom navigation underneath this contextual action bar.
+
+Ensure the complete exercise list can scroll above the fixed actions.
+
+Editing, duplication, folder organization and archiving remain accessible through the overflow menu.
+
+Do not add unnecessary permanent buttons that disrupt the approved layout.
+
+### Start Workout behavior
+
+Starting a routine immediately creates an actual workout session and opens the active workout logger.
+
+Starting does not merely create a scheduled occurrence for the current time.
+
+An unscheduled workout may be started directly from a saved routine.
+
+If the user starts an existing scheduled occurrence, associate the actual session with that occurrence.
+
+Preserve the original scheduled date and time separately from the actual session start timestamp.
+
+Starting early or late does not automatically rewrite the original schedule.
+
+If starting directly from Routine Details while a matching scheduled occurrence exists, provide a predictable association mechanism.
+
+Where multiple matching occurrences exist or the association is ambiguous, allow the user to choose the intended occurrence or start an independent session.
+
+Do not silently complete or consume an unrelated scheduled workout.
+
+Prevent duplicate sessions caused by repeated taps, retries or concurrent requests.
+
+If an unfinished session already exists, offer to resume it or explicitly resolve it before starting another.
+
+Do not discard an unfinished workout automatically.
+
+Starting a session snapshots the relevant routine exercise configuration and planned targets.
+
+Do not automatically mark any planned sets as completed.
+
+Do not start an Apple Watch workout or claim Apple Health synchronization.
+
+Today and Train must reflect the active session through their shared adaptive workout-card state model.
+
+### Routine Builder — approved layout
+
+Preserve the third mockup's visual direction.
+
+Use one shared builder for creating and editing routines.
+
+The screen contains:
+
+1. Cancel or back navigation.
+2. Centered New Routine or Edit Routine title.
+3. Routine name field.
+4. Optional folder selector.
+5. Optional routine-notes field.
+6. Live routine-summary strip.
+7. Ordered expandable exercise cards.
+8. Add Exercise action.
+9. Fixed Save Routine button.
+
+Remove the redundant Save action from the top-right header.
+
+Retain one prominent bottom Save Routine action.
+
+Hide the standard five-tab navigation while the user is in the focused editor.
+
+The folder and notes fields may appear side by side on sufficiently wide viewports.
+
+Stack them vertically where necessary for readability and comfortable input.
+
+Do not shrink controls or text to force the reference layout onto smaller phones.
+
+### Routine metadata
+
+Support:
+
+- Required routine name.
+- Optional folder.
+- Optional routine notes.
+- Estimated duration with an optional user override, subject to final calculation design.
+
+Routine focus should preferably derive from the included exercises rather than requiring the user to maintain duplicate muscle classifications.
+
+A routine may contain strength exercises, cardio activities or a combination where the tracking model supports it.
+
+Do not require users to manually classify every routine as a predefined workout program.
+
+Validate routine names and normalize ordinary whitespace.
+
+Warn about confusing duplicate names where appropriate without preventing legitimate variations.
+
+### Expandable exercise cards
+
+Each routine exercise card should contain:
+
+- Drag handle.
+- Exercise illustration.
+- Exercise name.
+- Relevant classification metadata.
+- Expand or collapse control.
+- Contextual overflow menu.
+
+Collapsed cards display a compact summary of applicable planned targets.
+
+Expanded cards reveal editable exercise configuration.
+
+Preserve the mockup's compact presentation with one expanded exercise and several collapsed exercises.
+
+Allow users to inspect and edit other exercises without navigating away from the routine builder.
+
+Exercise expansion must not discard unsaved values.
+
+The exact accordion behavior, including whether multiple cards may remain expanded simultaneously, can be finalized through usability testing.
+
+Do not permanently expose every exercise configuration field for every exercise.
+
+### Basic exercise configuration
+
+For conventional weight-and-repetition exercises, support:
+
+- Planned working-set count.
+- Fixed repetition target or repetition range.
+- Optional target weight.
+- Rest duration.
+- Optional exercise-specific routine notes.
+
+The default configuration applies shared targets to the exercise's planned working sets.
+
+Example:
+
+- Sets: 3.
+- Repetitions: 6–8.
+- Target weight: not specified.
+- Rest: 3 minutes.
+
+Use clear labels and visible units.
+
+Do not require target weight for every exercise.
+
+An unspecified target weight must remain distinguishable from a target of zero.
+
+Support the user's preferred display units while storing canonical values.
+
+Use appropriate numeric keyboards on mobile devices.
+
+Validate numeric values, repetition ranges, units and required fields.
+
+Prevent invalid negative values, non-finite numbers and reversed repetition ranges.
+
+Rest duration may be zero when the user intentionally does not require a rest period.
+
+Do not impose unnecessary bodybuilding-specific restrictions on otherwise legitimate routine configurations.
+
+### Advanced Sets
+
+Retain the Advanced Sets affordance shown in the mockup.
+
+Advanced Sets provides optional individual-set configuration rather than applying one identical target to every set.
+
+Proposed initial functionality includes:
+
+- Warm-up sets.
+- Working sets.
+- Individual repetition targets.
+- Individual repetition ranges.
+- Individual optional target weights.
+- Individual rest-duration overrides.
+- Individual set notes where useful.
+
+This supports common workout structures such as warm-ups, top sets, pyramid sets and back-off sets without requiring automated programming.
+
+Example:
+
+| Set | Type | Weight target | Rep target | Rest |
+|---|---|---:|---:|---|
+| W1 | Warm-up | 95 lb | 10 | 60 sec |
+| W2 | Warm-up | 135 lb | 5 | 90 sec |
+| 1 | Working | 185 lb | 8 | 3 min |
+| 2 | Working | 195 lb | 6 | 3 min |
+| 3 | Working | 185 lb | 8 | 2 min |
+
+The initial product direction is to support basic individual-set customization within V1.0.
+
+The exact Advanced Sets interface and complete set-type model will be finalized during Batch 4.
+
+Do not prematurely implement advanced set controls before establishing compatibility with the active workout logger.
+
+Routine-level defaults and individual-set overrides must have a predictable relationship.
+
+If the user changes the basic configuration after creating individual-set overrides, do not silently erase those overrides.
+
+Provide an explicit reset or update mechanism where necessary.
+
+Warm-up sets must be distinguishable from planned working sets.
+
+If the summary displays working sets only, make that meaning clear when warm-ups are present.
+
+Estimated duration should account for planned warm-up activity when applicable.
+
+Supersets, drop-set automation, RPE-based programming, automatic progressive overload and advanced training-program generation remain deferred unless separately approved.
+
+### Exercise tracking-type adaptability
+
+The routine builder must use the exercise's canonical tracking type to determine the available target fields.
+
+| Tracking type | Applicable planned targets |
+|---|---|
+| Weight and repetitions | Sets, repetitions, optional weight, rest |
+| Repetitions only | Sets, repetitions, rest |
+| Duration | Duration, applicable sets, rest |
+| Distance and duration | Distance, duration and supported activity targets |
+
+For incline cardio, support appropriate planned duration and target incline where applicable.
+
+Do not require strength-training fields for cardio activities.
+
+Do not display weight controls for exercises that do not track weight.
+
+Do not assume that a treadmill incline target represents actual measured incline.
+
+The complete assisted-weight and weighted-bodyweight tracking models remain open for Batch 4.
+
+### Exercise ordering and management
+
+Users must be able to reorder exercises within a routine.
+
+Preserve the visible drag handles from the approved mockup.
+
+Support touch-based drag-and-drop without interfering with normal vertical scrolling.
+
+Provide accessible alternatives such as Move Up and Move Down actions.
+
+Reordering changes the saved routine exercise order and associated preview order.
+
+Reordering must not change exercise identity, individual set targets or exercise notes.
+
+Use stable routine-exercise identifiers rather than array positions as component identity.
+
+Exercise contextual actions may include:
+
+- Replace exercise.
+- Duplicate exercise entry.
+- Remove exercise.
+- Move exercise up.
+- Move exercise down.
+- Edit exercise-specific notes.
+
+Replacing an exercise must validate compatibility between the old and new tracking types.
+
+Do not silently carry incompatible weight, repetition or duration targets into a replacement exercise.
+
+If targets cannot be safely preserved, explain the change and allow the user to configure appropriate replacements.
+
+Removing an exercise from a routine does not remove it from the canonical exercise catalog or historical workouts.
+
+### Add Exercise and shared exercise picker
+
+The Add Exercise action opens the existing Exercise Library in a selection context.
+
+Reuse:
+
+- Exercise search.
+- Muscle-group filters.
+- Advanced filters.
+- Favorites.
+- Recent exercises.
+- Custom exercises.
+- Shared exercise illustrations.
+
+Support selecting one or multiple exercises before confirming the selection.
+
+Do not require opening the full Exercise Details screen for every selection.
+
+Provide a clear indication of selected exercises.
+
+After confirmation, return to the routine builder with the selected exercise entries added in a predictable order.
+
+Preserve all existing unsaved routine changes while the picker is open.
+
+Cancelling the picker must leave the routine unchanged.
+
+Custom exercises created through the picker must become available through the shared canonical exercise catalog.
+
+Creating a custom exercise and adding it to a routine are distinct operations. Cancelling the routine editor should not silently delete an already saved custom exercise.
+
+Prevent accidental duplicate selections while allowing intentional repeated exercise entries where appropriate.
+
+The exact picker layout can be refined during Batch 4 because the active workout logger will reuse the same selection functionality.
+
+### Live routine summary
+
+Retain the compact summary strip shown in the builder.
+
+Display:
+
+- Current exercise count.
+- Current planned working-set count where applicable.
+- Current estimated duration.
+
+Update the summary when exercises, set targets, rest periods or timed activity targets change.
+
+Do not require a save operation or server request for every summary recalculation.
+
+Use shared TypeScript calculation functions.
+
+Do not present draft targets as completed workout statistics.
+
+### Estimated workout duration
+
+Routine duration is an estimate rather than a guaranteed workout length.
+
+Potential calculation inputs include:
+
+- Planned working sets.
+- Planned warm-up sets.
+- Expected repetition execution time.
+- Planned rest periods.
+- Timed exercise duration.
+- Cardio activity duration.
+- Exercise transition allowances.
+
+Avoid arbitrary duration values unrelated to routine configuration.
+
+Support an optional user-defined duration estimate where appropriate.
+
+Clearly distinguish a calculated estimate from an explicit user override.
+
+The exact initial estimation formula remains an implementation decision.
+
+Use deterministic calculations with documented assumptions and unit tests.
+
+Do not count unnecessary final-set rest periods unless they are explicitly part of the estimation policy.
+
+Historical session durations may support more personalized estimates in a future enhancement.
+
+Do not require sufficient workout history before a newly created routine can display a useful estimate.
+
+### Routine persistence and unsaved changes
+
+The routine builder maintains a local editing draft until the user saves.
+
+Editing fields, expanding cards, reordering exercises or adding exercises should not require individual remote writes.
+
+Save Routine persists the complete validated routine configuration.
+
+Use a transactional persistence strategy so routine metadata, exercise ordering and set targets cannot become partially saved.
+
+Prevent duplicate routine creation caused by repeated save requests.
+
+Display saving progress and meaningful failure feedback.
+
+Do not report success until persistence is confirmed.
+
+If saving fails, preserve the user's draft so the operation can be retried.
+
+Protect unsaved changes when the user cancels, navigates back or attempts to leave the editor.
+
+Do not silently discard a populated routine draft.
+
+Do not require a confirmation dialog when no meaningful changes exist.
+
+The initial product direction is to require at least one valid exercise before a routine can be used for scheduling or starting.
+
+Whether empty routine drafts can be saved separately remains an implementation decision.
+
+Use revision or equivalent concurrency protection where necessary to avoid silently overwriting changes made from another browser or device.
+
+### Routine editing and historical integrity
+
+A saved routine is a reusable template, not a historical workout record.
+
+Editing a routine must not alter:
+
+- Previously completed workout exercise lists.
+- Historical set performance.
+- Actual session timestamps.
+- Historical training volume.
+- Previously earned personal records.
+- Existing Apple Health activity associations.
+
+The proposed initial policy is that future unstarted scheduled workouts reference the current saved routine.
+
+When the user starts a workout, snapshot the relevant routine configuration and planned targets into the actual session.
+
+After session creation, subsequent routine changes must not modify that session's configuration.
+
+This applies to active, paused and completed sessions.
+
+A routine edited after scheduling but before starting should use its latest valid configuration under this policy.
+
+Do not silently modify occurrence-specific overrides.
+
+The final handling of explicit scheduled-routine snapshots or advanced routine versioning may be refined later if a concrete use case requires it.
+
+Do not introduce a full routine-versioning subsystem prematurely.
+
+### Schedule Workout — approved layout
+
+Preserve the fourth mockup as the primary scheduling reference.
+
+Use the established rounded bottom-sheet presentation with a dimmed background.
+
+The underlying screen should be the actual originating Routine Details screen, not the inconsistent alternative header generated in the mockup.
+
+The sheet contains:
+
+1. Drag handle.
+2. Schedule Workout heading.
+3. Close control.
+4. Selected routine summary.
+5. Date selection.
+6. Compact weekly calendar strip.
+7. Time selection.
+8. Anytime option.
+9. Repeat control.
+10. Optional occurrence-specific note.
+11. Scheduling confirmation summary.
+12. Full-width Schedule Workout button.
+
+Reuse the existing accessible bottom-sheet component family.
+
+The sheet must support scrolling on smaller viewports.
+
+Ensure the keyboard, safe-area insets and fixed actions do not obscure date controls, notes or confirmation actions.
+
+Closing without confirmation must not create or modify a scheduled workout.
+
+### Selected routine summary
+
+Display the selected routine's actual name and applicable planned metadata.
+
+Example:
+
+Upper Body — Push Day
+
+6 exercises · 18 sets · Est. 55 min
+
+Use the existing routine and exercise iconography.
+
+The summary must reflect the routine's current valid configuration.
+
+Do not display fabricated exercise counts or estimates.
+
+Cardio routines should display applicable duration, distance or incline targets.
+
+### Date selection
+
+Retain:
+
+- Today.
+- Tomorrow.
+- Pick a date.
+- Compact weekly date strip.
+
+Today and Tomorrow must derive from the user's current local date.
+
+Do not derive these options from the server's UTC calendar date.
+
+The weekly strip must display actual weekday and date relationships.
+
+Provide sufficient month and year context when the displayed week crosses calendar boundaries.
+
+Support selecting dates beyond the currently visible week through the date picker.
+
+Keep the selected date synchronized across quick-selection buttons, the weekly strip, the full date picker and the confirmation summary.
+
+Do not use a hard-coded example date.
+
+Use the shared date-selection components for future Calendar integration where appropriate.
+
+### Time selection
+
+Provide a clear and accessible hour/minute selection interface.
+
+Respect the user's preferred 12-hour or 24-hour display convention.
+
+The mockup's increment and decrement controls may be retained if useful, but they must not be the only way to select a time.
+
+Allow direct selection of an intended time.
+
+Do not introduce a separate Move Earlier action.
+
+Existing scheduled workouts use the established Adjust Time behavior.
+
+### Anytime scheduling
+
+Retain the Anytime option as part of the scheduling design.
+
+Anytime represents a workout planned for a particular local calendar day without a specific scheduled hour.
+
+Examples:
+
+- Friday at 6:00 PM.
+- Saturday, Anytime.
+
+An Anytime workout must still appear on its assigned day in Today, Train and Calendar.
+
+Do not store Anytime as midnight, noon or another fabricated default timestamp.
+
+Represent the scheduled local date separately from the optional scheduled time.
+
+The interface must distinguish between a timed workout and an Anytime workout.
+
+When Anytime is selected, disable or hide the specific time controls as appropriate.
+
+Switching between Anytime and a timed workout must update the confirmation summary.
+
+An Anytime workout should not be treated as missed merely because an arbitrary hour has passed.
+
+Apply the shared missed-workout policy after the scheduled local day has ended without confirmed completion.
+
+The exact ordering of Anytime and timed workouts within daily schedule lists should be predictable and consistent across Today, Train and Calendar.
+
+### Repeat scheduling
+
+Retain the Repeat control shown in the mockup.
+
+The initial product direction includes basic recurring workout scheduling within V1.0.
+
+Proposed recurrence options:
+
+- Does not repeat.
+- Daily.
+- Weekly.
+- Selected weekdays.
+
+Does not repeat remains the default.
+
+Keep the recurrence configuration simple and accessible through a secondary selection interface.
+
+Avoid permanently displaying a complex recurrence editor in the primary scheduling sheet.
+
+Recurring schedules should support an appropriate start date and optional end condition.
+
+Advanced recurrence patterns such as every third week, monthly ordinal weekdays and complex training cycles are not initial requirements.
+
+Recurring workouts remain planned occurrences, not actual completed sessions.
+
+A recurring schedule must not automatically start a workout or mark an occurrence as completed.
+
+### Recurrence and occurrence management
+
+Distinguish the recurrence-series definition from individual scheduled occurrences.
+
+Users must be able to modify or cancel a single occurrence without unintentionally changing the entire series.
+
+When editing an occurrence belonging to a recurring schedule, provide explicit scope selection where appropriate.
+
+Potential scopes include:
+
+- This workout only.
+- This and future workouts.
+- Entire remaining series.
+
+Preserve completed and historical occurrences.
+
+Changing a recurring series must not rewrite actual workout history.
+
+Represent individual exceptions such as rescheduled, skipped or cancelled occurrences.
+
+Prevent duplicate occurrence creation when the same recurrence period is evaluated multiple times.
+
+Use a stable series identifier and deterministic occurrence identity.
+
+Do not generate an unlimited number of future database rows.
+
+Evaluate bounded recurrence expansion or rolling occurrence materialization during implementation planning.
+
+Whichever approach is selected must support reliable queries from Today, Train and Calendar.
+
+Basic recurrence should not require an always-running PC, external calendar service, paid scheduling service or dedicated background worker.
+
+### Timezone and calendar correctness
+
+Use the user's relevant local timezone for scheduling and presentation.
+
+Store sufficient information to preserve the intended local date, optional wall-clock time and applicable IANA timezone.
+
+Timed occurrences should resolve to appropriate canonical timestamps.
+
+Anytime occurrences should retain their date-only semantics.
+
+Recurring workouts intended for 6:00 PM should normally remain at 6:00 PM in their recurrence timezone across daylight saving transitions.
+
+Do not implement weekly recurrence by blindly adding fixed UTC intervals.
+
+Handle ambiguous and nonexistent local times predictably.
+
+Do not silently move existing workouts when the user's device timezone changes.
+
+The final travel and timezone-change policy should be documented before implementation.
+
+Test:
+
+- Midnight boundaries.
+- Month boundaries.
+- Year boundaries.
+- Leap years.
+- Daylight saving transitions.
+- Device timezone changes.
+- Recurring schedules across timezone-offset changes.
+
+### Multiple scheduled workouts
+
+Support multiple planned workouts on the same day.
+
+For example:
+
+- Morning outdoor run.
+- Evening Push Day.
+- Anytime incline cardio.
+
+The presence of another scheduled workout must not automatically prevent scheduling.
+
+Where useful, display a subtle indication of existing planned workouts or overlapping estimated time ranges.
+
+Do not introduce mandatory conflict-resolution dialogs for ordinary same-day scheduling.
+
+An actual completed cardio session must not automatically complete a separate scheduled strength routine.
+
+Use the shared Today and Train workout-card priority rules to surface active, upcoming and completed activity.
+
+Additional planned workouts remain accessible through the daily schedule and Calendar.
+
+### Occurrence-specific notes
+
+Retain the optional Note for this workout field.
+
+Occurrence-specific notes are distinct from persistent routine notes.
+
+Example routine note:
+
+Focus on controlled repetitions.
+
+Example occurrence note:
+
+Train after work.
+
+Changing an occurrence-specific note must not modify the saved routine's notes.
+
+For recurring schedules, define whether a note belongs to the recurrence-series default or an individual occurrence override.
+
+Do not silently propagate a one-time note to every future workout.
+
+### Scheduling confirmation
+
+Display a concise summary of the selected routine, date, time or Anytime status, and recurrence where applicable.
+
+The summary must update as the user changes the scheduling form.
+
+Before saving, use prospective language such as:
+
+Friday, January 1 at 6:00 PM · Upper Body — Push Day
+
+Do not imply that a workout has already been successfully scheduled before persistence is confirmed.
+
+The Schedule Workout button creates the planned occurrence or recurrence definition.
+
+Prevent duplicate submissions caused by repeated taps or retries.
+
+Display pending and error states appropriately.
+
+Preserve scheduling selections if persistence fails.
+
+After successful scheduling, refresh the relevant Today, Train and Calendar information.
+
+Do not create actual workout performance, start elapsed timing or mark exercises as completed.
+
+### Adjust Time and rescheduling
+
+Reuse the Schedule Workout component for existing planned occurrences.
+
+The rescheduling variant may display:
+
+- Adjust Time heading.
+- Existing selected routine.
+- Existing scheduled date.
+- Existing scheduled time or Anytime state.
+- Existing applicable occurrence notes.
+- Save Changes action.
+
+Rescheduling updates the planned occurrence only.
+
+Do not change the actual timestamps of already recorded sessions.
+
+Do not create a second occurrence when the intended operation is to update an existing one.
+
+For recurring schedules, require appropriate occurrence or series scope selection.
+
+Cancelling the sheet leaves the existing schedule unchanged.
+
+### Routine and workout lifecycle
+
+The intended shared lifecycle is:
+
+Exercise catalog → Routine template → Optional scheduled occurrence → Actual workout session → Completed workout history → Exercise performance and Progress.
+
+A user may start a routine without scheduling it.
+
+A user may also create an empty workout session through the appropriate Train or Today action and add exercises during the workout.
+
+Starting a session must preserve the relevant planned configuration independently of subsequent routine edits.
+
+Actual completed sets are the source of performance calculations.
+
+Planned sets and target weights must not contribute to actual training volume or personal records.
+
+Scheduled, active, paused, completed, skipped and needs-confirmation states must follow the shared workout lifecycle established in the general design document.
+
+Do not store contradictory independent UI flags when the correct state can be derived from authoritative schedule and session information.
+
+### Preliminary data architecture
+
+The following entities represent conceptual responsibilities, not finalized table definitions:
+
+- User-owned routine folders.
+- User-owned saved routines.
+- Ordered routine exercise entries.
+- Planned exercise targets.
+- Optional individual planned set targets.
+- Recurring workout definitions.
+- Individual scheduled workout occurrences and recurrence exceptions.
+- Actual workout sessions.
+- Session-specific exercise snapshots.
+- Actual workout set logs.
+
+Use stable identifiers and explicit relationships.
+
+Routine exercise entries reference the canonical exercise catalog.
+
+Do not use exercise names as relational identifiers.
+
+Maintain separate identities for routine exercise entries and canonical exercise definitions.
+
+The same canonical exercise may appear in multiple routines or multiple intentional entries within one routine.
+
+Use stable ordering information.
+
+Define database constraints for valid relationships, target values and ownership.
+
+Use transactional operations for saving or duplicating routines with dependent exercise and set records.
+
+Preserve historical references when exercises or routines are renamed or archived.
+
+Avoid unnecessary duplicate storage of derived routine counts, duration estimates and performance statistics.
+
+Introduce persistent cached aggregates only where a demonstrated performance requirement justifies them.
+
+The final schema must be reviewed together with the active workout and workout-history requirements from subsequent batches.
+
+### Preliminary technical approach
+
+Retain the existing MyGymFlow architecture:
+
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Supabase Auth.
+- Supabase PostgreSQL.
+- Row Level Security.
+- Zod.
+- Vitest.
+- Playwright.
+- Vercel hosting.
+
+Use reusable components for:
+
+- Secondary-screen headers.
+- Search fields.
+- Filter buttons and bottom sheets.
+- Folder headers.
+- Routine cards.
+- Exercise illustration previews.
+- Summary metrics.
+- Expandable exercise cards.
+- Numeric target inputs.
+- Contextual overflow menus.
+- Exercise selection.
+- Date selection.
+- Time selection.
+- Fixed contextual action bars.
+- Confirmation dialogs.
+- Loading, empty and error states.
+
+Use local React editing state for routine drafts.
+
+Use shared TypeScript utilities for routine summaries, duration estimates, unit conversion and recurrence calculations.
+
+Use server-side validation for persistent mutations.
+
+Use PostgreSQL transactions or equivalent atomic persistence for related routine records.
+
+Evaluate dnd-kit or another suitable accessible drag-and-drop implementation for exercise reordering.
+
+Do not install a drag-and-drop dependency before confirming mobile touch behavior, accessibility, licensing, compatibility and actual need.
+
+Use CSS and selective Motion transitions for expansion, collapse, sheet transitions and reordering feedback.
+
+Respect reduced-motion preferences.
+
+Evaluate an appropriate timezone-aware date utility before implementing recurrence.
+
+Do not introduce multiple overlapping date libraries unnecessarily.
+
+Use existing shared UI primitives wherever they can reproduce the approved design.
+
+No additional backend framework, external search service, calendar service, dedicated worker or paid infrastructure is assumed.
+
+### Security and ownership
+
+All personal routines, folders, schedules, recurrence definitions and workout records must be owner-scoped.
+
+Preserve existing Supabase authentication and RLS conventions.
+
+Use explicit ownership relationships and appropriate composite owner foreign keys for dependent records.
+
+Prevent cross-user associations between routines, folders, private custom exercises, schedules and workout sessions.
+
+Derive the authenticated owner from verified server-side identity.
+
+Do not trust submitted owner identifiers.
+
+Validate access to shared built-in exercise definitions and private custom exercises appropriately.
+
+Test authorized owner access, anonymous denial and second-user isolation.
+
+Do not expose service-role credentials or privileged database credentials to the browser.
+
+Use synthetic development fixtures.
+
+Do not include personal routines, workout history, health information or private screenshots in the public repository.
+
+### Backup and recovery requirements
+
+Every new persistent routine-management and scheduling table must be integrated into the existing migration, backup and disaster-recovery processes.
+
+Update:
+
+- Explicit backup table inventory.
+- Restricted backup-role grants.
+- Migration compatibility validation.
+- Backup metadata validation.
+- Ownership and relationship checks.
+- Restore ordering and dependency handling.
+- Synthetic backup and restore tests.
+- Relevant recovery documentation.
+
+The current backup implementation must not be assumed to automatically support newly introduced application tables.
+
+Preserve the fail-closed behavior for unexpected schema or migration changes.
+
+Restore tests must demonstrate that routines, ordered exercise entries, planned targets, schedules and relevant ownership relationships remain intact.
+
+Do not perform unauthorized production backup exports, migrations or recovery operations during design or development.
+
+### Performance and responsive behavior
+
+Keep routine browsing and editing responsive.
+
+Avoid fetching individual exercise metadata separately for every visible routine card.
+
+Retrieve required related data efficiently.
+
+Avoid unnecessary server requests when expanding cards, changing draft targets or reordering exercises.
+
+Use appropriate loading boundaries and immediate local editing feedback.
+
+Optimistic updates may be used for simple operations such as pinning, provided failures can be rolled back correctly.
+
+Do not falsely report successful persistence.
+
+Preserve relevant search, filter, folder expansion and scroll state when navigating between routine screens.
+
+Ensure long routine names, exercise names and notes wrap naturally.
+
+Support smaller mobile viewports without horizontal overflow.
+
+Allow all scrollable content to remain reachable above fixed navigation and contextual action bars.
+
+Maintain consistent layouts across Obsidian & Rose and Cream & Matcha.
+
+Adapt desktop layouts without changing the underlying information architecture.
+
+### Accessibility and interaction requirements
+
+Maintain accessible touch targets of at least approximately 44 CSS pixels where practical.
+
+Provide accessible labels for:
+
+- Add routine.
+- Pin and unpin.
+- Filter controls.
+- Expand and collapse.
+- Overflow menus.
+- Drag handles.
+- Date controls.
+- Time controls.
+- Anytime selection.
+- Save and schedule actions.
+
+Do not rely exclusively on color to communicate selection, pinning, expansion or validation status.
+
+Support keyboard navigation and visible focus states.
+
+Provide non-drag alternatives for reordering.
+
+Use appropriate focus management and restoration for bottom sheets, menus and dialogs.
+
+Ensure screen readers can identify exercise order, planned targets and expanded state.
+
+Decorative exercise illustrations should not create redundant screen-reader announcements when the exercise name is already available.
+
+Test mobile keyboard interactions, safe-area handling and scrolling on physical iPhone.
+
+### Required empty, loading and error states
+
+Provide appropriate states for:
+
+- No saved routines.
+- No routine folders.
+- Empty folder.
+- No matching search results.
+- No pinned routines.
+- Archived routine.
+- Missing or archived exercise reference.
+- Routine loading failure.
+- Invalid routine configuration.
+- Unsaved routine changes.
+- Routine save failure.
+- Concurrent routine modification.
+- Scheduling failure.
+- Invalid date or time.
+- Existing unfinished workout.
+- Ambiguous scheduled-occurrence association.
+
+Do not fabricate successful actions or populated data.
+
+Empty states should provide useful next steps without unnecessary decoration.
+
+### Visual and functional acceptance criteria
+
+Implementation must:
+
+- Closely reproduce all four approved mockups.
+- Preserve the established MyGymFlow design identity.
+- Support both shared themes.
+- Reuse the approved exercise illustration library.
+- Maintain consistent routine pinning iconography.
+- Provide a complete searchable routine library.
+- Support optional collapsible folders.
+- Preserve correct folder membership and counts.
+- Support routine creation, editing, duplication and archiving.
+- Support routine pinning and Train landing-page integration.
+- Display accurate exercise counts and planned-set totals.
+- Display clearly labeled duration estimates.
+- Preserve saved exercise ordering.
+- Support expandable exercise configuration.
+- Support optional target weights and repetition ranges.
+- Provide accessible exercise reordering.
+- Reuse the canonical Exercise Library for exercise selection.
+- Preserve unsaved routine drafts during related navigation.
+- Persist routine configuration atomically.
+- Provide appropriate scheduling and rescheduling functionality.
+- Support Today, Tomorrow and arbitrary date selection.
+- Support timed and Anytime workouts.
+- Support basic recurring scheduling according to the finalized implementation scope.
+- Preserve historical and completed workout records.
+- Distinguish planned targets from actual completed performance.
+- Prevent duplicate sessions and duplicate scheduling submissions.
+- Protect private user data through existing ownership and RLS conventions.
+- Integrate new persistent tables into backup and recovery processes.
+- Avoid unnecessary dependencies and infrastructure.
+
+### Testing requirements
+
+Use unit tests for:
+
+- Routine exercise counts.
+- Planned working-set counts.
+- Duration estimation.
+- Unit conversion.
+- Repetition-range validation.
+- Tracking-type-specific target validation.
+- Exercise ordering.
+- Routine duplication behavior.
+- Pinning and shortcut selection.
+- Date and time calculations.
+- Anytime scheduling.
+- Recurrence expansion.
+- Recurrence exceptions.
+- Historical snapshot behavior.
+
+Use database and integration tests for:
+
+- Routine ownership.
+- Folder ownership.
+- Private custom exercise relationships.
+- Atomic routine persistence.
+- Invalid dependent records.
+- Duplicate submissions.
+- Cross-user access denial.
+- Anonymous access denial.
+- Historical integrity after routine changes.
+- Backup and restore compatibility.
+
+Use Playwright for representative end-to-end flows:
+
+- Create a routine.
+- Add exercises through the shared picker.
+- Configure planned targets.
+- Reorder exercises.
+- Save and reopen a routine.
+- Edit and duplicate a routine.
+- Organize routines into folders.
+- Pin and unpin routines.
+- Verify Train landing-page shortcuts.
+- Schedule a timed workout.
+- Schedule an Anytime workout.
+- Reschedule an occurrence.
+- Configure basic recurrence when implemented.
+- Start a workout from a routine.
+- Prevent unintended duplicate workout sessions.
+- Preserve unsaved changes appropriately.
+- Handle loading, empty and failure states.
+
+Perform visual comparison against the owner-retained reference images.
+
+Test narrow mobile viewports, both themes, keyboard interaction, safe-area behavior and physical iPhone usability.
+
+### Reference data consistency
+
+Use internally consistent synthetic examples during implementation and testing.
+
+The approved Push Day reference contains six exercises and eighteen planned working sets:
+
+| Exercise | Sets | Target repetitions | Rest |
+|---|---:|---|---|
+| Barbell Bench Press | 3 | 6–8 | 3 min |
+| Incline Dumbbell Press | 3 | 8–12 | 2 min |
+| Cable Fly | 3 | 12–15 | 90 sec |
+| Overhead Press | 3 | 8–10 | 2 min |
+| Cable Lateral Raise | 3 | 12–15 | 60 sec |
+| Triceps Pushdown | 3 | 10–12 | 90 sec |
+
+The approximate 55-minute duration is illustrative.
+
+The earlier routine example containing four bench press sets totals nineteen sets and should not be used as the eighteen-set reference fixture.
+
+Use actual calculations rather than reproducing inconsistent mockup numbers.
+
+### Deferred functionality
+
+The following are not required for initial routine management:
+
+- Nested routine folders.
+- Community routine sharing.
+- Routine marketplaces.
+- AI-generated workout programming.
+- Automated training blocks and mesocycles.
+- Automatic progressive overload.
+- Advanced RPE-based programming.
+- Complex recurrence patterns.
+- Full routine-versioning infrastructure.
+- Historical-performance-based personalized duration prediction.
+- Built-in exercise instructions.
+- Animated exercise demonstrations.
+- Detailed anatomical illustrations.
+- Custom exercise image uploads.
+- External calendar synchronization.
+- Real GPS route tracking.
+
+Do not introduce permanent inactive controls for deferred functionality without an appropriate and honest unavailable state.
+
+### Remaining decisions
+
+The following details remain open for subsequent design and implementation review:
+
+- Exact routine filter and sorting options.
+- Ordering of multiple pinned routines.
+- Exact routine duration estimation formula.
+- Whether empty routine drafts may be saved.
+- Accordion behavior for expanded exercise cards.
+- Exact Advanced Sets interface.
+- Complete set-type and tracking-type models.
+- Assisted-weight and weighted-bodyweight exercises.
+- Warm-up set treatment in performance calculations.
+- Dumbbell and unilateral exercise weight conventions.
+- Detailed exercise picker interaction.
+- Recurrence expansion and persistence strategy.
+- Exact recurrence end-condition controls.
+- Travel and timezone-change behavior.
+- Archive behavior for routines with future scheduled occurrences.
+- Final routine, scheduling and workout-session database schema.
+
+These decisions should be finalized where appropriate during Batch 4, Batch 5 and Calendar design.
+
+Batch 3 visual exploration is complete for now.
+
+No additional mockups are required for routine management unless subsequent design discoveries identify a meaningful usability issue.
+
+The next design batch will establish the active workout logger, rest timer, session persistence, individual set logging and advanced workout controls.
