@@ -3588,7 +3588,7 @@ Define tie behavior consistently.
 ### 7.6 Apple Health provenance
 
 Keep imported Apple Health measurements distinguishable from manually recorded workout information.
-
+***
 Pairing should enrich a workout rather than creating a second counted workout.
 
 Preserve imported source information.
