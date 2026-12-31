@@ -3909,3 +3909,3236 @@ The next Train design batch is:
 Batch 6 will define the relationship between manually recorded workouts, planned routines, imported Apple Health activities and cardio-specific performance records.
 
 ---
+
+# Batch 6 — Cardio and Apple Health Activity Pairing
+
+**Status:** Visual direction approved, subject to the corrections, implementation requirements and feasibility boundaries documented below.
+
+This batch completes the primary Train tab design review.
+
+The four supplied dark-mode mockups are the primary visual references for:
+
+1. Cardio Hub.
+2. Cardio Activity Details.
+3. Apple Health Activities.
+4. Pair Activity.
+
+Preserve the visual fidelity of these references while implementing real, accessible, responsive and data-driven components.
+
+The mockups are design references rather than literal screenshots to embed in the application.
+
+All example activity information is synthetic.
+
+---
+
+## 1. Product objectives
+
+Cardio should be a first-class part of MyGymFlow rather than an unrelated secondary feature.
+
+Users should be able to:
+
+- Create and reuse cardio routines.
+- Schedule cardio activities.
+- Start manually tracked cardio sessions.
+- Record previously completed cardio activities.
+- Review historical cardio performance.
+- Import supported Apple Health activities.
+- Review possible matches between imported and manually recorded workouts.
+- Explicitly pair compatible activities.
+- Keep unrelated activities separate.
+- Reverse an incorrect pairing.
+- View consistent activity information across Today, Train, Calendar and Progress.
+
+MyGymFlow must remain fully usable without Apple Health or an Apple Watch.
+
+Apple Health is an optional enrichment and activity-import mechanism.
+
+Do not make manual workout logging dependent on Apple Health availability.
+
+---
+
+## 2. Reference images and visual authority
+
+Suggested reference filenames:
+
+| Reference | Suggested filename |
+|---|---|
+| Image 1 | `train-cardio-hub-dark-v1.webp` |
+| Image 2 | `train-cardio-activity-details-dark-v1.webp` |
+| Image 3 | `train-apple-health-activities-dark-v1.webp` |
+| Image 4 | `train-pair-activity-dark-v1.webp` |
+
+The owner retains the original generated reference images locally.
+
+These filenames are suggestions rather than a requirement to reorganize existing reference storage.
+
+### 2.1 Visual fidelity requirements
+
+Preserve the approved:
+
+- Near-black obsidian background.
+- Elevated charcoal cards.
+- Subtle warm rose surface undertones.
+- Dusty rose primary actions.
+- Muted grey secondary typography.
+- Soft off-white primary typography.
+- Thin rounded card borders.
+- Moderately detailed monochromatic activity illustrations.
+- Compact metadata rows.
+- Restrained status indicators.
+- Consistent navigation and back controls.
+- Generous but efficient spacing.
+- Native-mobile-inspired bottom sheets.
+
+Avoid introducing:
+
+- Bright neon accents.
+- Excessive shadows.
+- Heavy glass effects.
+- Photorealistic exercise imagery.
+- White illustration backgrounds.
+- Unnecessary mascot artwork.
+- Large decorative charts without useful data.
+- A separate visual design system for Apple Health.
+
+### 2.2 Responsive interpretation
+
+The supplied images are portrait visual references, not literal CSS viewport specifications.
+
+Reproduce their relative proportions, visual hierarchy, alignment and reading order.
+
+Use responsive CSS layouts rather than fixed image-coordinate positioning.
+
+Images 3 and 4 contain artificial outer side margins. These margins are generation artifacts and must not be reproduced as black gutters around the mobile application.
+
+On desktop, use the existing responsive application shell and appropriate constrained content widths.
+
+Do not create separate mobile and desktop business-logic implementations.
+
+### 2.3 Theme support
+
+The approved references show the obsidian and dusty rose theme.
+
+The same component structure must support the established light theme through shared design tokens.
+
+Do not create independent dark-mode and light-mode page implementations.
+
+---
+
+## 3. Image 1 — Cardio Hub
+
+### 3.1 Purpose
+
+The Cardio Hub is the primary cardio entry point within Train.
+
+It provides:
+
+- Current-week cardio statistics.
+- Immediate cardio actions.
+- Saved cardio routines.
+- Access to imported Apple Health activities.
+- Recent cardio history.
+
+The page should remain compact and actionable rather than becoming a duplicate of Today or Progress.
+
+### 3.2 Layout and reading order
+
+| Position | Component | Required presentation |
+|---|---|---|
+| Top | Subpage header | Back to Train, centered Cardio title, plus action |
+| First content section | This Week summary | Full-width rounded card containing three metrics |
+| Second section | Primary actions | Start Cardio and Log Activity side by side |
+| Third section | Cardio Routines | Section heading, Show All, two-column routine cards |
+| Fourth section | Apple Health Activities | Full-width integration navigation card |
+| Fifth section | Recent Cardio | Section heading, Show All, vertically stacked activity cards |
+| Bottom | Shared navigation | Five canonical tabs, Train selected |
+
+Allow the content to scroll naturally beneath the fixed bottom navigation.
+
+Do not compress the entire page into a single viewport.
+
+### 3.3 Header
+
+Preserve the reference header arrangement:
+
+- Left-aligned pink back chevron.
+- Train back-navigation label.
+- Centered Cardio page title.
+- Right-aligned plus icon inside a small rounded outlined button.
+
+The plus button opens the same manual activity creation workflow as Log Activity.
+
+Do not create two independent manual logging systems.
+
+The duplicated entry point is intentional:
+
+- Header plus provides a conventional creation shortcut.
+- Log Activity provides a prominent descriptive action.
+
+Both must use the same underlying form, validation and persistence logic.
+
+### 3.4 Weekly cardio summary
+
+The first card is a full-width rounded surface.
+
+The heading This Week appears in the upper-left corner in muted secondary typography.
+
+Below the heading, arrange three equally weighted metric columns horizontally.
+
+Each column contains:
+
+1. Small contextual icon.
+2. Prominent numeric value.
+3. Muted descriptive label.
+
+Reference metrics:
+
+| Metric | Example |
+|---|---|
+| Activities | 2 |
+| Cardio duration | 1h 03m |
+| Distance | 5.3 mi |
+
+Use thin vertical separators between columns.
+
+Maintain sufficient spacing around the values and icons.
+
+The card should not contain an oversized chart, calorie ring or decorative mascot.
+
+### 3.5 Weekly aggregation logic
+
+Calculate weekly metrics from the authoritative completed activity dataset.
+
+Use the user's local timezone and established Monday-start week convention.
+
+Do not calculate weekly totals using an arbitrary rolling seven-day period while labeling the result This Week.
+
+Rules:
+
+- Count completed cardio activities only.
+- Exclude scheduled but unperformed activities.
+- Exclude discarded sessions.
+- Exclude active sessions until completed.
+- Count paired manual/imported records once.
+- Sum the applicable authoritative cardio duration once per activity.
+- Sum known recorded distances.
+- Do not convert missing distance into a recorded zero.
+- Do not include strength workout duration in cardio totals.
+- Do not sum overlapping manual and imported measurements for the same paired activity.
+
+When some activities lack distance, the displayed distance represents the total known distance. Provide appropriate clarification where necessary.
+
+The reference combines December 27 and December 29, 2026, which fall in different Monday-start calendar weeks.
+
+Correct this fixture during implementation.
+
+Do not reproduce an inaccurate weekly total merely to match the mockup.
+
+### 3.6 Primary cardio actions
+
+Immediately below the weekly summary, display two approximately equal-width buttons.
+
+Left:
+
+- Filled dusty rose surface.
+- Dark play icon.
+- Start Cardio label.
+
+Right:
+
+- Charcoal or transparent surface.
+- Thin border.
+- Muted pink document/add icon.
+- Log Activity label.
+
+Keep both controls large enough for comfortable one-handed operation.
+
+#### Start Cardio
+
+Start Cardio begins a new MyGymFlow-recorded cardio session.
+
+If no routine has been selected, present a compact activity-type selection workflow.
+
+Possible entry paths:
+
+- Select a saved cardio routine.
+- Select an activity type and begin an unplanned session.
+
+Starting a saved cardio routine snapshots its planned targets.
+
+Starting an unplanned cardio session creates a session without requiring a reusable routine.
+
+Reuse the existing active-session lifecycle and local workout persistence architecture.
+
+Do not create an independent cardio session engine.
+
+#### Log Activity
+
+Log Activity records an activity that has already occurred.
+
+It opens a manual activity form with:
+
+- Activity type.
+- Optional custom activity name.
+- Date.
+- Start time where known.
+- Duration.
+- Applicable activity-specific measurements.
+- Optional notes.
+
+Do not start a live timer when recording a historical activity.
+
+Do not automatically create a reusable routine from a historical activity.
+
+### 3.7 Existing active workout handling
+
+MyGymFlow initially supports one active workout session per owner.
+
+If a strength or cardio session already exists, Start Cardio must not silently create another competing active session.
+
+Provide an appropriate path to:
+
+- Resume the existing session.
+- Explicitly finish or discard it.
+- Cancel the new start request.
+
+Reuse the previously approved active workout mini-bar.
+
+When a cardio session is minimized, the mini-bar should display relevant cardio information rather than strength set counts.
+
+Example:
+
+Incline Cardio · 12:48
+
+Optional secondary information may include the current planned activity or available recorded metric.
+
+Minimizing remains an in-application interaction, not operating-system picture-in-picture.
+
+### 3.8 Cardio Routines section
+
+The heading Cardio Routines appears left-aligned.
+
+Show All appears right-aligned in dusty rose with a small chevron.
+
+Below the heading, arrange two equal-width routine cards.
+
+The reference cards are taller than the compact strength routine previews because they contain a larger activity illustration above the text.
+
+Preserve this orientation.
+
+Each card contains:
+
+- Activity illustration near the upper-left.
+- Small navigation chevron near the upper-right.
+- Routine name below the illustration.
+- Relevant planned metrics on separate secondary lines.
+
+#### Incline Cardio card
+
+Reference presentation:
+
+- Detailed grey human figure walking on a treadmill.
+- Incline Cardio title.
+- 35 min.
+- 10% target incline.
+
+#### Outdoor Run card
+
+Reference presentation:
+
+- Moderately detailed grey running shoe illustration.
+- Outdoor Run title.
+- 30 min target.
+- Optional distance.
+
+Use transparent illustration backgrounds.
+
+The illustrations must not be enclosed in white tiles.
+
+### 3.9 Cardio routine behavior
+
+Cardio routines are part of the existing routine system.
+
+Do not introduce an unrelated cardio routine database or builder.
+
+Reuse:
+
+- Routine ownership.
+- Routine folders.
+- Routine names and notes.
+- Routine scheduling.
+- Routine duplication.
+- Routine archiving.
+- Planned activity targets.
+- Existing routine navigation.
+
+Show All opens the existing routine library with the relevant cardio filter applied.
+
+Selecting a routine card opens the corresponding routine detail screen.
+
+The routine detail screen adapts to cardio-specific targets.
+
+Do not display meaningless working-set counts for cardio-only routines.
+
+### 3.10 Apple Health Activities navigation card
+
+Below Cardio Routines, display one full-width rounded navigation card.
+
+Reference orientation:
+
+- Pink Apple Watch outline on the left.
+- Apple Health Activities title.
+- Secondary status line.
+- Small pink pending-review indicator when applicable.
+- Navigation chevron on the right.
+
+Example secondary text:
+
+1 activity needs review.
+
+The entire card should be a coherent navigation target.
+
+The pending count represents imported activities that currently require a matching decision.
+
+Do not count every unpaired activity as needing review.
+
+An independently recorded run can remain standalone indefinitely without representing an error.
+
+When no matching decisions are pending, show a neutral state such as:
+
+No activities awaiting review.
+
+When Apple Health has not been configured, show an honest setup-oriented state.
+
+Do not display a permanent Connected or Synced badge.
+
+### 3.11 Recent Cardio section
+
+Use the established section-heading pattern:
+
+- Recent Cardio on the left.
+- Show All on the right.
+
+Display recent completed cardio activities as vertically stacked rounded cards.
+
+#### Outdoor Run reference card
+
+Left:
+
+- Running shoe icon inside a subtle circular tinted background.
+
+Center:
+
+- Outdoor Run title.
+- Tue, Dec 29.
+- 28 min · 3.2 mi.
+- 8:45 /mi pace.
+- Small Apple Health source indicator.
+
+Right:
+
+- Decorative dusty rose curved route illustration.
+- Navigation chevron.
+
+#### Incline Cardio reference card
+
+Left:
+
+- Grey treadmill walking illustration inside a subtle circular background.
+
+Center:
+
+- Incline Cardio title.
+- Sun, Dec 27.
+- 35 min · 2.1 mi.
+- 10% avg incline.
+
+Right:
+
+- Navigation chevron.
+
+The source indicator appears only when supported by actual provenance.
+
+Do not label a manually recorded activity as Apple Health imported.
+
+### 3.12 Recent activity behavior
+
+Sort recent completed activities by actual recorded activity time, newest first.
+
+Do not sort exclusively by database creation time or import time.
+
+A newly imported historical workout must appear according to its actual historical activity date.
+
+Selecting an activity opens Cardio Activity Details.
+
+Show All opens the existing Workout History library with Cardio selected.
+
+Avoid maintaining a separate duplicate cardio history dataset.
+
+The final card must remain fully accessible above the bottom navigation through normal scrolling.
+
+### 3.13 Empty and loading states
+
+Support:
+
+- No completed cardio activities.
+- No saved cardio routines.
+- Apple Health not configured.
+- No imported activities.
+- No pending matching decisions.
+- Loading.
+- Recoverable network failure.
+
+Do not populate empty states with fictional user workouts.
+
+Use synthetic data only in approved development fixtures and tests.
+
+---
+
+## 4. Cardio recording and activity-specific measurements
+
+### 4.1 Supported activity types
+
+The initial cardio model should support the following activity types, subject to phased implementation:
+
+| Activity | Applicable measurements |
+|---|---|
+| Outdoor running | Duration, distance, pace, optional energy and HR |
+| Treadmill running | Duration, distance, speed, pace, optional incline |
+| Incline walking | Duration, distance, speed, incline, optional energy |
+| Outdoor walking | Duration, distance, optional steps and HR |
+| Cycling | Duration, distance, speed, optional HR |
+| Stair climber | Duration, optional level and floors |
+| Elliptical | Duration, optional distance and energy |
+| Rowing | Duration, distance, optional pace |
+| Other cardio | Duration and supported optional measurements |
+
+Not every measurement is required for every activity.
+
+Do not force all activities into the same large form.
+
+### 4.2 Activity-specific forms
+
+Use conditional form fields based on the selected activity type.
+
+For example:
+
+Incline walking:
+
+- Duration.
+- Optional distance.
+- Optional average speed.
+- Optional average incline.
+- Optional active energy.
+- Notes.
+
+Outdoor running:
+
+- Duration.
+- Optional distance.
+- Derived pace when possible.
+- Optional active energy.
+- Notes.
+
+Stair climber:
+
+- Duration.
+- Optional level.
+- Optional floors.
+- Optional active energy.
+- Notes.
+
+The detailed manual-entry form is not shown in the four approved references.
+
+Implement it using existing form, editor and bottom-sheet conventions.
+
+Do not require another image-generation batch solely for this form unless implementation review identifies a meaningful usability problem.
+
+### 4.3 Planned versus actual values
+
+A planned routine target and an actual recorded measurement are distinct.
+
+Example:
+
+- Planned duration: 35 minutes.
+- Actual duration: 32 minutes.
+- Planned incline: 10%.
+- Actual average incline: 8%.
+
+Do not automatically convert planned targets into completed performance.
+
+The user may explicitly confirm a target was achieved, but the application must not silently invent actual results.
+
+Preserve routine targets in the session snapshot when useful for comparison.
+
+### 4.4 Cardio timing
+
+Reuse timestamp-based session timing from the active workout architecture.
+
+Do not rely on a continuously incremented in-memory counter as the authoritative duration.
+
+Use:
+
+- Actual start timestamp.
+- End timestamp when completed.
+- Pause intervals where supported.
+- Derived elapsed or active duration.
+
+Persist relevant timing state locally during the session.
+
+Recalculate displayed elapsed time when Safari resumes or the application is refreshed.
+
+Do not send a database request every second.
+
+A timer can continue to represent elapsed time after the browser suspends JavaScript because its displayed value is reconstructed from persisted timestamps.
+
+This does not imply continuous background JavaScript execution.
+
+### 4.5 Local persistence
+
+Reuse the approved minimum active-workout persistence strategy.
+
+Cardio drafts should survive ordinary:
+
+- Navigation within MyGymFlow.
+- Safari refresh.
+- Temporary Wi-Fi loss.
+- Temporary cellular connection loss.
+- Browser suspension, provided local storage remains available.
+
+Use the same owner-scoped local draft storage and synchronization mechanisms established for strength workouts.
+
+Do not introduce a separate offline database solely for cardio.
+
+Browser storage can be cleared or evicted. Locally unsynchronized data is not guaranteed to survive device loss or browser data deletion.
+
+### 4.6 Manual measurement entry
+
+MyGymFlow does not directly read treadmill hardware or Apple Watch sensors.
+
+Manually recorded speed, incline, distance and energy values must be entered or confirmed by the user unless supported imported data is available.
+
+Do not:
+
+- Estimate treadmill incline from heart rate.
+- Invent distance from elapsed time alone.
+- Fabricate calories from generic assumptions.
+- Treat planned incline as actual average incline.
+- Display live physiological measurements without an actual supported source.
+
+---
+
+## 5. Image 2 — Cardio Activity Details
+
+### 5.1 Purpose
+
+Provide a detailed historical view of one completed cardio activity.
+
+The screen should visually complement the approved strength Workout Details screen while using cardio-specific measurements.
+
+It should not resemble an unrelated running analytics application.
+
+### 5.2 Layout and reading order
+
+| Position | Component |
+|---|---|
+| Top | Back navigation, Activity Details title, overflow menu |
+| First section | Activity identity and source information |
+| Second section | Two-column, two-row primary metric grid |
+| Third section | Heart Rate summary |
+| Fourth section | Activity Information card |
+| Fifth section | Workout Notes |
+| Final content | Source-preservation information |
+| Bottom | Canonical application navigation |
+
+### 5.3 Header
+
+Preserve:
+
+- Left-aligned back chevron.
+- Cardio back label.
+- Centered Activity Details title.
+- Right-aligned circular overflow control.
+
+Use the established shared overflow icon treatment rather than introducing an unrelated control style.
+
+The overflow menu should expose only relevant supported actions.
+
+Imported and manually recorded activities may have different available actions.
+
+### 5.4 Activity identity section
+
+The reference uses a horizontal identity layout.
+
+Left:
+
+- Square rounded illustration container.
+- Moderately detailed grey running shoe.
+- Charcoal background.
+- Thin border.
+
+Center:
+
+- Outdoor Run heading.
+- Tuesday, December 29, 2026.
+- 8:15 AM – 8:43 AM.
+- Compact source indicator below the date and time.
+
+Right:
+
+- Decorative pink curved route illustration.
+
+Preserve the relative visual balance.
+
+The activity name remains the primary focus.
+
+The source indicator should be visually subordinate.
+
+At narrow widths, allow metadata to wrap rather than reducing typography to unreadable sizes.
+
+### 5.5 Decorative route illustration
+
+The curved pink route is an activity-category illustration.
+
+It is not recorded GPS information.
+
+Use a reusable SVG asset.
+
+The same illustration may appear in:
+
+- Cardio Hub.
+- Workout History.
+- Today.
+- Calendar activity previews.
+- Cardio Activity Details.
+
+Mark the illustration as decorative for assistive technology.
+
+Do not provide an interaction suggesting that it opens an actual route.
+
+Do not generate a different fictional route for every workout.
+
+### 5.6 Primary performance metric grid
+
+Use a two-column, two-row grid of equally weighted rounded cards.
+
+Preserve the reference reading order.
+
+| Position | Metric | Example |
+|---|---|---|
+| Upper-left | Duration | 28m |
+| Upper-right | Distance | 3.2 mi |
+| Lower-left | Average Pace | 8:45 /mi |
+| Lower-right | Active Energy | 310 kcal |
+
+Each card contains:
+
+- Prominent numeric value.
+- Smaller descriptive label.
+- Small contextual icon beside the label.
+- Consistent internal padding.
+- Left-aligned text.
+
+Do not add unnecessary graphs to these four metric cards.
+
+Use the same metric-card component family as the previously approved Workout Complete screen.
+
+### 5.7 Metric adaptation
+
+The four-card layout is the outdoor-running reference.
+
+Other activity types should display their applicable measurements.
+
+Examples:
+
+Incline walking:
+
+- Duration.
+- Distance.
+- Average incline.
+- Average speed or active energy.
+
+Cycling:
+
+- Duration.
+- Distance.
+- Average speed.
+- Active energy.
+
+Stair climber:
+
+- Duration.
+- Level.
+- Floors.
+- Active energy.
+
+Do not display irrelevant pace or distance cards solely to maintain a four-card grid.
+
+Use a balanced layout when fewer metrics are available.
+
+Missing values must remain distinguishable from measured zero.
+
+### 5.8 Derived metric calculations
+
+Calculate average pace only when a compatible duration and positive distance are available.
+
+Conceptually:
+
+`paceSecondsPerUnit = durationSeconds / distanceInDisplayUnits`
+
+Calculate average speed from compatible distance and duration values.
+
+Preserve source-provided pace or speed when available and appropriate.
+
+Do not combine an imported distance with an unrelated manual duration without an explicit measurement-selection policy.
+
+Clearly distinguish:
+
+- Average elapsed pace.
+- Moving pace, if the source actually provides it.
+- Source-reported pace.
+- Derived average pace.
+
+Do not label elapsed-duration-derived pace as moving pace.
+
+Perform calculations using canonical stored units before converting to display units.
+
+Avoid accumulating rounding errors from repeated unit conversions.
+
+### 5.9 Heart Rate card
+
+The reference displays a full-width rounded Heart Rate card.
+
+Header:
+
+- Small pink heart icon.
+- Heart Rate title.
+
+Below the header, arrange two metric columns.
+
+Left:
+
+- 148 bpm.
+- Average.
+
+Right:
+
+- 169 bpm.
+- Maximum.
+
+Below both values, display a restrained horizontal indicator with two labeled markers.
+
+Preserve the visual simplicity.
+
+Do not introduce a continuous line chart or heart-rate zones in the initial implementation.
+
+### 5.10 Heart-rate visualization rules
+
+The horizontal indicator represents available summary measurements only.
+
+It does not represent:
+
+- Recorded heart-rate samples.
+- A time-series chart.
+- Minimum heart rate.
+- Resting heart rate.
+- Heart-rate zones.
+- Medical thresholds.
+- A physiological assessment.
+
+If implemented as a numeric scale, use an explicit and meaningful scale domain.
+
+Marker positions must derive from the displayed values rather than being hardcoded to match the mockup.
+
+Provide accessible text alternatives.
+
+If an honest and useful scale cannot be established, retain the two prominent numeric metrics and omit the decorative scale.
+
+Do not invent measurements to complete the visualization.
+
+If only average heart rate is available, show only average heart rate.
+
+If no heart-rate information is available, omit the card or show a compact unavailable state where appropriate.
+
+### 5.11 Activity Information card
+
+The reference places this card below Heart Rate.
+
+Use:
+
+- Muted Activity Information heading.
+- Vertically stacked label/value rows.
+- Labels aligned left.
+- Values aligned right.
+- Thin horizontal separators.
+
+Reference rows:
+
+| Label | Value |
+|---|---|
+| Activity type | Outdoor Run |
+| Recorded by | Apple Watch |
+| Imported via | Apple Health |
+| Recorded duration | 28 min |
+
+Preserve the visual layout but correct the provenance terminology.
+
+Apple Health is the source platform.
+
+Shortcuts and XML are import methods.
+
+Where the information is known, use distinct fields such as:
+
+| Label | Example |
+|---|---|
+| Activity type | Outdoor Run |
+| Recorded by | Apple Watch |
+| Data source | Apple Health |
+| Import method | Shortcuts |
+| Recorded duration | 28 min |
+
+Do not infer Apple Watch as the recording device merely because information came from Apple Health.
+
+Apple Health may contain data originating from an iPhone, another application or another supported device.
+
+Display only provenance actually available from the imported record.
+
+### 5.12 Workout Notes
+
+Below Activity Information, display a rounded Workout Notes card.
+
+Header:
+
+- Small outlined note/edit icon.
+- Workout Notes title.
+
+Body:
+
+Comfortable pace throughout. Felt strong during the final mile.
+
+The note should wrap naturally.
+
+Do not truncate longer notes without providing access to the complete text.
+
+For imported activities, these notes belong to MyGymFlow.
+
+Editing the note must not modify the original Apple Health measurements.
+
+### 5.13 Source-preservation footer
+
+The reference includes a small muted footer:
+
+Imported activity · Original measurements preserved.
+
+Retain this treatment for imported activities.
+
+Do not show it for purely manual records.
+
+Ensure the footer is not obscured by the fixed bottom navigation.
+
+### 5.14 Editing and contextual actions
+
+For manually recorded cardio activities, support editing applicable recorded values and notes.
+
+For imported activities, support editing MyGymFlow-owned annotations and applicable associations.
+
+Do not present original imported measurements as freely editable manual fields.
+
+An imported record may be updated through an authoritative import correction.
+
+Preserve the distinction between:
+
+- Imported source measurements.
+- MyGymFlow annotations.
+- Explicit manual measurements.
+- Derived presentation values.
+
+If manual measurement overrides are introduced later, preserve the original source value and label the override clearly.
+
+Do not silently overwrite imported provenance.
+
+---
+
+## 6. Image 3 — Apple Health Activities
+
+### 6.1 Purpose
+
+Provide a dedicated library of imported Apple Health workout activities.
+
+This screen allows the user to:
+
+- Review import freshness.
+- Request synchronization.
+- Access historical import.
+- Search imported activities.
+- Filter by pairing state.
+- Review suggested matches.
+- Inspect paired and standalone activities.
+
+This is not the full application integration settings page.
+
+Detailed setup, credentials and permission instructions belong in the shared profile/settings integration experience.
+
+### 6.2 Layout and reading order
+
+| Position | Component |
+|---|---|
+| Top | Back navigation, Apple Health Activities title, overflow menu |
+| First section | Import summary card |
+| Second section | Search field |
+| Third section | All / Needs Review / Paired segmented control |
+| Fourth section | Needs Review section |
+| Fifth section | Recent Activities |
+| Bottom | Shared navigation with Train selected |
+
+Use the full available application content width.
+
+Do not reproduce the artificial outer black margins in the reference.
+
+### 6.3 Header
+
+Preserve:
+
+- Back chevron.
+- Cardio back-navigation label.
+- Apple Health Activities title.
+- Pink overflow icon.
+
+The title may require responsive typography or available-width adjustments on narrow screens.
+
+Do not allow the title to overlap the back control or overflow menu.
+
+### 6.4 Import summary card
+
+The first content card is a full-width rounded charcoal surface.
+
+Upper content:
+
+- Small grey watch illustration on the left.
+- Apple Health heading.
+- Last successful import timestamp.
+- Import method metadata.
+
+Reference text:
+
+Last successful import: Today, 8:30 AM.
+
+Imported via Shortcuts.
+
+Below this information, display two equal-width actions.
+
+Left:
+
+- Filled dusty rose Sync Now button.
+
+Right:
+
+- Outlined Import History button.
+
+Maintain the compact two-row structure.
+
+Do not introduce an oversized Apple Health logo.
+
+### 6.5 Import freshness
+
+The displayed last successful import timestamp must come from actual successful ingestion results.
+
+Do not update this timestamp when:
+
+- The user merely presses Sync Now.
+- A shortcut is opened but does not send data.
+- An import request fails.
+- A request is rejected before ingestion.
+- The application has only checked for connectivity.
+
+Distinguish:
+
+- Last attempted import.
+- Last successful import.
+- Partial import result.
+- Last observation time for individual measurements.
+- Last successful workout import where relevant.
+
+A successful steps-only import must not imply that all workout data is current.
+
+The reference timestamp is illustrative and inconsistent with the evening activity displayed below it.
+
+Use coherent timestamps in development fixtures.
+
+### 6.6 Sync Now behavior
+
+Sync Now should request execution of the configured Apple Shortcuts workflow where supported.
+
+The exact supported launch mechanism must be verified on the owner's physical iPhone.
+
+Possible interaction:
+
+1. User presses Sync Now.
+2. MyGymFlow opens the configured shortcut through a supported user-initiated mechanism.
+3. The shortcut retrieves permitted supported health information.
+4. The shortcut sends a bounded authenticated request.
+5. The server validates and reconciles the submitted data.
+6. MyGymFlow displays the resulting import status when available.
+
+Launching the shortcut is not proof of a successful import.
+
+Do not show a success notification until a corresponding successful import result exists.
+
+Do not implement continuous browser polling merely to simulate live synchronization.
+
+Use a bounded refresh strategy or refresh on application return where appropriate.
+
+If Shortcuts is not configured, provide a setup path.
+
+If the device cannot launch the shortcut, provide an honest explanation and manual instructions.
+
+### 6.7 Import History action
+
+For the initial implementation, interpret Import History as historical activity import.
+
+This includes the planned Apple Health XML fallback.
+
+The action opens an appropriate historical import workflow.
+
+It should not directly initiate an unrestricted upload of the user's entire Apple Health export.
+
+Provide clear scope and processing information.
+
+The history of previous import attempts is a separate concern.
+
+Expose previous import results through the overflow menu or shared integration settings.
+
+If implementation testing shows that Import History is ambiguous, consider the clearer label Import Historical Data while preserving the visual button treatment.
+
+### 6.8 Search field
+
+Below the import summary card, display a full-width rounded search field.
+
+Reference placeholder:
+
+Search activities...
+
+Use:
+
+- Left-aligned search icon.
+- Muted placeholder.
+- Clear action when text is present.
+- Existing search input conventions.
+
+Search should support applicable imported activity names and normalized activity types.
+
+Do not retrieve every historical imported record into the browser solely to perform filtering.
+
+Use bounded and indexed queries where necessary.
+
+### 6.9 Segmented control
+
+Below search, display three horizontally arranged segments.
+
+- All.
+- Needs Review.
+- Paired.
+
+The selected segment uses a filled dusty rose background.
+
+Inactive segments remain charcoal with readable text.
+
+The Needs Review segment may contain a small count indicator.
+
+The count must reflect the applicable authoritative pending-review dataset.
+
+Do not use an oversized notification badge.
+
+Search and filter state should remain consistent.
+
+### 6.10 Pairing state semantics
+
+Support three primary presentation states:
+
+| State | Meaning |
+|---|---|
+| Needs Review | A plausible candidate match exists and requires a user decision |
+| Paired | An active confirmed association exists |
+| Standalone | No confirmed association is required or currently exists |
+
+Standalone is a valid normal state.
+
+Do not represent Standalone as a failed import.
+
+Do not require the user to review every imported run or workout.
+
+A rejected candidate may remain standalone while still allowing a future deliberate pairing.
+
+Do not continuously recreate a rejected suggestion without meaningful new information.
+
+### 6.11 Needs Review section
+
+Below the segmented control, display:
+
+Needs Review · 1
+
+Use restrained secondary typography.
+
+The reference contains one prominent rounded imported activity card.
+
+Preserve its internal hierarchy.
+
+#### Imported activity header
+
+Left:
+
+- Small watch and strength activity illustration.
+
+Center:
+
+- Traditional Strength Training.
+- Wed, Dec 30 · 6:02 PM · 1h 11m.
+- 412 kcal · 118 bpm avg.
+
+Upper-right:
+
+- Small Possible match indicator.
+
+The status indicator must not imply that pairing has already occurred.
+
+#### Suggested match preview
+
+Inside the imported activity card, display a nested tinted rounded panel.
+
+The reference uses a horizontal arrangement.
+
+Left:
+
+- Small Suggested Gym Workout label.
+
+Right:
+
+- Small dumbbell icon.
+- Upper Body — Push Day.
+- 6:00 PM · 1h 12m.
+
+A thin divider separates the label and candidate information.
+
+Preserve this nested comparison structure.
+
+On narrower screens, allow the label and candidate to stack if necessary.
+
+Prefer the product terminology Suggested Workout over introducing a separate gym-workout entity.
+
+#### Review Match action
+
+Place a full-width filled dusty rose Review Match button at the bottom of the card.
+
+Selecting it opens the Pair Activity confirmation interface.
+
+It must not immediately create a pairing.
+
+### 6.12 Multiple possible matches
+
+The reference shows one candidate.
+
+The implementation must support cases where multiple plausible candidates exist.
+
+Do not automatically choose a confirmed match.
+
+The preview may display the most relevant suggested candidate.
+
+The review workflow must allow selection of another eligible workout.
+
+If there is insufficient evidence to prioritize a candidate, show an appropriate multiple-candidate review state.
+
+Do not display invented confidence percentages.
+
+### 6.13 Recent Activities section
+
+Below Needs Review, display a Recent Activities heading.
+
+Use compact vertically stacked rounded cards.
+
+#### Outdoor Run
+
+Reference content:
+
+- Running shoe outline.
+- Outdoor Run.
+- Tue, Dec 29 · 28 min · 3.2 mi · 310 kcal.
+- Standalone status.
+- Navigation chevron.
+
+#### Functional Strength Training
+
+Reference content:
+
+- Watch and strength illustration.
+- Functional Strength Training.
+- Mon, Dec 28 · 56 min · 365 kcal.
+- Paired status.
+- Small link icon.
+- Navigation chevron.
+
+The status treatment should be compact and subordinate to the activity identity.
+
+### 6.14 Activity navigation
+
+Selecting a standalone imported activity opens the appropriate imported activity detail view.
+
+Selecting a paired activity opens an appropriate detail view that exposes the confirmed association.
+
+The user should be able to navigate to the corresponding MyGymFlow workout.
+
+Do not create a second independent completed workout merely because the imported record is visible in this management library.
+
+### 6.15 Filter behavior
+
+All:
+
+- Pending-review activities may appear in their dedicated section.
+- Remaining activities appear in the recent activity list.
+- Do not render the same imported record twice in the same filtered result.
+
+Needs Review:
+
+- Show only activities requiring a matching decision.
+
+Paired:
+
+- Show only activities with confirmed associations.
+
+Search should operate within the selected filter.
+
+Support empty results and clear-filter actions.
+
+Use bounded pagination or incremental loading for larger histories.
+
+### 6.16 Overflow actions
+
+Potential supported overflow actions include:
+
+- Apple Health setup.
+- Historical import.
+- Previous import results.
+- Refresh activity list.
+- Relevant help information.
+
+Do not include unsupported actions merely because an overflow icon exists.
+
+Credential creation, rotation and revocation belong to the shared integration settings workflow.
+
+---
+
+## 7. Image 4 — Pair Activity
+
+### 7.1 Purpose
+
+Provide an explicit confirmation interface before combining the presentation of a MyGymFlow workout and an imported Apple Health activity.
+
+The user must understand:
+
+- Which two records are involved.
+- Why they are considered possible matches.
+- Which information will be enriched.
+- Which original information will remain unchanged.
+- How to keep the records separate.
+
+### 7.2 Presentation
+
+Use a large rounded bottom sheet over the dimmed Apple Health Activities screen.
+
+The sheet should use the same component family as:
+
+- Exercise filters.
+- Schedule Workout.
+- Rest Timer.
+- Manage Exercise.
+
+Preserve:
+
+- Large rounded upper corners.
+- Small centered drag handle.
+- Subtle backdrop dimming.
+- Centered Pair Activity title.
+- Circular close action in the upper-right.
+
+Do not render another bottom navigation bar inside the sheet.
+
+The underlying application navigation must not remain interactable while the modal is open.
+
+### 7.3 Sheet layout
+
+Preserve the reference order.
+
+1. Drag handle and header.
+2. Introductory explanation.
+3. MyGymFlow workout comparison card.
+4. Centered Suggested match connector.
+5. Apple Health activity comparison card.
+6. Match-reason indicators.
+7. After Pairing explanation card.
+8. Choose Another Workout action.
+9. Pair Workouts primary action.
+10. Keep Separate secondary action.
+
+The sheet may occupy most of the mobile viewport.
+
+Do not require all content to fit without scrolling.
+
+Use safe-area-aware spacing and a scrollable content region.
+
+The primary and secondary actions must remain accessible.
+
+### 7.4 Introductory explanation
+
+Reference text:
+
+Combine your recorded workout with matching Apple Health activity metrics.
+
+Use concise muted secondary typography.
+
+Do not introduce lengthy technical explanations before the comparison cards.
+
+### 7.5 MyGymFlow workout comparison card
+
+The upper comparison card represents the manually recorded workout.
+
+Use a full-width rounded charcoal surface.
+
+Upper-left source label:
+
+MyGymFlow Workout.
+
+Below the source label:
+
+- Pink dumbbell illustration.
+- Upper Body — Push Day title.
+- Wednesday, Dec 30 · 6:00 PM – 7:12 PM.
+
+Below the identity, display three horizontally arranged metric columns.
+
+| Metric | Example |
+|---|---|
+| Duration | 1h 12m |
+| Exercises | 6 |
+| Working Sets | 18 |
+
+Use prominent values and smaller muted labels.
+
+Below the metrics, display:
+
+12,435 lb volume · 1 PR.
+
+Use a small contextual icon.
+
+The displayed values must come from the authoritative recorded session and existing workout-statistics logic.
+
+Do not calculate volume using planned rather than completed sets.
+
+### 7.6 Suggested match connector
+
+Between the two cards, display the reference's centered relationship indicator.
+
+Visual structure:
+
+- Thin vertical connecting line.
+- Small rounded tinted status surface.
+- Link icon.
+- Suggested match label.
+
+The connector should visually communicate that the records may represent the same physical workout.
+
+It must not imply that the association is already confirmed.
+
+Do not display an arbitrary match-confidence percentage.
+
+Use a reusable CSS or SVG connector rather than a static screenshot.
+
+### 7.7 Apple Health activity comparison card
+
+The lower comparison card represents the imported activity.
+
+Upper-left source label:
+
+Apple Health Activity.
+
+Below the source label:
+
+- Watch outline illustration.
+- Traditional Strength Training title.
+- Wednesday, Dec 30 · 6:02 PM – 7:13 PM.
+
+Below the identity, display three horizontally arranged metric columns.
+
+| Metric | Example |
+|---|---|
+| Duration | 1h 11m |
+| Active Energy | 412 kcal |
+| Avg HR | 118 bpm |
+
+Preserve the same card styling as the upper comparison card.
+
+The cards should feel related without losing their distinct source identities.
+
+Do not force the Apple Health duration to match the MyGymFlow duration.
+
+### 7.8 Source duration differences
+
+The reference deliberately contains different timestamps.
+
+MyGymFlow:
+
+- Start: 6:00 PM.
+- End: 7:12 PM.
+- Duration: 72 minutes.
+
+Apple Health:
+
+- Start: 6:02 PM.
+- End: 7:13 PM.
+- Duration: 71 minutes.
+
+These differences are normal.
+
+The user may start or stop the watch workout slightly before or after the MyGymFlow session.
+
+Preserve both sets of timestamps.
+
+Do not overwrite either record to make the values identical.
+
+### 7.9 Match-reason indicators
+
+Below the comparison cards, display a compact row of match reasons.
+
+Reference:
+
+- Same date.
+- Overlapping workout times.
+- Compatible activity type.
+
+Use small pink check icons and muted labels.
+
+These reasons must be calculated from actual candidate information.
+
+Do not hardcode all three reasons as true.
+
+For example, an overnight workout may overlap substantially even though its displayed local calendar date differs.
+
+Allow the reason indicators to wrap on narrow devices.
+
+Do not shrink them to unreadable text.
+
+### 7.10 After Pairing explanation card
+
+Below the match reasons, display a full-width rounded information card.
+
+Header:
+
+- Link icon.
+- After Pairing title.
+- Optional information icon.
+
+Body:
+
+- Your exercises, sets and weights remain unchanged.
+- Apple Health adds energy and heart-rate information.
+- Both recorded durations are preserved.
+
+These statements should adapt to the actual available imported measurements.
+
+Do not promise heart-rate enrichment if no heart-rate data exists.
+
+Do not promise energy enrichment if active energy is unavailable.
+
+The explanation should remain concise.
+
+### 7.11 Choose Another Workout
+
+Display a centered dusty rose text action below the explanation card.
+
+Label:
+
+Choose Another Workout.
+
+Selecting this action opens an eligible workout selection interface.
+
+The selector should:
+
+- Prioritize plausible matching candidates.
+- Display workout name, date, time and duration.
+- Support selecting another compatible completed workout.
+- Exclude workouts already paired to a different imported activity unless the existing association is explicitly resolved.
+- Preserve the currently selected imported activity.
+
+Do not automatically pair a newly selected candidate.
+
+Return to the comparison and confirmation step.
+
+### 7.12 Pair Workouts primary action
+
+Use a full-width filled dusty rose button.
+
+Label:
+
+Pair Workouts.
+
+This is the explicit confirmation action.
+
+On selection:
+
+1. Validate the authenticated owner.
+2. Validate the imported activity.
+3. Validate the selected MyGymFlow session.
+4. Verify eligibility and existing associations.
+5. Create the confirmed association transactionally.
+6. Refresh affected activity summaries.
+7. Present a successful paired state only after confirmation from the server.
+
+Disable repeated submission while the operation is pending.
+
+Retries must not create duplicate associations.
+
+If the operation fails, retain the selected comparison and allow retry.
+
+Do not close the sheet and report success before the operation succeeds.
+
+### 7.13 Keep Separate secondary action
+
+Below Pair Workouts, display a full-width outlined button.
+
+Label:
+
+Keep Separate.
+
+This action explicitly rejects the currently suggested association.
+
+It must:
+
+- Preserve the imported activity.
+- Preserve the MyGymFlow workout.
+- Avoid creating an association.
+- Resolve or suppress the rejected suggestion.
+- Allow future deliberate pairing.
+
+Keep Separate is not a delete action.
+
+Closing the sheet through the X button or dismiss gesture is different from Keep Separate.
+
+Dismissal should leave the matching decision unresolved.
+
+### 7.14 Successful pairing presentation
+
+After a successful pairing:
+
+- Update the imported activity status to Paired.
+- Remove the resolved candidate from Needs Review.
+- Update the pending-review count.
+- Expose the association in the relevant MyGymFlow Workout Details screen.
+- Make imported measurements available in the combined presentation.
+- Refresh affected Today, Calendar and Progress summaries.
+
+Do not create an additional duplicate historical workout.
+
+A successful pairing does not mean Apple Health has verified the user's recorded lifting performance.
+
+---
+
+## 8. Apple Health integration architecture
+
+### 8.1 Existing architectural direction
+
+Continue using the integration direction established in GENERAL_DESIGN_AND_TODAY.md.
+
+Preferred initial method:
+
+Apple Shortcuts.
+
+Historical import and fallback:
+
+Apple Health XML.
+
+Deferred:
+
+Native iOS companion application and direct HealthKit integration.
+
+A browser-based PWA cannot directly access the native HealthKit store.
+
+Do not design application functionality around direct browser access to Apple Watch sensors.
+
+### 8.2 Proposed data flow
+
+```text
+Apple Watch / supported health source
+                |
+                v
+           Apple Health
+                |
+                v
+    Apple Shortcuts or XML import
+                |
+                v
+      Validated ingestion workflow
+                |
+                v
+       Supabase PostgreSQL storage
+                |
+                v
+   Normalized imported activity records
+                |
+                v
+      Candidate matching and review
+                |
+                v
+        Confirmed pairing, if chosen
+                |
+                v
+ Today / Train / Calendar / Progress
+```
+
+Normal operation must not require either development PC to remain powered on.
+
+Do not introduce a persistent background server solely for health imports.
+
+### 8.3 Shortcuts feasibility boundary
+
+The exact available Apple Shortcuts actions, accessible health measurements and workout retrieval capabilities must be tested on the owner's physical device.
+
+Do not assume that all measurements visible inside Apple Health are accessible through Shortcuts.
+
+In particular, verify:
+
+- Completed workout retrieval.
+- Workout activity type.
+- Start and end timestamps.
+- Duration.
+- Available source identifiers.
+- Active energy.
+- Distance.
+- Heart-rate summaries.
+- Recording-device provenance.
+- Permission handling.
+- Repeated import behavior.
+- Supported shortcut launch behavior.
+- Locked and unlocked execution behavior.
+
+The minimum release requirement remains reliable supported import functionality under verified device conditions, with honest limitations.
+
+Guaranteed real-time synchronization is not required.
+
+If Shortcuts cannot retrieve completed workouts reliably, retain Shortcuts for supported daily health metrics and use the XML fallback for workout history.
+
+### 8.4 Import scheduling
+
+Reuse the existing proposed iPhone-side automation strategy.
+
+Potential triggers include:
+
+- Manual invocation.
+- Supported workout-end automation.
+- Periodic waking-hour automation.
+- Morning catch-up.
+- End-of-day reconciliation.
+
+The exact schedule remains subject to physical-device testing.
+
+Do not introduce a permanently running shortcut loop.
+
+Do not use Vercel server execution to simulate direct access to the user's phone health store.
+
+### 8.5 Bounded imports
+
+Import compact batches of relevant supported information.
+
+Do not transmit the entire Apple Health database during every synchronization.
+
+Use:
+
+- Bounded lookback windows.
+- Supported metric scopes.
+- Versioned payloads.
+- Request or batch identifiers.
+- Explicit units.
+- Observation timestamps.
+- Source identifiers where available.
+- Validated activity types.
+
+A subsequent reconciliation import should be able to recover delayed workout information without duplicating previously imported records.
+
+---
+
+## 9. Historical XML import
+
+### 9.1 Purpose
+
+XML import provides:
+
+- Initial historical data ingestion.
+- Recovery of missed activities.
+- A fallback when Shortcuts lacks required capabilities.
+- Historical reconciliation.
+
+Do not require repeated full-history XML uploads for normal daily use.
+
+### 9.2 Privacy and processing
+
+Apple Health exports may contain significantly more sensitive information than MyGymFlow requires.
+
+Process only approved relevant categories.
+
+Do not import unrelated health information.
+
+Prefer processing approaches that avoid retaining the original raw export.
+
+Investigate client-side parsing and bounded normalized batch submission where practical.
+
+Large XML exports may exceed browser memory, hosting request-size or execution-duration constraints.
+
+Verify the chosen implementation against realistic synthetic export sizes before release.
+
+Do not load arbitrarily large XML files into memory without safeguards.
+
+If an archive-based import is supported, validate archive contents and enforce decompression limits.
+
+Use safe XML parsing practices.
+
+Do not resolve external entities or fetch external resources from imported XML.
+
+### 9.3 Import workflow
+
+A historical import workflow should support:
+
+- Selecting an appropriate export file.
+- Validating the file.
+- Identifying supported data categories.
+- Selecting or confirming import scope.
+- Processing bounded batches.
+- Reporting accepted, duplicate, updated and rejected records.
+- Recovering safely from partial failure.
+
+Do not require every historical import to be one enormous database transaction.
+
+Each bounded batch should have well-defined transactional behavior.
+
+Retries must be idempotent.
+
+### 9.4 Original export handling
+
+Do not store raw Apple Health exports in:
+
+- The public repository.
+- Git history.
+- Application logs.
+- Public asset directories.
+- Unnecessary cloud storage.
+
+Do not retain original exports by default.
+
+The normalized imported records and necessary provenance should be sufficient for normal application functionality.
+
+---
+
+## 10. Data model and ownership
+
+### 10.1 Architectural separation
+
+Maintain distinct concepts for:
+
+1. Reusable routines.
+2. Scheduled workout plans.
+3. MyGymFlow-recorded workout sessions.
+4. Imported external activity records.
+5. Confirmed activity associations.
+6. Import execution metadata.
+
+Do not collapse all six concepts into one overloaded record.
+
+Reuse existing entities where their responsibilities genuinely overlap.
+
+Do not introduce duplicate strength and cardio session systems unnecessarily.
+
+### 10.2 Conceptual imported activity model
+
+The following is a conceptual field inventory, not a finalized migration.
+
+| Field concept | Purpose |
+|---|---|
+| Internal activity ID | Stable MyGymFlow identity |
+| Owner ID | Authenticated ownership |
+| Source platform | Apple Health or another future approved source |
+| Source activity identifier | External identity when available |
+| Source activity type | Original source classification |
+| Normalized activity type | MyGymFlow classification |
+| Recording device/source | Available provenance |
+| Import method | Shortcuts or XML |
+| Start timestamp | Actual source start |
+| End timestamp | Actual source end |
+| Duration | Source-reported duration |
+| Distance | Optional recorded distance |
+| Active energy | Optional active calories |
+| Average heart rate | Optional summary |
+| Maximum heart rate | Optional summary |
+| Other supported metrics | Explicitly supported optional values |
+| First imported timestamp | Initial ingestion time |
+| Last reconciled timestamp | Latest relevant reconciliation |
+| User notes | MyGymFlow-owned annotation, potentially separate |
+| Revision metadata | Support source corrections and reconciliation |
+
+Avoid storing unrestricted arbitrary health payloads merely for future flexibility.
+
+Preserve only information necessary for supported functionality.
+
+Exact table names, columns and constraints should be decided during implementation review.
+
+### 10.3 Manual cardio performance
+
+Manual cardio measurements should belong to the existing workout/session architecture or an appropriate related cardio-performance entity.
+
+Do not represent a run as a fabricated weight-and-repetitions exercise.
+
+The model must distinguish:
+
+- Planned targets.
+- Actual recorded measurements.
+- Optional missing measurements.
+- Source-provided measurements.
+- Derived presentation metrics.
+
+Use the existing owner-scoped relationship conventions.
+
+### 10.4 Conceptual pairing model
+
+A confirmed association should identify:
+
+- Owner.
+- MyGymFlow session.
+- Imported activity.
+- Confirmation timestamp.
+- Necessary association metadata.
+
+Initially support:
+
+- At most one confirmed imported activity per MyGymFlow session.
+- At most one confirmed MyGymFlow session per imported activity.
+
+This is the existing MVP one-to-one pairing direction.
+
+Do not introduce multi-part workout pairing until a demonstrated requirement justifies it.
+
+### 10.5 Pairing constraints
+
+Enforce pairing eligibility at the database and server-operation levels.
+
+Use appropriate:
+
+- Foreign keys.
+- Owner-aware relationships.
+- Unique constraints.
+- Transactional operations.
+- Row Level Security.
+
+A user must not be able to pair their workout with another owner's imported activity.
+
+Do not rely on client-side filtering as the security boundary.
+
+Concurrent pairing requests must not bypass uniqueness requirements.
+
+### 10.6 Candidate decision state
+
+Keep confirmed associations distinct from candidate suggestions.
+
+Candidate suggestions may be calculated from eligible records rather than permanently storing every possible candidate combination.
+
+Persist sufficient decision information to prevent repeatedly presenting an explicitly rejected suggestion.
+
+A minimal rejected-candidate relationship or equivalent decision mechanism may be appropriate.
+
+Avoid creating a complex matching subsystem with numerous tables before it is justified.
+
+### 10.7 Canonical units
+
+Continue using the established canonical storage conventions.
+
+| Measurement | Canonical representation |
+|---|---|
+| Resistance and body mass | Kilograms |
+| Distance | Meters |
+| Duration | Seconds or another consistently defined canonical duration unit |
+| Speed | Meters per second |
+| Active energy | Kilocalories |
+| Heart rate | Beats per minute |
+| Incline | Explicitly defined percentage |
+| Timestamps | UTC with relevant local-day/timezone context |
+
+Use shared conversion utilities.
+
+Display miles, kilometers, pounds or kilograms according to user preferences.
+
+Do not store separate independent imperial and metric versions of the same measurement.
+
+---
+
+## 11. Import normalization and deduplication
+
+### 11.1 Import deduplication versus workout pairing
+
+These are different operations.
+
+Import deduplication prevents repeated ingestion of the same external activity.
+
+Workout pairing associates an imported activity with an independently recorded MyGymFlow workout.
+
+Do not treat them as the same operation.
+
+A repeated Shortcut import should not require the user to confirm the same activity again.
+
+A newly imported activity that resembles a manual workout may require explicit pairing confirmation.
+
+### 11.2 Stable source identity
+
+Prefer reliable external activity identifiers when available.
+
+Verify whether identifiers remain consistent across:
+
+- Repeated Shortcuts executions.
+- Historical XML imports.
+- Source corrections.
+- Different supported import mechanisms.
+
+Do not assume that Shortcuts and XML expose identical identifiers.
+
+### 11.3 Fallback reconciliation
+
+Where stable shared identifiers are unavailable, use cautious normalized reconciliation based on available information such as:
+
+- Owner.
+- Source.
+- Activity type.
+- Start timestamp.
+- End timestamp.
+- Duration.
+- Recording provenance.
+
+Do not assume that identical timestamps alone prove two records are identical.
+
+Avoid destructive merging of ambiguous records.
+
+Use explicit review or another conservative reconciliation path when necessary.
+
+### 11.4 Idempotent ingestion
+
+Replaying the same accepted import request must not create duplicate activity records.
+
+Use appropriate:
+
+- Request identifiers.
+- Unique constraints.
+- Transactional upserts.
+- Normalization rules.
+- Reconciliation checks.
+
+A temporary network failure followed by retry must not produce a second completed workout.
+
+### 11.5 Source corrections
+
+A later authoritative import may correct a previously imported measurement.
+
+Support updating the relevant normalized source record without creating a duplicate.
+
+Preserve confirmed associations where the underlying activity identity remains valid.
+
+Do not infer that an activity was deleted merely because it was absent from a partial or bounded import.
+
+Deletion reconciliation requires explicit supported evidence or user action.
+
+---
+
+## 12. Candidate matching logic
+
+### 12.1 Objective
+
+Identify plausible associations between independently recorded MyGymFlow sessions and imported Apple Health activities.
+
+Matching should reduce manual effort without silently combining unrelated workouts.
+
+### 12.2 Candidate eligibility
+
+Initially consider:
+
+- Same authenticated owner.
+- Completed eligible MyGymFlow session.
+- Imported activity not already paired elsewhere.
+- MyGymFlow session not already paired elsewhere.
+- Compatible activity classification.
+- Relevant temporal proximity or overlap.
+
+A scheduled routine alone is not a completed workout.
+
+Do not fabricate completed sets from a schedule to create a matching candidate.
+
+### 12.3 Time comparison
+
+Compare actual recorded timestamps.
+
+Use UTC timestamps for interval calculations.
+
+Use local dates for user-facing presentation and appropriate candidate context.
+
+Conceptual overlap calculation:
+
+```text
+overlapStart = later of the two start timestamps
+overlapEnd   = earlier of the two end timestamps
+
+overlapDuration = maximum of zero and
+                  overlapEnd - overlapStart
+```
+
+Candidate relevance may consider:
+
+- Overlap duration.
+- Relative overlap.
+- Start-time difference.
+- End-time difference.
+- Duration similarity.
+- Compatible activity type.
+
+Do not require identical timestamps.
+
+Do not exclude valid overnight matches solely because their displayed dates differ.
+
+### 12.4 Reference matching example
+
+MyGymFlow session:
+
+- 6:00 PM – 7:12 PM.
+- 72 minutes.
+
+Imported Apple Health activity:
+
+- 6:02 PM – 7:13 PM.
+- 71 minutes.
+
+The overlapping interval is:
+
+6:02 PM – 7:12 PM.
+
+Overlap duration:
+
+70 minutes.
+
+This provides strong temporal evidence for suggesting a match.
+
+It is not proof that the records represent the same physical workout.
+
+### 12.5 Matching thresholds
+
+Do not finalize arbitrary matching thresholds solely from the mockup.
+
+Use representative synthetic fixtures and physical-device observations to establish practical candidate windows.
+
+Keep the initial matching algorithm understandable and deterministic.
+
+Do not introduce:
+
+- AI-based workout matching.
+- Machine-learning infrastructure.
+- External similarity services.
+- Paid matching APIs.
+
+Simple time and activity-type comparisons are sufficient for the initial product.
+
+### 12.6 Manual confirmation
+
+Every initial pairing requires explicit user confirmation.
+
+Do not automatically create associations based on a high candidate score.
+
+Do not display confidence percentages unless a meaningful calibrated system exists, which is not required for the initial version.
+
+---
+
+## 13. Combined presentation and double-counting prevention
+
+### 13.1 Fundamental rule
+
+Pairing enriches the presentation of a workout.
+
+It does not destroy either underlying record.
+
+A paired MyGymFlow session and imported Apple Health activity represent one logical workout for relevant user-facing activity totals.
+
+### 13.2 Source authority
+
+For a paired strength workout:
+
+| Information | Preferred authority |
+|---|---|
+| Exercises | MyGymFlow |
+| Sets | MyGymFlow |
+| Repetitions | MyGymFlow |
+| Resistance | MyGymFlow |
+| Working-set volume | MyGymFlow calculations |
+| Personal records | MyGymFlow calculations |
+| Workout notes | MyGymFlow |
+| Manual session duration | MyGymFlow |
+| Watch-recorded duration | Apple Health |
+| Imported active energy | Apple Health |
+| Imported heart rate | Apple Health |
+
+Preserve both durations.
+
+Do not replace manual lifting information with imported physiological data.
+
+### 13.3 Paired cardio measurements
+
+For paired cardio activities, multiple sources may provide distance, duration or energy.
+
+Do not blindly sum the two sources.
+
+Establish a consistent metric-selection policy during implementation.
+
+A reasonable initial direction is:
+
+- Preserve manual measurements.
+- Preserve imported measurements.
+- Prefer the explicitly designated authoritative measurement for aggregate calculations.
+- Label the displayed source.
+- Allow users to inspect source differences.
+
+Do not silently switch the displayed measurement between sources on every refresh.
+
+### 13.4 Activity count
+
+Example:
+
+- One MyGymFlow strength session.
+- One imported Apple Watch strength activity.
+- One confirmed association.
+
+The combined workout count is one, not two.
+
+Both underlying records remain available in their appropriate management contexts.
+
+### 13.5 Duration
+
+Do not add the 72-minute MyGymFlow duration and the 71-minute Apple Watch duration.
+
+The workout did not necessarily last 143 minutes.
+
+For strength-training duration summaries, use the established authoritative session-duration policy.
+
+Expose the watch-recorded duration separately when relevant.
+
+For cardio, use the applicable designated measurement source.
+
+### 13.6 Energy
+
+Do not sum duplicate manual and imported active-energy measurements for the same physical workout.
+
+Also distinguish daily Apple Health active-energy totals from individual workout energy.
+
+Daily cumulative energy may already include recorded workout energy.
+
+Do not add workout energy to an authoritative daily active-energy total without an explicit non-overlapping aggregation policy.
+
+### 13.7 Pending matches
+
+Before confirmation, the application does not know with certainty whether the records represent the same workout.
+
+Do not silently discard either record.
+
+Provide visible pending-review information where relevant.
+
+Avoid presenting an uncertain aggregate as definitively deduplicated.
+
+A consistent initial policy is to retain unconfirmed records as separate activities until the user confirms pairing, while exposing the unresolved review state.
+
+This policy should be validated against the existing Today summary requirements.
+
+### 13.8 Cross-tab consistency
+
+Today, Train, Calendar and Progress must consume consistent activity-summary logic.
+
+Do not implement separate double-counting rules in each page component.
+
+Centralize the relevant normalization, association and aggregation logic in shared server-side services or reusable domain utilities.
+
+---
+
+## 14. Unpairing and historical corrections
+
+### 14.1 Unpairing
+
+Provide a reversible Unpair Activity action from the relevant paired detail experience.
+
+Unpairing should:
+
+- Remove or deactivate the confirmed association.
+- Preserve the MyGymFlow session.
+- Preserve the imported activity.
+- Preserve original measurements.
+- Preserve notes according to their ownership.
+- Recalculate affected summaries.
+- Update pairing status.
+
+Do not delete either source record.
+
+### 14.2 Incorrect pairing
+
+If the user paired the wrong workout:
+
+1. Allow the incorrect association to be resolved.
+2. Preserve both records.
+3. Allow another eligible workout to be selected.
+4. Require explicit confirmation of the new association.
+
+Do not silently move an existing pairing to a different workout.
+
+### 14.3 Historical workout edits
+
+If a paired MyGymFlow workout is edited, preserve its association unless an explicit action or relevant eligibility issue requires review.
+
+Changes to sets, repetitions and weights must update the existing workout calculations.
+
+Changes to timestamps may make the original match less plausible.
+
+Do not silently reassign the imported activity to another workout.
+
+Where necessary, flag the association for review.
+
+### 14.4 Source updates
+
+If a later import corrects Apple Health measurements, update the relevant imported record.
+
+The combined presentation should reflect the corrected source measurements.
+
+Do not modify manual lifting records.
+
+### 14.5 Deletion
+
+Deleting a MyGymFlow session must not silently delete the original imported Apple Health activity.
+
+Deleting an imported record from MyGymFlow must not imply deletion from the native Apple Health store.
+
+Define explicit local removal and re-import behavior before implementing imported-record deletion.
+
+Avoid repeated reappearance of deliberately removed records without an understandable reconciliation policy.
+
+---
+
+## 15. Shared assets and illustration requirements
+
+### 15.1 Cardio asset inventory
+
+Prepare reusable assets for:
+
+| Asset | Primary use |
+|---|---|
+| Treadmill walking human figure | Incline cardio routines and activity cards |
+| Running shoe, detailed | Cardio routine and detail identity |
+| Running shoe, compact outline | History and navigation previews |
+| Cycling illustration | Cycling activity |
+| Stair climber illustration | Stair-climbing activity |
+| Elliptical illustration | Elliptical activity |
+| Rowing illustration | Rowing activity |
+| Walking illustration | Walking activity |
+| Decorative curved route | Outdoor run presentation |
+| Watch outline | Apple Health activity source |
+| Watch and dumbbell combination | Imported strength activity |
+| Generic cardio placeholder | Unsupported or custom activity |
+
+Use existing matching assets before creating additional variants.
+
+### 15.2 Illustration style
+
+The treadmill and shoe illustrations in Image 1 establish the desired level of detail.
+
+Use:
+
+- Recognizable human or equipment silhouettes.
+- Several restrained shades of grey.
+- Clean contours.
+- Transparent backgrounds.
+- Consistent proportions.
+- Minimal unnecessary anatomical detail.
+
+Avoid:
+
+- Photorealistic human figures.
+- Muscle-fiber diagrams.
+- White illustration tiles.
+- Inconsistent stock illustration styles.
+
+### 15.3 Asset reuse
+
+Use one authoritative asset mapping for activity types.
+
+Do not hardcode different illustration paths across individual pages.
+
+Where an existing detailed illustration remains readable at small sizes, reuse it.
+
+Create a simpler variant only when necessary for legibility or established icon conventions.
+
+Do not duplicate every illustration solely to create a separate landing-page version.
+
+### 15.4 Standard interface icons
+
+Reuse the established interface icon library for:
+
+- Back chevron.
+- Navigation chevron.
+- Plus.
+- Play.
+- Clock.
+- Distance.
+- Pace.
+- Flame.
+- Heart.
+- Search.
+- Link.
+- Unlink.
+- Notes.
+- Information.
+- Checkmark.
+- Overflow menu.
+- Close.
+
+Use custom illustrations primarily for distinctive activity graphics.
+
+Do not manually recreate standard icons without a visual or functional reason.
+
+### 15.5 Decorative route asset
+
+Create one or a small number of reusable generic curved route SVGs.
+
+Use dusty rose styling through appropriate theme tokens.
+
+The asset may include small endpoint circles.
+
+It must not encode real coordinates or resemble an actual recorded route map.
+
+### 15.6 Licensing and publication
+
+Review the licensing and provenance of generated or third-party assets before adding them to the public repository.
+
+Do not include real personal health screenshots as design fixtures.
+
+Optimize SVG and raster assets.
+
+Do not load oversized image files for small list icons.
+
+---
+
+## 16. Navigation and cross-feature integration
+
+### 16.1 Canonical bottom navigation
+
+Use the existing shared navigation component.
+
+The five tabs remain:
+
+| Tab | Canonical icon |
+|---|---|
+| Today | Home |
+| Train | Dumbbell |
+| Nutrition | Apple fruit |
+| Calendar | Calendar |
+| Progress | Ascending vertical bars |
+
+Train is selected throughout the standard Batch 6 pages.
+
+Images 2 and 3 introduce filled inactive icon variants.
+
+Do not reproduce these inconsistencies.
+
+Preserve the canonical inactive and selected icon treatments established by the approved shared application shell.
+
+### 16.2 Navigation relationships
+
+Conceptual navigation:
+
+```text
+Train
+  |
+  +-- Cardio Hub
+        |
+        +-- Cardio Routine Details
+        |
+        +-- Start Cardio
+        |
+        +-- Manual Activity Logging
+        |
+        +-- Cardio Activity Details
+        |
+        +-- Workout History (Cardio filter)
+        |
+        +-- Apple Health Activities
+              |
+              +-- Imported Activity Details
+              |
+              +-- Pair Activity
+              |
+              +-- Historical Import
+              |
+              +-- Integration Settings
+```
+
+These are conceptual screen relationships rather than finalized Next.js route paths.
+
+Use the existing App Router conventions.
+
+Do not create unnecessary route duplication.
+
+### 16.3 Today integration
+
+Today should be able to display:
+
+- Planned cardio activities.
+- Active cardio sessions.
+- Completed cardio activities.
+- Imported standalone workouts.
+- Paired completed workouts.
+- Relevant pending matching information.
+
+Do not introduce a second independent Today activity dataset.
+
+### 16.4 Calendar integration
+
+Completed cardio activities appear on the appropriate historical activity date.
+
+Scheduled cardio routines appear as planned activities.
+
+Imported activity timestamps must determine their historical placement.
+
+Pairing should update the presentation without creating a duplicate completed calendar entry.
+
+### 16.5 Progress integration
+
+The normalized cardio dataset should support future:
+
+- Cardio frequency.
+- Total cardio duration.
+- Distance trends.
+- Running pace trends.
+- Speed trends.
+- Available heart-rate summaries.
+- Activity-specific historical comparisons.
+
+Do not implement all analytics solely because Batch 6 is visually approved.
+
+Detailed Progress functionality belongs to the Progress design and implementation phases.
+
+---
+
+## 17. Technical implementation direction
+
+### 17.1 Existing technology stack
+
+Continue using the established MyGymFlow architecture.
+
+Frontend:
+
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Existing shared UI components.
+- Existing icon library.
+- Existing animation conventions.
+- Optimized SVG and illustration assets.
+
+Backend:
+
+- Existing Next.js server architecture.
+- Supabase PostgreSQL.
+- Supabase Auth.
+- Row Level Security.
+- Existing repository and service conventions.
+- Existing validation conventions.
+
+No additional backend platform is required.
+
+### 17.2 Suggested component responsibilities
+
+Potential reusable components include:
+
+| Component concept | Responsibility |
+|---|---|
+| CardioHub | Compose cardio overview sections |
+| CardioWeeklySummary | Display derived weekly metrics |
+| CardioRoutineCard | Present saved cardio routine targets |
+| ActivityHistoryCard | Shared historical activity preview |
+| ActivityMetricCard | Display one measurement |
+| ActivitySourceIndicator | Display actual provenance |
+| HeartRateSummary | Display available summary measurements |
+| ActivityInformationCard | Display source and activity metadata |
+| ActivityNotesCard | Display and edit user annotations |
+| AppleHealthImportSummary | Display import status and actions |
+| ImportedActivityCard | Present an imported activity |
+| PairingStatusIndicator | Display association state |
+| SuggestedMatchPreview | Present candidate information |
+| PairActivitySheet | Compare and confirm association |
+| WorkoutComparisonCard | Present source-specific comparison data |
+| MatchReasonIndicators | Display calculated matching reasons |
+
+Names are illustrative.
+
+Follow existing project conventions rather than creating every proposed component automatically.
+
+Extract components when they provide meaningful reuse or simplify page responsibilities.
+
+Avoid excessive abstraction.
+
+### 17.3 Domain responsibilities
+
+Keep the following logic outside purely presentational components:
+
+- Activity normalization.
+- Unit conversion.
+- Weekly aggregation.
+- Derived pace and speed.
+- Import deduplication.
+- Candidate matching.
+- Pairing eligibility.
+- Pairing transactions.
+- Combined activity summaries.
+- Source measurement selection.
+
+Use understandable typed interfaces and shared domain utilities.
+
+Do not duplicate these calculations across multiple React pages.
+
+### 17.4 Server operations
+
+Use the existing authenticated server-operation architecture for:
+
+- Manual cardio creation.
+- Historical cardio editing.
+- User note updates.
+- Candidate retrieval.
+- Pairing confirmation.
+- Pairing rejection.
+- Unpairing.
+- Imported activity queries.
+
+Apple Shortcuts ingestion requires an appropriate external HTTP endpoint because the caller is outside the authenticated browser application.
+
+Do not create unnecessary public HTTP endpoints for internal application actions.
+
+Document external endpoint contracts when introduced.
+
+### 17.5 Database transactions
+
+Use transactional operations for mutations requiring multiple related changes.
+
+Examples:
+
+- Confirming a pairing.
+- Replacing an explicitly resolved association.
+- Reconciling an import batch.
+- Completing a workout with related performance records.
+
+Do not rely on a sequence of unrelated browser-side database requests to maintain cross-record consistency.
+
+Use database constraints to protect invariants even when requests are concurrent or retried.
+
+### 17.6 State and caching
+
+Preserve the existing private authenticated data handling conventions.
+
+Do not publicly cache user health or workout information.
+
+Use client-side state for:
+
+- Open or closed sheets.
+- Search input.
+- Selected filters.
+- Candidate selection.
+- Form drafts.
+- Pending interaction state.
+
+Use persisted authoritative data for:
+
+- Imported activities.
+- Confirmed associations.
+- Completed workouts.
+- Import outcomes.
+- User-owned historical annotations.
+
+Reuse the approved local active-workout persistence mechanism for unfinished cardio sessions.
+
+Do not introduce full offline Apple Health ingestion or offline pairing as an initial requirement.
+
+Pairing can require connectivity because it is an authoritative relationship mutation.
+
+A failed pairing request should preserve the selected comparison and provide retry.
+
+---
+
+## 18. Security and privacy
+
+### 18.1 Owner isolation
+
+All cardio records, imported activities, notes, associations and import metadata are private user data.
+
+Enforce ownership using:
+
+- Verified authenticated identity.
+- Owner-scoped queries.
+- Row Level Security.
+- Appropriate database grants.
+- Owner-aware foreign keys.
+- Server-side validation.
+
+Test anonymous denial and foreign-owner denial.
+
+Do not rely solely on the user interface to hide another user's data.
+
+### 18.2 Shortcut authentication
+
+Use the previously established dedicated scoped ingestion credential direction.
+
+The credential should be:
+
+- High entropy.
+- Revocable.
+- Associated with one authenticated owner.
+- Limited to the approved ingestion purpose.
+- Stored securely using a hashed server-side representation.
+
+Do not embed:
+
+- Supabase service-role keys.
+- Database passwords.
+- Account passwords.
+- Administrative credentials.
+
+Send the ingestion credential through an appropriate authorization header rather than URL query parameters.
+
+The server derives the owner from the validated credential.
+
+Do not trust a submitted owner ID.
+
+### 18.3 Ingestion validation
+
+Validate:
+
+- Supported payload schema version.
+- Request size.
+- Supported metric scope.
+- Activity type.
+- Timestamp consistency.
+- Numeric finiteness.
+- Applicable measurement ranges.
+- Source identifier format.
+- Batch size.
+- Replay and retry behavior.
+
+Reject malformed or unauthorized requests safely.
+
+Do not expose sensitive provider or database error details.
+
+### 18.4 Logging
+
+Application logs may contain sanitized operational information such as:
+
+- Request outcome.
+- Accepted record count.
+- Duplicate record count.
+- Rejected record count.
+- Processing duration.
+- Sanitized failure category.
+
+Do not log:
+
+- Raw health payloads.
+- Personal workout notes.
+- Complete Apple Health exports.
+- Ingestion tokens.
+- Database credentials.
+- Unnecessary individual physiological measurements.
+
+### 18.5 Data minimization
+
+Import only the information required by approved MyGymFlow functionality.
+
+Do not collect:
+
+- GPS coordinates.
+- Actual route files.
+- Unrelated health categories.
+- Continuous physiological data without an approved requirement.
+- Unnecessary device identifiers.
+
+Do not introduce location permissions for decorative route illustrations.
+
+---
+
+## 19. Free-tier sustainability and performance
+
+### 19.1 Infrastructure constraints
+
+Remain within the existing Supabase Free and Vercel Hobby architectural direction.
+
+No additional paid service is required by this design.
+
+Actual usage must be measured during implementation.
+
+Do not assume that free-tier limits are unlimited or permanently unchanged.
+
+### 19.2 Efficient ingestion
+
+Prefer:
+
+- One bounded request per import batch where practical.
+- Compact normalized payloads.
+- Batched database writes.
+- Idempotent reconciliation.
+- Bounded recent-history lookback.
+- Explicit historical import workflows.
+
+Avoid:
+
+- Sending every historical activity during every sync.
+- One HTTP request per health measurement.
+- Repeated full-history scans.
+- Continuous polling.
+- Unnecessary realtime subscriptions.
+- Per-second server timer updates.
+
+### 19.3 Efficient activity retrieval
+
+Use:
+
+- Owner and date-bounded queries.
+- Appropriate database indexes.
+- Pagination.
+- Shared summary calculations.
+- Selective detail retrieval.
+- Optimized illustration assets.
+
+Potential indexes should support actual query patterns involving:
+
+- Owner.
+- Activity date.
+- Activity type.
+- External source identity.
+- Pairing relationships.
+
+Do not create numerous speculative indexes without understanding their query benefit and write overhead.
+
+### 19.4 Candidate matching efficiency
+
+Restrict candidate matching to relevant eligible records within a reasonable temporal scope.
+
+Do not compare every imported activity against every historical MyGymFlow workout.
+
+Do not introduce a dedicated search cluster, vector database or background matching service.
+
+The expected personal-use workload should be supportable through ordinary indexed PostgreSQL queries and straightforward application logic.
+
+### 19.5 Client performance
+
+Do not load all activity illustrations, historical details and import records on every Train page visit.
+
+Use appropriately sized assets and bounded data retrieval.
+
+Keep interaction feedback immediate where practical.
+
+Avoid large client bundles for functionality that can be implemented through existing components and simple utilities.
+
+---
+
+## 20. Disaster recovery integration
+
+The existing PC1 scheduled encrypted database backup system must evolve alongside the new application schema.
+
+When cardio, imported activity or pairing tables are introduced:
+
+- Update the explicit backup inventory.
+- Update dedicated backup-role permissions.
+- Update migration-aware backup validation.
+- Update restore ordering and relationship requirements.
+- Include relevant synthetic records in recovery verification.
+- Verify that owner relationships and confirmed associations survive restoration.
+
+Relevant persisted information may include:
+
+- Manual cardio records.
+- Cardio routine targets.
+- Imported activity records.
+- User notes.
+- Confirmed associations.
+- Necessary import reconciliation metadata.
+- Necessary candidate decision state.
+
+Do not assume that newly created tables are automatically covered by the existing backup implementation.
+
+The backup pipeline must remain migration-aware and fail safely when its supported inventory is inconsistent.
+
+Credential-related recovery requirements should be reviewed separately.
+
+Revocable ingestion credentials may be better reissued after recovery rather than treated as permanently reusable secrets.
+
+Do not include raw Apple Health exports or plaintext credentials in backups merely for convenience.
+
+Locally pending cardio drafts are not protected by the PostgreSQL backup until successfully synchronized.
+
+The existing PC1-only backup storage limitation remains unchanged.
+
+---
+
+## 21. Accessibility and physical-device behavior
+
+Preserve the approved visual direction while supporting:
+
+- Practical minimum 44 × 44 CSS pixel touch targets.
+- Readable contrast.
+- Accessible metric labels.
+- Keyboard navigation where applicable.
+- VoiceOver.
+- Reduced-motion preferences.
+- Semantic buttons and links.
+- Accessible segmented controls.
+- Accessible loading and error announcements.
+- Proper focus management in modal sheets.
+- Safe-area-aware bottom actions.
+- Responsive text wrapping.
+- Narrow mobile viewports.
+- Browser zoom.
+
+Do not rely solely on pink or grey color differences to communicate pairing state.
+
+Use accompanying text and recognizable icons.
+
+The Pair Activity sheet must:
+
+- Trap focus appropriately while open.
+- Prevent unintended interaction with the background.
+- Support accessible dismissal.
+- Restore focus to the initiating control.
+- Allow scrolling when content exceeds the available height.
+- Keep confirmation actions accessible.
+
+The decorative route illustration must not be announced as a real map.
+
+The heart-rate visualization must have a meaningful text alternative.
+
+---
+
+## 22. Error, empty and edge-case states
+
+The approved references show populated successful states.
+
+Implementation must additionally support the following cases without requiring separate generated mockups.
+
+| Scenario | Required behavior |
+|---|---|
+| No cardio routines | Useful empty state and routine creation path |
+| No recent cardio | Honest empty state |
+| Apple Health not configured | Setup-oriented status |
+| Shortcut unavailable | Explain limitation and provide supported alternative |
+| Import permission denied | Show actionable failure state |
+| Import failed | Preserve existing records and previous successful freshness |
+| Partial import | Report partial outcome accurately |
+| Duplicate import | Avoid duplicate activity creation |
+| Missing heart rate | Omit or mark unavailable |
+| Missing distance | Do not invent zero or pace |
+| Unknown source device | Do not assume Apple Watch |
+| No matching candidate | Keep activity standalone |
+| Multiple candidates | Allow deliberate selection |
+| Candidate rejected | Suppress repeated identical suggestion |
+| Pairing request fails | Preserve selection and allow retry |
+| Pairing conflict | Refresh authoritative association state |
+| Already paired activity | Prevent duplicate association |
+| Unpairing | Preserve both original records |
+| Historical correction | Recalculate affected summaries |
+| Temporary network loss | Preserve applicable local active-session draft |
+| Active strength workout exists | Prevent competing cardio session creation |
+| Browser refresh | Restore supported persisted session state |
+| Overnight activity | Use consistent timezone and date rules |
+| Different source durations | Preserve both values |
+
+Do not substitute fictional data for missing measurements.
+
+---
+
+## 23. Testing requirements
+
+### 23.1 Unit testing
+
+Include representative tests for:
+
+- Unit conversions.
+- Pace calculations.
+- Speed calculations.
+- Missing and zero measurements.
+- Weekly date boundaries.
+- Timezone handling.
+- Daylight saving transitions where relevant.
+- Candidate interval overlap.
+- Compatible activity classification.
+- Candidate rejection behavior.
+- Paired activity counting.
+- Source measurement selection.
+- Imported versus manual duration handling.
+- Active-energy double-counting prevention.
+- Import normalization.
+- Idempotency-related domain behavior.
+
+### 23.2 Database and integration testing
+
+Verify:
+
+- Owner-scoped cardio access.
+- Owner-scoped imported activity access.
+- Anonymous denial.
+- Foreign-owner denial.
+- Owner-safe associations.
+- Pairing uniqueness.
+- Concurrent pairing protection.
+- Repeated import deduplication.
+- Source correction behavior.
+- Transactional failure behavior.
+- Unpairing without source-record deletion.
+- Appropriate backup and recovery coverage.
+
+Use synthetic records.
+
+Do not use personal production health data for routine automated testing.
+
+### 23.3 Browser testing
+
+Use the existing Playwright conventions.
+
+Representative workflows:
+
+- Open Cardio Hub.
+- Open a cardio routine.
+- Start and minimize cardio.
+- Resume the active session.
+- Log a historical cardio activity.
+- View activity details.
+- Search imported activities.
+- Change pairing filters.
+- Review a suggested match.
+- Choose another workout.
+- Confirm pairing.
+- Reject a suggested match.
+- Dismiss the pairing sheet without deciding.
+- Unpair an activity.
+- Recover from failed pairing.
+- Verify canonical navigation.
+- Verify safe-area and scrolling behavior.
+
+### 23.4 Physical iPhone testing
+
+Verify:
+
+- Real Shortcuts capability.
+- Supported health measurements.
+- Import permissions.
+- Shortcut invocation.
+- Return to MyGymFlow after shortcut execution.
+- Repeated import behavior.
+- Historical XML fallback.
+- Temporary connectivity loss during active cardio.
+- Safari refresh and suspension recovery.
+- Touch targets.
+- Bottom-sheet scrolling.
+- Keyboard behavior.
+- VoiceOver.
+- Both supported visual themes.
+
+Synthetic browser tests cannot establish actual Apple Health or Shortcuts capabilities.
+
+Physical-device feasibility testing remains necessary.
+
+---
+
+## 24. Implementation sequencing
+
+Do not expand Phase 4A application-shell work into full cardio or Apple Health implementation.
+
+Retain the existing phased development direction.
+
+### Early feasibility work
+
+During the planned Phase 4A.5 investigation:
+
+- Establish supported Shortcuts capabilities.
+- Identify available workout and metric information.
+- Verify practical authentication and request behavior.
+- Identify limitations requiring XML fallback.
+
+Do not implement the entire Apple Health interface during the feasibility investigation.
+
+### Active workout development
+
+Introduce the minimum required local session persistence during the existing active-workout development phase.
+
+Design it so that cardio can reuse the same lifecycle and persistence mechanisms later.
+
+### Cardio and Apple Health implementation
+
+During the corresponding Phase 4H work:
+
+1. Establish the required cardio and imported activity data model.
+2. Extend the existing workout/session architecture.
+3. Implement manual cardio recording.
+4. Implement cardio routine and history integration.
+5. Implement Cardio Hub and Activity Details.
+6. Implement supported authenticated ingestion.
+7. Implement historical XML fallback.
+8. Implement imported activity management.
+9. Implement candidate matching.
+10. Implement explicit pairing and unpairing.
+11. Integrate combined summaries.
+12. Update backup and recovery coverage.
+13. Complete relevant automated and physical-device testing.
+
+This sequence is an implementation recommendation.
+
+Individual deliverables may be split into manageable feature branches.
+
+Do not introduce every proposed component, database field or abstraction before it is needed.
+
+---
+
+## 25. Mockup corrections and accepted interpretations
+
+| Reference issue | Required implementation behavior |
+|---|---|
+| Weekly summary combines activities from different Monday-start weeks | Calculate actual local-week totals |
+| Last successful import predates a displayed imported activity | Use actual coherent ingestion timestamps |
+| Inactive navigation icons become filled | Reuse canonical shared navigation |
+| Artificial black outer margins in Images 3 and 4 | Use normal responsive application width |
+| Heart-rate scale has no explicit domain | Use an honest data-driven scale or omit it |
+| Imported via Apple Health | Distinguish source platform from import method |
+| Apple Watch shown as recording device | Display only verified available provenance |
+| Import History may be ambiguous | Interpret as historical import; expose execution history separately |
+| Plus and Log Activity both create activities | Reuse one manual logging workflow |
+| Decorative route resembles actual GPS data | Use reusable decorative SVG only |
+| Pair Activity sheet is tall | Support scrollable content and accessible actions |
+| Match reasons are all shown as true | Calculate actual candidate reasons |
+| After Pairing promises energy and HR | Adapt explanation to available imported measurements |
+| All example values appear populated | Support missing and unavailable measurements |
+| Cardio routine cards show example targets | Never treat targets as completed performance |
+
+These corrections do not require regenerated mockups.
+
+---
+
+## 26. Acceptance criteria
+
+Batch 6 implementation should be considered complete when:
+
+- Cardio Hub closely matches the approved visual reference.
+- Weekly cardio statistics use accurate local-week boundaries.
+- Start Cardio and Log Activity have distinct correct semantics.
+- Manual cardio recording works without Apple Health.
+- Cardio routines reuse the existing routine architecture.
+- Active cardio reuses the existing session lifecycle.
+- Applicable local draft recovery works.
+- Activity Details adapts to different cardio types.
+- Derived measurements are calculated correctly.
+- Missing measurements are handled honestly.
+- Imported source information is accurately labeled.
+- Heart-rate summaries do not fabricate time-series data.
+- Imported activity management supports search and filtering.
+- Standalone imported activities remain valid.
+- Pending matching counts are accurate.
+- Supported imports are idempotent.
+- Historical XML fallback works within verified constraints.
+- Candidate matching uses actual compatible activity information.
+- Pairing requires explicit confirmation.
+- Pairing preserves both original records.
+- Unpairing is reversible and non-destructive.
+- Rejected suggestions do not repeatedly reappear without justification.
+- Paired workouts are not counted twice.
+- Manual and imported durations remain distinguishable.
+- Imported measurements do not overwrite recorded lifting performance.
+- Today, Train, Calendar and Progress use consistent activity semantics.
+- Canonical navigation and shared assets are preserved.
+- Relevant dark and light theme behavior is supported.
+- Mobile layouts remain readable and accessible.
+- Owner isolation is enforced.
+- Import credentials and health information are handled securely.
+- Backup and recovery coverage includes new persisted records.
+- Relevant automated tests pass.
+- Required physical-device integration behavior is verified.
+- Infrastructure remains consistent with the existing Free/Hobby direction.
+
+---
+
+## 27. Deferred functionality
+
+The following are not required for the initial MyGymFlow release solely because cardio and Apple Health designs are approved:
+
+- Native iOS companion application.
+- Direct HealthKit integration.
+- Native Apple Watch application.
+- Remote control of Apple Watch workouts.
+- Continuous live heart-rate streaming.
+- GPS tracking.
+- Recorded route maps.
+- Location permissions.
+- Live treadmill hardware integration.
+- Bluetooth fitness-device integration.
+- Detailed running splits without supported source data.
+- Heart-rate zone analytics.
+- Advanced physiological analysis.
+- Automatic AI-based workout matching.
+- Multi-part workout pairing.
+- Comprehensive offline historical editing.
+- Offline authoritative pairing mutations.
+- Social activity sharing.
+- Paid health-data aggregation services.
+- Additional persistent synchronization infrastructure.
+
+These may be reconsidered in future versions when a demonstrated requirement justifies their cost and complexity.
+
+---
+
+## 28. Final Batch 6 status
+
+The four supplied Batch 6 references establish the accepted visual direction for:
+
+1. Cardio Hub.
+2. Cardio Activity Details.
+3. Apple Health Activities.
+4. Pair Activity.
+
+No additional Batch 6 mockup generation is required at this time.
+
+Secondary forms and edge states should follow the existing shared design system.
+
+The approved visual references do not establish that every illustrated Apple Health measurement is technically available through Shortcuts.
+
+Actual import capabilities remain subject to physical-device feasibility testing.
+
+The architectural direction remains deliberately lightweight, understandable and compatible with the existing MyGymFlow stack.
+
+---
+
+# Train — Primary design phase completion
+
+All six primary Train design batches have now been reviewed.
+
+| Batch | Design area | Status |
+|---|---|---|
+| 1 | Train landing page | Visually approved |
+| 2 | Exercise Library | Visually approved |
+| 3 | Routine management and scheduling | Visually approved |
+| 4 | Active workout logging | Visually approved |
+| 5 | Workout completion and history | Visually approved |
+| 6 | Cardio and Apple Health pairing | Visually approved |
+
+Visual approval does not imply completed implementation, finalized database migrations or verified external integration capabilities.
+
+The Train design document should remain the primary consolidated reference for subsequent Train implementation.
+
+Where earlier provisional proposals conflict with later approved batch requirements, use the later approved requirements and shared architectural decisions.
+
+Do not regenerate already approved Train screens without a specific identified need.
+
+The next primary application design area is Nutrition.
+
+---
