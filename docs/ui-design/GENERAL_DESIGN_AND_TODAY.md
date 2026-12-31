@@ -217,15 +217,15 @@ Visual acceptance: compare screenshots against approved references at a fixed mo
 | 4A.4 | Today dashboard and visual workout card states, honest empty states |
 | 4A.5 | Early Shortcuts physical-device feasibility spike |
 | 4B | Exercise library |
-| 4C | Interactive workout logging |
-| 4D | Routines, scheduling, history |
+| 4C | Routine management and workout scheduling |
+| 4D | Active logging with [local recovery and synchronization](../MASTER_PLAN.md#active-workout-persistence), then completion, results and history |
 | 4E | Calendar |
 | 4F | Nutrition and macros |
 | 4G | Hydration and supplements |
 | 4H | Cardio, supported Shortcuts ingestion, XML fallback and pairing |
 | 4I | Progress analytics and PRs |
 | 4J | Recipes and saved meals |
-| 4K | Offline/PWA synchronization |
+| 4K | Broader offline/PWA support and synchronization |
 | 4L | Mascot and achievements |
 
 Early feasibility is not a commitment to implement all integration infrastructure during 4A. Reorder feature work only with owner approval. Mobile quality and performance are continuous requirements, not deferred polish.
