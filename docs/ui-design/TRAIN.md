@@ -449,3 +449,339 @@ The Train landing page visual exploration is complete for now.
 Subsequent design batches will establish the detailed interfaces and behavior for exercise discovery, routine management, active workout logging, workout history, cardio and Apple Health pairing.
 
 Future design discoveries may revise this landing page where necessary. This approval does not prevent subsequent improvements.
+
+## Batch 2 — Exercise Library and Exercise Management
+
+**Status:** Visual direction approved. Functional and technical requirements remain subject to refinement during subsequent design batches and implementation planning.
+
+### Reference images
+
+The four approved Obsidian & Rose mockups establish the visual direction for:
+
+1. Exercise Library.
+2. Exercise Search and Advanced Filters.
+3. Exercise Details.
+4. Create Custom Exercise.
+
+Preserve the visual fidelity of these references as closely as technically practical. Apply the shared Cream & Matcha theme using the same layouts, components, interactions and assets.
+
+No additional light-mode mockups are required at this stage.
+
+### Revised exercise illustration decision
+
+This section supersedes the earlier Batch 1 preference for exclusively simple exercise icons.
+
+Use one consistent library of moderately detailed monochromatic exercise illustrations throughout MyGymFlow.
+
+The approved illustration style consists of simplified human figures performing recognizable exercises, identifiable gym equipment, multiple shades of grey, clean silhouettes and transparent backgrounds.
+
+Do not use hyperrealistic photographs, detailed anatomical muscle fibers, realistic faces, animated demonstrations or white image backgrounds.
+
+Reuse the same illustration assets at different display sizes across:
+
+- Train landing routine previews.
+- Exercise Library.
+- Exercise Details.
+- Routine management.
+- Active workout logging.
+- Workout summaries.
+- Relevant Progress screens.
+
+Do not maintain separate simplified and detailed versions of every exercise unless an actual rendering problem justifies it.
+
+Prefer SVG assets where practical. High-quality transparent raster assets are acceptable where vector recreation would compromise fidelity.
+
+Dedicated illustrations are not required for every catalog entry at launch. Provide generic equipment-based or category-based fallback illustrations.
+
+Custom exercises use a default illustration. Custom image uploads and user-generated exercise artwork are deferred.
+
+Bulk illustration generation, reusable vector figure components and existing appropriately licensed illustration resources may be investigated. Do not assume generated raster images are editable SVG files or that third-party exercise illustrations can be redistributed without permission.
+
+### Exercise Library — approved layout
+
+The Exercise Library is accessed from Train through the Exercises navigation shortcut.
+
+Preserve the following layout:
+
+1. Dedicated navigation header with back arrow, Train label, centered Exercises title and outlined add button.
+2. Wide rounded search field.
+3. Separate advanced filter button with slider icon.
+4. Segmented navigation.
+5. Horizontally scrollable muscle-group filter chips.
+6. Vertically scrollable exercise list.
+7. Shared bottom navigation with Train highlighted.
+
+The segmented navigation should support:
+
+- All.
+- Favorites.
+- Recent.
+- Custom.
+
+Custom exercises also appear in All and may appear in Favorites and Recent when applicable.
+
+The exercise list uses a rounded container with subtle separators between rows. Each row contains a monochromatic exercise illustration, exercise name, muscle-group and equipment metadata, and favorite heart control.
+
+Tapping the row opens Exercise Details. Tapping the heart toggles the favorite independently.
+
+The add button opens Create Custom Exercise.
+
+Use the same list presentation for default browsing, searching and filtered results. Do not switch to a two-column exercise grid as depicted in the background of the advanced-filter mockup.
+
+Preserve search text, selected filters, segment selection and scroll position when returning from Exercise Details.
+
+### Search and discovery
+
+Support searching by canonical exercise name and common alternative names.
+
+Search should be case-insensitive and tolerate ordinary whitespace differences.
+
+Search, muscle-group filters and advanced filters must work together.
+
+The Recent segment should reflect exercises actually used in completed workouts, ordered by most recent usage.
+
+Favorites and personal exercise history are user-specific.
+
+Provide appropriate loading, empty catalog, no matching results, no favorites, no recent exercises and no custom exercises states.
+
+Do not display fabricated exercise history or personal data.
+
+### Advanced filter bottom sheet
+
+Use the second approved mockup as the reference for the filter bottom sheet, but retain the Exercise Library layout and navigation header established by the first mockup underneath it.
+
+The sheet includes:
+
+- Dimmed background.
+- Rounded upper corners.
+- Drag handle.
+- Filters heading.
+- Clear All action.
+- Muscle-group selection.
+- Equipment selection.
+- Exercise-category selection.
+- Favorites-only toggle.
+- Custom-exercises-only toggle.
+- Full-width Show Results button with matching result count.
+
+Selected filter chips use the active theme accent with readable contrasting text. Unselected chips use outlined neutral surfaces.
+
+Allow multiple selections within appropriate filter categories.
+
+Use OR logic within a category and AND logic across different categories.
+
+The matching result count updates as draft filter selections change.
+
+Apply draft filters when Show Results is pressed. Dismissing without applying preserves the previous active filters.
+
+Clear All resets the sheet's filter selections without unexpectedly deleting the user's search query.
+
+Display applied filters as removable chips when appropriate.
+
+The sheet must support keyboard navigation, focus management, accessible labels, dismissal and mobile safe-area handling.
+
+The filter implementation must return logically correct results. For example, an exclusively Barbell-filtered result must not include an exercise classified only as Dumbbell.
+
+### Exercise Details — approved layout
+
+Preserve the third mockup's visual structure:
+
+1. Back navigation to Exercises.
+2. Favorite heart and overflow menu.
+3. Larger exercise illustration in a rounded dark or theme-appropriate surface.
+4. Exercise name and classification pills.
+5. Last Session card.
+6. Personal Record card.
+7. Strength Progression chart.
+8. Recent History timeline.
+9. Personal Notes card.
+10. Fixed contextual primary action.
+
+Display primary and secondary muscles, equipment and exercise category using compact metadata pills.
+
+The illustration must have a transparent background and remain visually consistent with the smaller Exercise Library illustration.
+
+The Last Session card derives from the most recent completed workout containing the exercise. Clearly define the displayed set as the best eligible working set from that session.
+
+The Personal Record card displays applicable calculated achievements. For conventional weight-and-repetition exercises, distinguish heaviest completed weight from estimated one-repetition maximum.
+
+The Strength Progression chart must use a clearly defined metric. Do not combine estimated 1RM and heaviest working-set weight into an ambiguous series.
+
+Potential selectable chart metrics include:
+
+- Estimated 1RM.
+- Heaviest weight.
+- Training volume.
+- Repetitions.
+- Duration.
+- Distance where applicable.
+
+The available metrics depend on the exercise tracking type.
+
+Use a shared calculation layer for exercise performance, personal records and progression statistics.
+
+Recent History displays actual completed exercise logs. Include date, relevant set values, completed set count and exercise-specific volume where applicable.
+
+View All History opens the complete history for that exercise.
+
+Personal Notes are persistent, editable, user-specific information associated with the exercise.
+
+Built-in exercise instructions, instructional demonstrations and form cues are deferred until after V1.0. Do not require an instructional content library for initial release.
+
+The fixed Add to Routine action opens a routine-selection interface.
+
+When Exercise Details is opened from an active workout or another exercise-selection context, adapt the primary action to the relevant operation, such as Add to Workout.
+
+### Create Custom Exercise — approved layout
+
+Preserve the fourth mockup's form structure, including rounded inputs, selectable chips, grouped tracking-type controls and fixed primary action.
+
+The form supports:
+
+- Exercise name.
+- Primary muscle group.
+- Optional secondary muscles.
+- Equipment.
+- Exercise category.
+- Tracking type.
+- Optional personal notes.
+- Default exercise illustration.
+
+Retain the bottom Save Exercise button. Remove the redundant header Save action.
+
+Cancel or back navigation returns to the previous screen. Protect unsaved form changes from accidental loss where appropriate.
+
+Validate required fields and normalize exercise names. Warn about likely duplicate exercises without preventing legitimate exercise variations.
+
+Use a default generic or category-based illustration for custom exercises.
+
+After successful creation, the exercise becomes available throughout the user's catalog, routine builder and workout logger.
+
+Custom exercises support the same applicable logging, favorites, history, personal records and progression functionality as built-in exercises.
+
+Users may edit their custom exercise definitions but cannot modify shared built-in definitions.
+
+Prefer archiving custom exercises with historical references instead of deleting their associated workout history.
+
+Tracking-type changes must not invalidate existing exercise logs.
+
+### Exercise tracking types
+
+The initial tracking-type model must support:
+
+- Weight and repetitions.
+- Repetitions only.
+- Duration.
+- Distance and duration.
+
+Investigate assisted weight and repetitions and bodyweight plus added weight during the active workout design batch.
+
+The selected tracking type determines applicable workout input fields, calculations, charts and personal records.
+
+Do not display weight-based statistics for duration-only or distance-based activities.
+
+### Shared exercise catalog
+
+Maintain one canonical exercise catalog reused across Train, routine management, active workout logging, workout history and Progress.
+
+The catalog contains shared built-in exercises and private user-created exercises.
+
+Exercise definitions should support stable identifiers, names, alternative names, muscle classifications, equipment, exercise category, tracking type and illustration identifiers.
+
+Personal favorites, notes and performance records must remain separate from shared exercise definitions.
+
+Use stable exercise identifiers for routine and workout references rather than relying on exercise names.
+
+Exercise renaming, archiving or routine editing must not corrupt historical workout records.
+
+Select the initial exercise dataset and confirm its licensing before importing or redistributing it.
+
+### Exercise selection contexts
+
+Reuse the Exercise Library components in different application contexts:
+
+- Standalone exercise browsing.
+- Adding exercises to routines.
+- Adding exercises to active workouts.
+- Replacing exercises.
+- Inspecting exercise-specific Progress information.
+
+Standalone browsing opens Exercise Details.
+
+Selection contexts may expose selection controls, confirmation actions and context-specific navigation rather than requiring every selection to open the full details page.
+
+The precise selection interfaces will be finalized during routine management and active workout design batches.
+
+### Performance calculations
+
+Calculate personal records from successfully completed workout logs, not planned routine targets.
+
+For eligible conventional strength exercises, estimated one-repetition maximum may initially use the Epley formula, subject to agreed repetition-range and set-eligibility rules.
+
+Clearly label estimated 1RM as an estimate.
+
+Calculate applicable exercise training volume from completed weight multiplied by repetitions.
+
+Do not confuse individual exercise volume with total workout volume.
+
+Define warm-up set treatment, unilateral exercise counting, dumbbell weight conventions, bodyweight exercise handling and assisted exercise progression during active workout design.
+
+The calculation layer must use consistent canonical units and convert to the user's preferred display units.
+
+All mockup statistics are illustrative. Actual values must be internally consistent and derived from recorded data.
+
+### Preliminary technical approach
+
+Use the existing Next.js, React, TypeScript, Tailwind CSS, Supabase, Zod, Vitest and Playwright architecture.
+
+Use shared accessible components for search fields, segmented controls, filter chips, bottom sheets, favorite buttons, forms and charts.
+
+Use PostgreSQL for the canonical exercise catalog and private user data.
+
+Client-side filtering and caching may be used for a reasonably sized exercise catalog. Avoid unnecessary external search infrastructure.
+
+Use optimistic favorite interactions with appropriate rollback on failure.
+
+Use server-side validation and database constraints for custom exercise creation and modification.
+
+Apply owner-based access controls and RLS to personal exercise information.
+
+New persistent tables must be included in the existing migration, security, backup and recovery processes.
+
+Use shared TypeScript calculation functions for performance metrics and personal records.
+
+Recharts or lightweight SVG charts may be used for exercise progression.
+
+Use CSS and selective Motion transitions without compromising responsiveness.
+
+### Visual and functional acceptance criteria
+
+- Closely reproduce the approved mockups.
+- Preserve the existing MyGymFlow visual identity.
+- Use consistent monochromatic exercise illustrations with transparent backgrounds.
+- Support both shared themes.
+- Keep search and filtering responsive.
+- Preserve browsing state during navigation.
+- Ensure fixed actions and navigation do not obscure scrollable content.
+- Support small mobile viewports and accessible touch targets.
+- Provide correct filtering and result counts.
+- Persist favorites, custom exercises and personal notes.
+- Display accurate performance calculations.
+- Support meaningful empty, loading and error states.
+- Prevent unauthorized access to another user's personal exercise data.
+- Avoid unnecessary dependencies, paid services and premature instructional-content development.
+
+### Deferred functionality
+
+- Built-in exercise instructions and form cues.
+- Animated exercise demonstrations.
+- Detailed anatomical illustrations.
+- Custom exercise image uploads.
+- AI-generated exercise recommendations.
+- Advanced automated strength programming.
+
+### Remaining decisions
+
+The exact exercise dataset, illustration-production workflow, complete tracking-type model, personal-record eligibility rules and advanced chart calculations remain open for later design and implementation review.
+
+Batch 2 visual exploration is complete for now. Subsequent design discoveries may revise these requirements.
