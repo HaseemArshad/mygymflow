@@ -2396,3 +2396,1516 @@ Playwright: start scheduled/ad hoc workout, log warm-up and working sets, verify
 ### 12. Deferred and open decisions
 
 Approved visual direction; no new mockups required. Confirm Skip Rest versus End Rest Now semantics, completed-set edit/removal policy, load conventions, warm-up auto-rest default, single active session and local persistence dependency before coding. Exact routes/schema and save-state presentation are implementation proposals, not finalized contracts. Batch 5 covers workout results/history, Batch 6 cardio and Apple Health pairing. App-wide offline cold launch, native iOS/Watch integrations, GPS, advanced training analytics and advanced set classifications remain deferred. Do not expand Phase 4A into active workout implementation solely because this design is approved.
+
+
+---
+
+# Train — Batch 5: Workout Completion, History, Details and Historical Editing
+
+## 1. Design review status
+
+**Status: Visually approved with minor consistency and functional corrections.**
+
+Batch 5 consists of four approved mobile-first mockups:
+
+1. Workout Complete.
+2. Workout History.
+3. Workout Details.
+4. Edit Workout.
+
+These mockups establish the post-workout experience and historical workout management interface.
+
+They extend the previously approved Train landing page, Exercise Library, Routine Management and Active Workout Logging designs.
+
+The mockups should be treated as high-fidelity visual references, not literal screenshots of implemented functionality.
+
+Preserve their visual composition, typography, spacing, iconography, hierarchy, card styling and overall appearance as closely as reasonably possible.
+
+Functional corrections documented below take precedence over inconsistent sample data or accidental visual deviations within generated mockups.
+
+All design decisions remain subject to refinement during development and physical-device testing.
+
+## 2. Shared visual direction
+
+Continue using the established MyGymFlow design system.
+
+### Dark theme
+
+- Obsidian-black application background.
+- Slightly elevated charcoal card surfaces.
+- Restrained dusty rose and muted pink accents.
+- Thin, subtle card borders.
+- Softly rounded corners.
+- High-contrast primary text.
+- Muted secondary text.
+- Restrained gradients and glows where appropriate.
+- Premium, understated fitness application aesthetic.
+
+### Light theme
+
+Although Batch 5 was generated exclusively in dark mode to conserve image generation usage, all screens must support the established light theme.
+
+Use:
+
+- Warm cream background.
+- Soft off-white card surfaces.
+- Matcha and muted sage green accents.
+- Dark readable primary text.
+- Subtle warm-grey borders.
+- Equivalent visual hierarchy and component structure.
+
+Do not redesign screen layouts between themes.
+
+Use shared semantic theme tokens rather than individually hardcoded colors.
+
+### Navigation consistency
+
+The established five-tab navigation remains:
+
+| Tab | Icon |
+|---|---|
+| Today | Home |
+| Train | Dumbbell |
+| Nutrition | Apple |
+| Calendar | Calendar |
+| Progress | Ascending bar chart |
+
+The alternative cutlery, calendar and line-chart navigation icons accidentally introduced in the Workout Details mockup are not approved replacements.
+
+Reuse the canonical navigation assets throughout the application.
+
+## 3. Screen 1 — Workout Complete
+
+### 3.1 Purpose
+
+Provide a rewarding but concise completion experience immediately after a workout is finished.
+
+This screen should communicate:
+
+- The workout has been completed.
+- The user's performance has been recorded.
+- Relevant achievements have been identified.
+- Detailed historical information remains accessible.
+- The user can return to normal application navigation.
+
+The screen should feel celebratory without becoming distracting or excessively gamified.
+
+### 3.2 Header and completion indicator
+
+Preserve the mockup's focused full-screen presentation.
+
+Include:
+
+- Centered Workout Complete header.
+- Close button in the upper-right corner.
+- Circular completion checkmark.
+- Restrained pink glow surrounding the completion indicator.
+- Prominent Workout Complete! heading.
+
+The standard five-tab navigation is hidden on this screen.
+
+The completion indicator should represent the actual completion state, not simply the user pressing Finish Workout.
+
+### 3.3 Workout identity
+
+Display:
+
+- Recorded workout name.
+- Local completion date.
+- Short congratulatory message.
+
+Example:
+
+Upper Body — Push Day
+
+Wednesday, December 30
+
+Another session in the books.
+
+The workout name should come from the completed session snapshot.
+
+Do not depend on the current name of the original routine, since routines may subsequently be renamed or archived.
+
+### 3.4 Celebratory mascot
+
+Create a dedicated celebratory mascot asset matching the approved grey-and-white MyGymFlow cat.
+
+Preserve the visual characteristics shown in the mockup:
+
+- Grey tabby markings.
+- White lower face and chest.
+- Pink inner ears.
+- Pink cheeks.
+- Closed smiling eyes.
+- Open smiling mouth.
+- Raised paw.
+- Visible paw pads.
+- Curved tail.
+- Soft, clean illustrated appearance.
+
+The mascot must retain the identity and proportions of the established peeking cat.
+
+Do not generate an unrelated mascot for this screen.
+
+The asset should have a transparent background and be reusable in other appropriate completion or achievement experiences.
+
+Position the mascot beside the workout identity section and overlapping the upper edge of the summary area, as shown in the approved reference.
+
+The mascot must not obscure important statistics or interactive controls.
+
+### 3.5 Workout summary grid
+
+Use the approved two-column, two-row summary card layout.
+
+| Statistic | Icon | Example |
+|---|---|---|
+| Duration | Clock | 1h 12m |
+| Working sets | Completion checkbox | 18 / 18 |
+| Volume | Dumbbell | 12,435 lb |
+| Exercises | Exercise list | 6 / 6 |
+
+Each card should contain:
+
+- Small contextual icon.
+- Prominent primary statistic.
+- Muted descriptive label.
+
+All values must be calculated from actual recorded workout data.
+
+Do not hardcode sample statistics.
+
+#### Duration
+
+Calculate workout duration using recorded session timestamps and the established workout timing convention.
+
+Rest periods normally remain part of elapsed workout duration.
+
+Minimizing the active workout or leaving Safari temporarily must not reset the session duration.
+
+If workout pausing is supported, distinguish explicitly paused workout time from ordinary rest periods.
+
+#### Working sets
+
+Count completed working sets.
+
+Warm-up sets must not contribute to the working-set completion count.
+
+The denominator represents the applicable working-set target for the session, accounting for session-specific exercise and set changes.
+
+Retain sufficient information to distinguish original planned targets from actual performance where necessary.
+
+#### Volume
+
+Calculate completed working-set volume using the established weight convention.
+
+Exclude:
+
+- Warm-up sets.
+- Uncompleted sets.
+- Duration-only exercises.
+- Distance-only exercises.
+- Exercises without a meaningful recorded resistance value.
+
+Do not automatically assign body weight as resistance for bodyweight exercises.
+
+Dumbbell and unilateral exercise conventions must be consistent throughout active logging, history, progression and PR calculations.
+
+#### Exercises
+
+An exercise should only be marked fully completed when its applicable session targets have been satisfied.
+
+Distinguish:
+
+- Fully completed exercises.
+- Partially completed exercises.
+- Skipped exercises.
+- Exercises removed from the session.
+
+A workout can be completed without every planned exercise or set being completed.
+
+Do not prevent legitimate partial workout completion.
+
+### 3.6 Personal record card
+
+Display a conditional achievement card when one or more personal records are achieved.
+
+Preserve:
+
+- Trophy icon.
+- New Personal Record heading.
+- Exercise name.
+- Achieved performance.
+- Improvement indicator.
+- Previous comparable performance.
+
+Example:
+
+Barbell Bench Press
+
+190 lb × 8
+
++5 lb
+
+Previous: 185 lb × 8
+
+This example represents a new eight-repetition weight record, not necessarily an absolute maximum-weight record.
+
+The interface must identify the relevant record category.
+
+Do not compare unrelated repetition counts as though they represent the same record.
+
+Initial PR support should prioritize understandable record types such as:
+
+- Highest recorded working-set weight.
+- Highest weight for a particular repetition count.
+- Estimated one-repetition maximum, where appropriate.
+
+More advanced achievement categories may be introduced later.
+
+Do not display a fabricated improvement when no prior comparable record exists.
+
+A first recorded performance may establish a baseline rather than being presented as an improvement.
+
+If no PR is achieved, omit the achievement card and allow the surrounding content to reflow naturally.
+
+If multiple PRs are achieved, support a compact collection or expandable summary.
+
+Avoid duplicating the same achievement unnecessarily.
+
+### 3.7 Exercise summary
+
+Display completed workout exercises in their recorded order.
+
+Each row should include:
+
+- Shared exercise illustration.
+- Exercise name.
+- Completed working-set count.
+- Concise performance summary.
+- Completion indicator where applicable.
+
+Example:
+
+Barbell Bench Press
+
+3 working sets · 190 lb × 8
+
+The performance summary should represent a clearly defined recorded set, such as the best qualifying working set.
+
+Do not present the best set as though every set used that weight and repetition count.
+
+Use actual recorded performance rather than the original routine targets.
+
+All exercises must remain accessible.
+
+The mockup displays only the first three exercises due to available screen space. The implementation should allow the remaining exercises to be reached by scrolling or expanding the summary.
+
+Partially completed and skipped exercises must not receive misleading full-completion checkmarks.
+
+### 3.8 Workout notes
+
+Display the saved workout notes beneath the exercise summary.
+
+Support:
+
+- Existing session notes.
+- Optional post-workout notes.
+- Empty note state.
+- Multiline content.
+
+Notes should remain consistent across the completion screen, historical details and historical editing interface.
+
+The completion screen should not introduce a separate unrelated notes record.
+
+### 3.9 Bottom action bar
+
+Preserve the fixed two-button bottom action bar.
+
+Secondary action:
+
+View Workout Details
+
+Primary action:
+
+Done
+
+View Workout Details opens the completed historical workout record.
+
+Done returns to the Train landing page or the appropriate originating application context.
+
+The Train landing page and Today dashboard should reflect the completed workout state.
+
+Closing the completion screen must not discard the workout.
+
+Repeatedly pressing Done or reopening the completion screen must not create duplicate workout records.
+
+### 3.10 Offline completion
+
+Follow the previously documented active workout persistence architecture.
+
+A workout may be completed locally when internet connectivity is temporarily unavailable.
+
+The completion experience should remain available.
+
+When the completed workout has not yet been acknowledged by Supabase, display a small, nonintrusive synchronization indicator.
+
+Example:
+
+Saved on this device · Sync pending
+
+Distinguish:
+
+- Locally saved completion.
+- Cloud-confirmed completion.
+- Synchronization failure requiring attention.
+
+Do not falsely claim that a workout has been backed up or uploaded when it exists only in local browser storage.
+
+PR calculations performed using incomplete locally available history should be treated as provisional until validated against authoritative historical data.
+
+Pending completion must synchronize without creating duplicate sessions or sets.
+
+## 4. Screen 2 — Workout History
+
+### 4.1 Purpose
+
+Provide a searchable, filterable chronological library of recorded workouts.
+
+The interface should support both casual browsing and long-term historical retrieval.
+
+Workout History is accessible from the Train landing page.
+
+The standard five-tab navigation remains visible, with Train selected.
+
+### 4.2 Header
+
+Preserve:
+
+- Back navigation to Train.
+- Centered Workout History title.
+- Contextual overflow menu.
+
+The overflow menu should only contain meaningful implemented actions.
+
+Do not introduce nonfunctional export or management actions merely because an ellipsis appears in the mockup.
+
+### 4.3 Search
+
+Use the approved full-width rounded search field with a separate filter button.
+
+Search should support relevant workout information such as:
+
+- Workout name.
+- Routine name captured at the time of completion.
+- Workout type.
+- Recorded exercise names.
+- Relevant workout notes where appropriate.
+
+Search should be case-insensitive.
+
+Use reasonable debouncing for server-backed searches.
+
+Avoid sending unnecessary network requests on every keystroke.
+
+The default history view should not require downloading the user's entire historical workout dataset.
+
+### 4.4 Workout type selector
+
+Preserve the segmented control:
+
+- All.
+- Strength.
+- Cardio.
+
+All is the default selection.
+
+The selected segment uses the established theme accent.
+
+The classification must derive from the recorded workout type, not from the presence of an arbitrary keyword in the workout name.
+
+Mixed workouts should have a consistent documented classification strategy.
+
+Changing the selection updates the displayed workout cards and associated summary statistics.
+
+### 4.5 Advanced filters
+
+The filter button may open a reusable bottom sheet consistent with the Exercise Library filter design.
+
+Potential initial filters include:
+
+- Date range.
+- Routine.
+- Exercise.
+- Workout source.
+- Workouts containing personal records.
+
+Additional filters should only be introduced when useful.
+
+Provide:
+
+- Clear filters.
+- Apply or Show Results action.
+- Visible indication when filters are active.
+
+Avoid duplicating the primary All / Strength / Cardio selector unnecessarily.
+
+### 4.6 Month navigation
+
+Preserve the centered month and year heading with previous and next arrows.
+
+Example:
+
+December 2026
+
+The arrows navigate between calendar months.
+
+Allow the month heading to open a compact month/year picker for faster historical navigation.
+
+Use the user's configured local timezone when determining calendar boundaries.
+
+Correctly handle:
+
+- Month transitions.
+- Year transitions.
+- Leap years.
+- Months containing no workouts.
+- Workouts spanning midnight.
+
+Assign workouts to a consistent local calendar date, normally their recorded start date.
+
+Do not treat UTC midnight as the user's local day boundary.
+
+### 4.7 Monthly summary strip
+
+Preserve the compact horizontal summary card.
+
+Example:
+
+12 workouts · 10h 24m trained
+
+Avg: 52m / session
+
+Display:
+
+- Matching completed workout count.
+- Total recorded training duration.
+- Average session duration.
+
+Calculate these statistics across the complete matching dataset for the selected month and filters, not merely the currently loaded page of results.
+
+Exclude active, cancelled and uncompleted scheduled workouts.
+
+Include completed partial workouts where appropriate.
+
+Do not double-count an imported Apple Health activity that has already been paired with a manually logged workout.
+
+Handle zero matching workouts without division-by-zero errors or misleading statistics.
+
+### 4.8 Date grouping
+
+Group workout cards by their local recorded date.
+
+Use descending chronological order by default.
+
+Example:
+
+Wednesday, Dec 30
+
+Tuesday, Dec 29
+
+Monday, Dec 28
+
+Multiple workouts on the same date should appear beneath one shared date heading.
+
+Use stable ordering for workouts with identical timestamps.
+
+### 4.9 Strength workout cards
+
+Preserve the approved rounded horizontal card composition.
+
+Include:
+
+- Strength workout icon.
+- Recorded workout name.
+- Local start time.
+- Duration.
+- Completed working-set count.
+- Recorded volume.
+- Exercise count.
+- Conditional PR indicator.
+- Navigation chevron.
+
+Example:
+
+Upper Body — Push Day
+
+6:00 PM · 1h 12m
+
+18 working sets · 12,435 lb · 6 exercises
+
+1 PR
+
+The entire card should open Workout Details.
+
+The PR indicator must reflect actual calculated records associated with the workout.
+
+Do not display a PR indicator for workouts without qualifying achievements.
+
+### 4.10 Cardio workout cards
+
+Cardio cards should use activity-specific icons and statistics.
+
+Outdoor Run example:
+
+8:15 AM · 28 min
+
+3.2 mi · 8:45 /mi pace · 310 kcal
+
+Incline Cardio example:
+
+10:30 AM · 35 min
+
+2.1 mi · 10% avg incline · 280 kcal
+
+Display only available and meaningful measurements.
+
+Do not substitute zero for unavailable imported measurements.
+
+Do not invent incline, calories, heart rate or distance values.
+
+### 4.11 Decorative running route
+
+Preserve the pink decorative route graphic shown on the Outdoor Run card.
+
+Create a reusable transparent SVG containing:
+
+- Curved route-like line.
+- Starting point.
+- Ending point.
+- Restrained accent glow if appropriate.
+
+This is a decorative activity illustration only.
+
+It does not represent an actual recorded route.
+
+Do not introduce:
+
+- GPS tracking.
+- Mapping libraries.
+- Location permissions.
+- Route reconstruction.
+- Map service subscriptions.
+
+Do not label the decorative graphic as the user's actual route.
+
+Real route tracking remains outside the current web application scope.
+
+### 4.12 History states
+
+Support:
+
+- Initial loading.
+- Empty workout history.
+- Empty selected month.
+- No matching search results.
+- Recoverable request failure.
+- Pending locally completed workouts.
+- Normal populated history.
+
+Use restrained skeleton loading where necessary.
+
+Maintain stable card dimensions to reduce layout movement.
+
+Avoid blanking the entire screen during ordinary filter or month changes when a smoother transition is possible.
+
+## 5. Screen 3 — Workout Details
+
+### 5.1 Purpose
+
+Provide a complete read-only representation of an individual recorded workout.
+
+This is the authoritative historical inspection screen.
+
+It must remain independent of subsequent changes to the original routine.
+
+### 5.2 Header
+
+Preserve:
+
+- Back navigation.
+- Centered Workout Details title.
+- Pencil edit icon.
+- Contextual overflow menu.
+
+The edit icon opens historical workout editing.
+
+The overflow menu may contain implemented actions such as deleting a recorded workout, subject to confirmation and appropriate safeguards.
+
+Back navigation should return the user to the originating history context where practical.
+
+Preserve the selected month, search filters and scroll position.
+
+### 5.3 Workout identity and status
+
+Display:
+
+- Completion status.
+- Recorded workout name.
+- Original routine or folder context where available.
+- Recorded local date.
+- Actual start and end times.
+
+Example:
+
+Completed
+
+Upper Body — Push Day
+
+Wednesday, December 30, 2026 · 6:00 PM – 7:12 PM
+
+Push Pull Legs
+
+The routine or folder label represents historical context.
+
+Renaming or removing a routine should not silently rewrite the historical workout identity.
+
+If a workout was not fully performed, communicate the distinction between session completion and full target completion.
+
+### 5.4 Summary strip
+
+Preserve the compact four-column summary strip.
+
+Display:
+
+- Duration.
+- Completed working sets.
+- Volume.
+- Exercise count.
+
+Use the same calculation rules as the Workout Complete screen and Workout History cards.
+
+Do not independently calculate conflicting versions of the same statistics.
+
+Use shared domain-level calculation functions.
+
+### 5.5 Personal record summary
+
+Display a compact PR summary when applicable.
+
+Example:
+
+Personal Record
+
+Barbell Bench Press · 190 lb × 8 (+5 lb vs previous 8-rep best)
+
+The PR summary should link conceptually to the relevant recorded set.
+
+Historical edits must be capable of changing or removing previously calculated achievements.
+
+A PR must not remain permanently attached to an invalidated set.
+
+### 5.6 Exercise cards
+
+Display all recorded exercises in their historical order.
+
+Preserve the expandable and collapsible card design.
+
+Each card includes:
+
+- Shared exercise illustration.
+- Recorded exercise name.
+- Relevant muscle group and equipment metadata.
+- Working-set and warm-up-set counts.
+- Expansion control where appropriate.
+
+Historical records must remain readable even if the underlying exercise is renamed, archived or otherwise changed later.
+
+The implementation should retain sufficient historical exercise identity and metadata.
+
+### 5.7 Expanded set table
+
+Preserve the compact table structure.
+
+| Set | Weight | Reps | Completed |
+|---|---|---|---|
+| W1 | 95 lb | 10 | Warm-up |
+| W2 | 135 lb | 5 | Warm-up |
+| 1 | 185 lb | 8 | Yes |
+| 2 | 185 lb | 8 | Yes |
+| 3 | 190 lb | 8 | Yes · PR |
+
+Warm-up rows must remain visually distinct.
+
+Working-set rows should be numbered consistently.
+
+A qualifying PR should be indicated beside the specific set responsible for the achievement.
+
+Incomplete sets must remain distinguishable from completed sets.
+
+Adapt the table columns according to the exercise tracking type.
+
+Examples:
+
+- Weight and repetitions.
+- Repetitions only.
+- Duration.
+- Distance and duration.
+
+Do not display irrelevant weight columns for duration-only exercises.
+
+### 5.8 Exercise-level volume
+
+Display calculated working-set volume beneath applicable exercise tables.
+
+For the approved bench press example:
+
+185 × 8 + 185 × 8 + 190 × 8 = 4,480 lb
+
+Warm-up volume is excluded from this working-set total.
+
+The calculation must follow the same resistance convention used throughout the application.
+
+### 5.9 Exercise notes
+
+Display session-specific exercise notes beneath the recorded set table when available.
+
+Example:
+
+Controlled repetitions throughout.
+
+Distinguish:
+
+- General personal exercise notes.
+- Routine instructions.
+- Notes recorded during this specific workout.
+
+Historical workout notes must not be overwritten by later changes to general exercise notes.
+
+### 5.10 Collapsed exercise cards
+
+Collapsed cards should provide concise recorded performance information.
+
+Preserve:
+
+- Exercise illustration.
+- Exercise name.
+- Compact secondary summary.
+- Expansion indicator.
+
+Prefer actual recorded performance over purely planned repetition ranges.
+
+Do not label an exercise Completed if its applicable completion requirements were not satisfied.
+
+### 5.11 Workout notes
+
+Preserve the dedicated Workout Notes card.
+
+Display the same saved session notes used by the completion screen and historical editing screen.
+
+Hide or use an appropriate empty state when no notes exist.
+
+### 5.12 Apple Health pairing section
+
+Preserve the compact Apple Health activity section shown near the bottom of the mockup.
+
+Unpaired state example:
+
+No Apple Health activity paired.
+
+Pair Activity
+
+This section provides a connection to the upcoming Batch 6 pairing workflow.
+
+A manually logged strength workout may subsequently be enriched using a compatible imported Apple Health activity.
+
+Potential enrichment includes:
+
+- Apple Watch recorded duration.
+- Active energy.
+- Average heart rate.
+- Other supported and available measurements.
+
+Retain the distinction between MyGymFlow-recorded performance and imported measurements.
+
+Do not overwrite manually logged sets, repetitions, resistance or exercise notes with Apple Health data.
+
+Do not imply live HealthKit connectivity.
+
+Do not display Apple Health verification or synchronization claims unless supported by actual imported data and recorded provenance.
+
+Detailed pairing rules, candidate matching, unpairing and import behavior will be specified in Batch 6.
+
+### 5.13 Navigation
+
+Retain the established bottom navigation with Train selected.
+
+Correct the accidental navigation icon substitutions present in the generated mockup.
+
+Ensure the final card remains fully reachable above the navigation and device safe area.
+
+## 6. Screen 4 — Edit Workout
+
+### 6.1 Purpose
+
+Allow the user to correct or enrich an existing recorded workout.
+
+Historical editing should reuse appropriate components from the active workout logger and routine builder.
+
+It must not reactivate the workout or modify the original routine.
+
+### 6.2 Focused editing layout
+
+Preserve:
+
+- Cancel action.
+- Centered Edit Workout title.
+- Save action.
+- Fixed Save Changes button.
+- Hidden standard bottom navigation.
+
+The top and bottom save controls should perform the same validated save operation.
+
+Do not create separate save behaviors.
+
+Disable save controls when no valid changes are available or a save operation is already pending.
+
+### 6.3 Workout name
+
+Allow the recorded workout name to be edited.
+
+This changes the historical session name only.
+
+It must not rename:
+
+- The original routine.
+- Other recorded workouts.
+- Existing future scheduled workouts.
+
+### 6.4 Date and time editing
+
+Preserve the compact date, start time, end time and duration controls.
+
+Example:
+
+Dec 30, 2026
+
+6:00 PM
+
+7:12 PM
+
+1h 12m
+
+Provide appropriate mobile date and time selection controls.
+
+Duration should normally be derived from the recorded start and end timestamps.
+
+Avoid maintaining multiple independently editable values that can contradict one another.
+
+If direct duration editing is supported, update the appropriate timestamp consistently.
+
+Handle:
+
+- Workouts spanning midnight.
+- Timezone conversion.
+- Daylight-saving transitions.
+- Invalid start/end combinations.
+- Historical date corrections.
+
+Use clear validation feedback.
+
+Do not silently move workouts to unintended calendar dates.
+
+### 6.5 Historical editing notice
+
+Preserve the informational notice:
+
+Changes apply to this recorded workout only. Your saved routine will not be modified.
+
+This distinction is fundamental to the data model.
+
+A routine is a reusable template.
+
+A scheduled workout is a planned occurrence.
+
+An active workout is an ongoing session.
+
+A completed workout is a historical performance record.
+
+These entities must not be treated as interchangeable.
+
+### 6.6 Live editing summary
+
+Display a compact summary of the current editing draft.
+
+Include:
+
+- Exercise count.
+- Completed working-set count.
+- Calculated working-set volume.
+
+Update these statistics as valid changes are made.
+
+The preview should reflect the editing draft without prematurely modifying the authoritative saved record.
+
+### 6.7 Editable exercise cards
+
+Reuse the established expandable exercise card design.
+
+Include:
+
+- Drag handle.
+- Shared exercise illustration.
+- Exercise name.
+- Relevant metadata.
+- Expansion control.
+- Contextual management menu.
+
+Allow exercise ordering to be changed.
+
+Provide an accessible alternative to drag-and-drop, such as Move Up and Move Down.
+
+Historical editing should not trigger rest timers or active workout behavior.
+
+### 6.8 Editable set table
+
+Reuse the visual structure of the active workout set table.
+
+Support:
+
+- Warm-up sets.
+- Working sets.
+- Recorded weight.
+- Recorded repetitions.
+- Completion state.
+- Adding sets.
+- Removing sets.
+- Editing set type where appropriate.
+
+Adapt inputs according to the exercise tracking type.
+
+Use appropriate mobile keyboard input modes.
+
+Allow users to correct an accidentally recorded weight, repetition count or completion state.
+
+Do not trigger a rest countdown when a historical set is marked complete.
+
+### 6.9 Previous performance column
+
+If the Previous column is retained, it must represent performance from an earlier qualifying workout.
+
+It must not display the workout currently being edited as its own previous performance.
+
+Determine historical comparisons using the edited workout's chronological position.
+
+Exclude the current workout from previous-performance queries.
+
+If no comparable previous session exists, show an appropriate unavailable state.
+
+The previous-performance column is contextual information, not editable historical data.
+
+### 6.10 Add Exercise
+
+Preserve the outlined Add Exercise action.
+
+Open the existing Exercise Library selection workflow.
+
+Allow supported exercises to be added to the historical record.
+
+Use the established custom exercise functionality when an exercise does not exist in the predefined library.
+
+Do not modify the original routine when adding an exercise to historical records.
+
+### 6.11 Workout notes
+
+Provide an editable multiline workout notes field.
+
+Reuse the same underlying session notes record.
+
+Support empty notes and removal of existing notes.
+
+### 6.12 Save behavior
+
+Historical editing should use an explicit editing draft.
+
+Changes are not committed to the authoritative historical record until Save or Save Changes succeeds.
+
+Validate the entire submitted change set.
+
+Apply related database modifications atomically where practical.
+
+Avoid partial updates that leave the workout summary inconsistent with its recorded exercises or sets.
+
+Provide:
+
+- Saving state.
+- Successful save feedback.
+- Recoverable failure feedback.
+- Protection against duplicate submissions.
+- Basic stale-record or revision conflict detection.
+
+If saving fails, retain the user's editing draft.
+
+Do not silently discard entered changes.
+
+### 6.13 Cancel and unsaved changes
+
+If the user cancels without changes, return directly to Workout Details.
+
+If unsaved changes exist, provide a discard confirmation.
+
+Protect against accidental loss through:
+
+- Back navigation.
+- Closing the editing interface.
+- Navigating away where reasonably detectable.
+
+Browser-level navigation protection should be treated as best effort, especially on mobile Safari.
+
+### 6.14 Offline editing scope
+
+The earlier local persistence requirement specifically prioritizes active workout logging and completion.
+
+Full offline editing of historical workouts is not an initial requirement.
+
+Historical editing may require connectivity to save.
+
+If connectivity is lost during editing:
+
+- Preserve the current in-memory editing draft where practical.
+- Clearly indicate that saving is unavailable or has failed.
+- Allow the user to retry.
+- Do not falsely indicate successful persistence.
+
+Do not expand the initial workout synchronization architecture into a comprehensive offline history editor without a demonstrated need.
+
+## 7. Shared workout domain logic
+
+### 7.1 Historical snapshots
+
+Completed workouts must preserve the relevant information necessary to reconstruct the session as it was recorded.
+
+Consider preserving:
+
+- Recorded workout name.
+- Original routine reference where available.
+- Historical routine context.
+- Exercise identity.
+- Historical exercise metadata where necessary.
+- Exercise ordering.
+- Planned session targets.
+- Actual recorded sets.
+- Warm-up and working-set classifications.
+- Completion states.
+- Recorded timestamps.
+- Session notes.
+- Exercise notes.
+- Imported activity associations.
+
+The exact database schema should be finalized during implementation.
+
+Do not introduce unnecessary duplicate records or full event-sourcing infrastructure.
+
+Preserve historical meaning without making the schema unnecessarily complex.
+
+### 7.2 Shared calculations
+
+Implement reusable domain-level calculation functions for:
+
+- Workout duration.
+- Completed working-set count.
+- Exercise completion.
+- Exercise-level volume.
+- Workout-level volume.
+- Previous comparable performance.
+- Personal records.
+- Estimated one-repetition maximum where supported.
+- Monthly workout count.
+- Monthly training duration.
+- Average session duration.
+
+The Today dashboard, Train landing page, completion screen, history, details, exercise progression and Progress tab should use consistent calculation conventions.
+
+Avoid separately implemented formulas that produce conflicting statistics.
+
+### 7.3 Canonical units
+
+Continue using established canonical storage units.
+
+Examples:
+
+- Kilograms for resistance and body weight.
+- Meters for distance.
+- Seconds for duration.
+- UTC timestamps for absolute times.
+
+Convert to the user's preferred display units.
+
+Do not repeatedly convert and round stored values during ordinary editing.
+
+Maintain sufficient precision to prevent artificial PRs or lost improvements caused by conversion errors.
+
+Use consistent formatting across all screens.
+
+### 7.4 Historical corrections and derived statistics
+
+Editing or deleting a completed workout can affect:
+
+- Personal records.
+- Exercise progression.
+- Previous-performance references.
+- Training volume.
+- Monthly workout summaries.
+- Weekly training activity.
+- Calendar entries.
+- Today dashboard summaries.
+- Progress charts.
+- Imported activity pairing context.
+
+Recalculate or invalidate affected derived information.
+
+Do not allow stale PRs or inaccurate summaries to remain indefinitely after historical corrections.
+
+For initial personal-use scale, prefer straightforward indexed queries and deterministic recalculation over dedicated analytics infrastructure.
+
+### 7.5 Personal record consistency
+
+A personal record should derive from qualifying historical performance.
+
+Historical PR calculations must account for chronological order.
+
+If an older workout is edited to contain a stronger performance, later workouts may no longer represent new records.
+
+If a qualifying set is deleted, another recorded set may become the best performance.
+
+Do not treat PR indicators as immutable decorative labels.
+
+Exclude warm-up sets from initial strength PR calculations.
+
+Use comparable exercise identity and tracking conventions.
+
+Define tie behavior consistently.
+
+### 7.6 Apple Health provenance
+
+Keep imported Apple Health measurements distinguishable from manually recorded workout information.
+
+Pairing should enrich a workout rather than creating a second counted workout.
+
+Preserve imported source information.
+
+Historical editing must not silently rewrite the original imported activity.
+
+If manually edited workout timestamps materially conflict with an existing paired activity, communicate the discrepancy and allow appropriate review.
+
+Detailed behavior is deferred to Batch 6.
+
+## 8. Shared exercise illustration library
+
+### 8.1 Asset strategy
+
+Batch 5 reinforces the requirement for a reusable exercise illustration library.
+
+The same exercise illustration should appear consistently across:
+
+- Train landing page.
+- Exercise Library.
+- Exercise Details.
+- Routine cards.
+- Routine Details.
+- Routine Builder.
+- Active Workout.
+- Rest Timer.
+- Workout Complete.
+- Workout Details.
+- Historical editing.
+- Relevant Progress screens.
+
+Do not generate unrelated illustrations for the same exercise on different screens.
+
+### 8.2 Approved illustration style
+
+Use moderately detailed, stylized grey human exercise figures.
+
+Preserve the visual direction shown in the approved mockups, especially:
+
+- Cable Fly.
+- Overhead Press.
+- Barbell Bench Press.
+- Cable Lateral Raise.
+- Triceps Pushdown.
+
+Illustrations should contain:
+
+- Recognizable human silhouette.
+- Appropriate exercise equipment.
+- Recognizable exercise position.
+- Restrained grey shading.
+- Clean edges.
+- Transparent background.
+- Consistent proportions.
+- Consistent visual scale.
+
+Avoid:
+
+- Photorealistic exercise photographs.
+- Anatomical muscle-fiber illustrations.
+- Excessively detailed medical graphics.
+- White rectangular image backgrounds.
+- Inconsistent figure styles.
+- Unnecessary duplicate assets.
+
+These illustrations identify exercises visually.
+
+Detailed exercise demonstrations and instructional animations remain future enhancements.
+
+### 8.3 Asset formats
+
+Prefer optimized SVG assets where suitable.
+
+SVG illustrations should be reviewed for:
+
+- Visual fidelity.
+- Consistent viewBox and sizing.
+- Reasonable file size.
+- Valid markup.
+- No unnecessary embedded raster images.
+- No external resource dependencies.
+- No executable or unsafe embedded content.
+
+Complex mascot illustrations may use optimized transparent raster assets if that better preserves the approved appearance.
+
+Do not sacrifice visual fidelity merely to force every asset into SVG format.
+
+Generated mockups are visual references, not automatically usable vector assets.
+
+### 8.4 Shared asset registry
+
+Use a maintainable asset registry or equivalent mapping between exercise identities and illustration assets.
+
+Avoid hardcoding different image paths throughout individual screens.
+
+Support a generic exercise placeholder for:
+
+- Custom exercises.
+- Exercises awaiting dedicated illustrations.
+- Missing or unavailable assets.
+
+Use a neutral, visually consistent fallback.
+
+The absence of a custom illustration must not prevent an exercise from being created or logged.
+
+### 8.5 Asset preparation sequence
+
+After completing the major application mockup review process, establish a dedicated asset preparation stage.
+
+Prioritize:
+
+1. Shared application branding and navigation assets.
+2. Standard mascot assets.
+3. Today dashboard illustrations.
+4. Train and exercise illustrations.
+5. Cardio illustrations.
+6. Achievement and completion graphics.
+7. Remaining feature-specific illustrations.
+
+Prepare assets before the corresponding implementation phase.
+
+Do not block Phase 4A on the completion of every possible exercise illustration.
+
+Maintain a manageable initial exercise illustration library and expand it over time.
+
+Review generated and third-party asset licensing before publishing assets to the public repository.
+
+## 9. Technical implementation direction
+
+Continue using the established MyGymFlow stack.
+
+### Frontend
+
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Existing shared UI component conventions.
+- Existing icon library for standard interface actions.
+- Custom optimized assets for distinctive MyGymFlow illustrations.
+- Existing animation conventions for restrained transitions.
+
+Reuse components across routine editing, active workout logging and historical editing where their behavior genuinely overlaps.
+
+Do not force unrelated behavior into a single excessively configurable component.
+
+### Backend
+
+- Existing Next.js server architecture.
+- Supabase PostgreSQL.
+- Existing Supabase authentication.
+- Owner-scoped Row Level Security.
+- Existing validation conventions.
+- Transactional database operations where appropriate.
+
+No additional backend platform is required.
+
+### Local persistence
+
+Reuse the active workout persistence architecture for pending workout completion.
+
+Do not introduce another independent synchronization framework for workout history.
+
+### Performance
+
+Use:
+
+- Indexed historical workout queries.
+- Date-bounded retrieval.
+- Pagination where necessary.
+- Efficient aggregation.
+- Lazy retrieval of detailed workout data where appropriate.
+- Optimized shared assets.
+- Responsive local interaction feedback.
+
+Avoid:
+
+- Downloading all historical workouts on every page visit.
+- N+1 queries for workout cards.
+- Excessive client-side filtering of large datasets.
+- Repeated full-history calculations for minor interactions.
+- Per-second server requests.
+- Unnecessary realtime subscriptions.
+- Paid analytics or synchronization services.
+
+Remain within the existing Supabase Free and Vercel Hobby architectural constraints.
+
+Actual usage should be measured during implementation rather than assuming unlimited capacity.
+
+## 10. Security and disaster recovery
+
+All historical workout information is private user data.
+
+Enforce authenticated ownership at the database and server-operation levels.
+
+Users must not be able to retrieve, edit or delete another account's workouts, sets, notes or imported activity associations.
+
+Do not rely exclusively on client-side ownership checks.
+
+Historical workout routes and responses must follow the established private caching and authentication requirements.
+
+When new workout-related tables are introduced:
+
+- Update the database backup inventory.
+- Update the dedicated backup-role permissions.
+- Update migration-aware backup validation.
+- Update recovery procedures.
+- Verify that relevant ownership relationships can be restored.
+- Include synthetic workout records in appropriate recovery testing.
+
+Locally pending workout data is not protected by the scheduled PostgreSQL backup until it reaches Supabase.
+
+Do not claim otherwise.
+
+## 11. Accessibility and mobile interaction
+
+Preserve the approved visual fidelity while ensuring practical physical-device usability.
+
+Support:
+
+- Minimum practical 44 × 44 CSS pixel touch targets.
+- Readable typography.
+- Sufficient text contrast.
+- Accessible completion controls.
+- Screen-reader labels.
+- Keyboard navigation where applicable.
+- Accessible expand/collapse states.
+- Reduced-motion preferences.
+- Safe-area-aware fixed bottom action bars.
+- Mobile keyboard accommodation.
+- Responsive layouts at narrow viewport widths.
+
+Do not rely exclusively on pink or green color differences to communicate completion, selection, errors or PR status.
+
+Use accompanying text, icons or other recognizable state indicators.
+
+The bottom action bars and navigation must not obscure the final scrollable content.
+
+## 12. Mockup corrections
+
+The following corrections are approved without requiring regenerated mockups.
+
+| Reference issue | Required implementation behavior |
+|---|---|
+| Nutrition uses cutlery in one image | Use canonical apple icon |
+| Today uses calendar icon in one image | Use canonical home icon |
+| Progress uses alternative chart icon | Use canonical ascending bar chart |
+| Workout volume displays 10,920 lb | Correct previously specified example is 12,435 lb |
+| Bench press volume displays 4,480 lb | Correct for the recorded working sets |
+| Only three exercises shown on completion | All six recorded exercises remain accessible |
+| Different notes across related screens | Display the same authoritative session notes |
+| Generic dumbbell used for Incline Dumbbell Press | Prefer shared exercise-specific illustration |
+| Historical Previous column mirrors current workout | Retrieve earlier comparable performance |
+| Collapsed cards display planned ranges | Prefer actual recorded performance summaries |
+| Decorative running route resembles GPS data | Treat as decorative SVG only |
+
+All sample values are synthetic design fixtures.
+
+They must not be embedded as real application data.
+
+## 13. Acceptance criteria
+
+Batch 5 implementation should be considered complete when:
+
+- Finishing a workout produces one durable historical session.
+- Completion statistics accurately reflect recorded performance.
+- Partial workouts are supported.
+- Warm-up sets remain distinguishable from working sets.
+- PR indicators are calculated correctly.
+- The celebratory mascot matches the approved visual reference.
+- Offline completion communicates pending synchronization accurately.
+- Workout History supports month navigation, search and relevant filtering.
+- Monthly statistics reflect the matching completed workout dataset.
+- Strength and cardio cards display appropriate available measurements.
+- Historical workout details expose every recorded exercise and set.
+- Historical records remain meaningful after routine or exercise changes.
+- Historical editing supports correcting actual recorded performance.
+- Historical edits do not modify the original routine.
+- Historical edits do not trigger active workout timers.
+- Save failures preserve the editing draft.
+- Historical corrections update affected PRs and statistics.
+- Paired imported activities are not counted twice.
+- All screens use consistent shared assets and navigation icons.
+- Dark and light themes preserve equivalent visual hierarchy.
+- Mobile scrolling and fixed action bars work correctly.
+- Owner isolation and private caching requirements are satisfied.
+- Relevant backup and recovery coverage is updated.
+- Representative physical iPhone testing is completed.
+
+## 14. Deferred functionality
+
+The following are not required solely because Batch 5 has been approved:
+
+- GPS route tracking.
+- Actual route maps.
+- Native iOS HealthKit integration.
+- Full offline historical editing.
+- Advanced workout sharing.
+- Social feeds.
+- AI-generated workout analysis.
+- Detailed exercise instructional animations.
+- Comprehensive achievement gamification.
+- Paid analytics services.
+- Additional synchronization infrastructure.
+
+These may be reconsidered in future versions.
+
+## 15. Batch status
+
+Batch 5 is visually approved with the corrections and functional requirements documented above.
+
+No additional Batch 5 image generation is required at this time.
+
+The next Train design batch is:
+
+**Batch 6 — Cardio and Apple Health Activity Pairing.**
+
+Batch 6 will define the relationship between manually recorded workouts, planned routines, imported Apple Health activities and cardio-specific performance records.
+
+---
